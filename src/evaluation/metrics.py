@@ -45,11 +45,21 @@ def ndcg_at_k(
 ) -> float:
     """Binary-relevance nDCG@k with optional corpus-level IDCG normalization."""
     rels = [1.0 if r else 0.0 for r in relevances[:k]]
-    if not any(rels):
+    retrieved_rel = int(sum(rels))
+    if total_relevant is not None:
+        if total_relevant < 0:
+            raise ValueError(
+                f"total_relevant must be non-negative, got {total_relevant}"
+            )
+        if total_relevant < retrieved_rel:
+            raise ValueError(
+                f"total_relevant ({total_relevant}) cannot be smaller than "
+                f"retrieved relevant count ({retrieved_rel})"
+            )
+    if retrieved_rel == 0:
         return 0.0
     dcg = sum(rel / math.log2(idx + 2) for idx, rel in enumerate(rels))
-    n_ideal = min(k, total_relevant) if total_relevant is not None else int(sum(rels))
-    n_ideal = max(n_ideal, int(sum(rels)))
+    n_ideal = min(k, total_relevant) if total_relevant is not None else retrieved_rel
     idcg = sum(1.0 / math.log2(idx + 2) for idx in range(n_ideal))
     return dcg / idcg if idcg > 0 else 0.0
 

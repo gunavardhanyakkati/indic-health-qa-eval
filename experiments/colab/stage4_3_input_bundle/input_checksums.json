@@ -1,0 +1,105 @@
+{
+  "bundle_name": "stage4_3_input_bundle",
+  "snapshot_version": "stage4-v3.1-20261211",
+  "git_head_commit": "238e0ce60e0672511368107bd0f8ae277c21c792",
+  "code_provenance_note": "Includes frozen src/ modules from working tree (src/evaluation/metrics.py contains uncommitted updates relative to HEAD 238e0ce60e0672511368107bd0f8ae277c21c792).",
+  "corpus_provenance_note": "Historical corpus identity limitation: Stage 4.1 and Stage 4.2 did not record corpus SHA-256 checksums, so byte-for-byte historical equivalence with earlier runs cannot be established.",
+  "created_utc": "2026-12-11T17:12:13.272405+00:00",
+  "files": [
+    {
+      "path": "notebooks/stage4_3_neural_dense.ipynb",
+      "size_bytes": 27065,
+      "sha256": "6ce687b2f04b5b1907c1d4b3c7a23e5e64a6b814dd15885e97f9b17426d44ab9"
+    },
+    {
+      "path": "data/eval/snapshots/stage4-v3.1-20261211/questions.jsonl",
+      "size_bytes": 167599,
+      "sha256": "9bca7d760b877b7f920d57acf667d1588197fe74faa3f90f4aa613fd4b3a7528"
+    },
+    {
+      "path": "data/eval/snapshots/stage4-v3.1-20261211/benchmark_eligibility_manifest.jsonl",
+      "size_bytes": 85084,
+      "sha256": "739c6d527f5702a885b5040e9aae780603cc0aacb0e7fce70f179fb3fad73ffc"
+    },
+    {
+      "path": "data/eval/snapshots/stage4-v3.1-20261211/snapshot_manifest.json",
+      "size_bytes": 2285,
+      "sha256": "6c327c471b04a9d3b0e88dbb933e88f5709565c8d18adf2421f84491272ea72e"
+    },
+    {
+      "path": "data/processed/quality_checked_pages.jsonl",
+      "size_bytes": 3050787,
+      "sha256": "067a0813cbdc5195b869fac555a184238b7cee82c137f144ea94625b90517036"
+    },
+    {
+      "path": "experiments/results_v3/baseline_results.csv",
+      "size_bytes": 3016,
+      "sha256": "8b4e5fbb1cc9264846f51ab07f6289f2ac38d0ea857084dac6c99baf7c272ca1"
+    },
+    {
+      "path": "experiments/results_v3/dense/dense_results.csv",
+      "size_bytes": 3873,
+      "sha256": "9752fa5d8999a04dab3061eb95ded32fa836288824bef6e5f36f211bce3a0e0a"
+    },
+    {
+      "path": "src/__init__.py",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "src/chunking/__init__.py",
+      "size_bytes": 325,
+      "sha256": "e24c717c7909eb086b919bb98c71f4bdb2733dde271e3a71c2c96d72674b000c"
+    },
+    {
+      "path": "src/chunking/chunker.py",
+      "size_bytes": 9474,
+      "sha256": "800451d2ff43b244d670406554560c4321008d1067b7e6a9c620df6d44344bd0"
+    },
+    {
+      "path": "src/embeddings/__init__.py",
+      "size_bytes": 319,
+      "sha256": "bd649cb2b3cc2b0fa2adf38a2614c37f81da94de27b5dac595ecac7586644d9e"
+    },
+    {
+      "path": "src/embeddings/embedder.py",
+      "size_bytes": 5051,
+      "sha256": "332d28b1d88c97970fb2e549d30f660b2744cd7f435b2b47429d24084d6ca915"
+    },
+    {
+      "path": "src/retrieval/__init__.py",
+      "size_bytes": 552,
+      "sha256": "abb4bdfd77a4ad479e3d7ebe7b3e42445f239bbda3f17af9cf893effb14096bf"
+    },
+    {
+      "path": "src/retrieval/dense.py",
+      "size_bytes": 4740,
+      "sha256": "6d1e849c68fb4a6594e059e5f88c678882b879597f7fa2e022ad1f231575db6d"
+    },
+    {
+      "path": "src/retrieval/bm25.py",
+      "size_bytes": 1971,
+      "sha256": "0f43857eb4ed41a404e75257143302e1141292260b4306edf9592c15c5a0e63f"
+    },
+    {
+      "path": "src/retrieval/hybrid.py",
+      "size_bytes": 3056,
+      "sha256": "4363ce6bb183f8a75475132b237b3a978f2c54cd0f2fbc166b98d2789b51700b"
+    },
+    {
+      "path": "src/retrieval/reranker.py",
+      "size_bytes": 4817,
+      "sha256": "b58f39e07e666c361120a2673d8e29d2b8e0475199f441b9d4983a067c07c791"
+    },
+    {
+      "path": "src/evaluation/__init__.py",
+      "size_bytes": 424,
+      "sha256": "8d8d19702db2678c1615201cb2b3e0f228bf2d2b64cea00eb12770272b85cf4e"
+    },
+    {
+      "path": "src/evaluation/metrics.py",
+      "size_bytes": 5341,
+      "sha256": "34fc86d1e9391358c814808eea5939edae4b9914e1164e2769638c1a6b3dfa9f"
+    }
+  ]
+}

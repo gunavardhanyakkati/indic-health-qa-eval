@@ -168,10 +168,17 @@ def validate_records(
                             errors.append(
                                 f"{qid}: evidence page ({doc_id}, {p}) has quality_status={q_status}"
                             )
-                if _normalize_ws(ev_text) not in _normalize_ws(combined_pages):
-                    errors.append(
-                        f"{qid}: evidence_text not found verbatim in {doc_id} pages {pages}"
-                    )
+                norm_combined = _normalize_ws(combined_pages)
+                segments = [
+                    seg.strip()
+                    for seg in ev_text.split(" ... ")
+                    if seg.strip()
+                ]
+                for seg in segments:
+                    if _normalize_ws(seg) not in norm_combined:
+                        errors.append(
+                            f"{qid}: evidence_text segment not found verbatim in {doc_id} pages {pages}: {seg[:60]!r}"
+                        )
         else:
             if doc_id is not None and doc_id not in active_doc_ids:
                 errors.append(f"{qid}: invalid doc_id {doc_id!r}")

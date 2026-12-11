@@ -51,10 +51,18 @@ def test_openai_translator_and_disk_cache(tmp_path) -> None:
             return False
 
     cache_file = tmp_path / "tcache.json"
-    inner = OpenAICompatibleTranslator(api_key="test-key", model="gpt-4o-mini")
+    inner = OpenAICompatibleTranslator(
+        api_key="test-key",
+        base_url="https://api.openai.com/v1/",
+        model="gpt-4o-mini",
+    )
     cached = CachedTranslator(inner, cache_path=cache_file)
 
-    with patch("urllib.request.urlopen", return_value=_FakeResp(fake_response)) as mock_url:
+    with patch(
+        "urllib.request.urlopen",
+        side_effect=lambda *a, **kw: _FakeResp(fake_response),
+    ) as mock_url:
+        # 1. Initial call misses cache
         r1 = cached.translate("जन्म के समय UIP में कौन से टीके?", "hi", "en")
         assert r1.cache_hit is False
         assert r1.is_oracle is False
@@ -62,12 +70,54 @@ def test_openai_translator_and_disk_cache(tmp_path) -> None:
         assert "UIP" in r1.translated_text
         assert mock_url.call_count == 1
 
-        # Second call must hit disk cache and not invoke network
-        r2 = cached.translate("जन्म के समय UIP में कौन से टीके?", "hi", "en")
+        # 2. Same config (even with normalized endpoint without trailing slash) -> cache hit
+        same_inner = OpenAICompatibleTranslator(
+            api_key="test-key",
+            base_url="https://api.openai.com/v1",
+            model="gpt-4o-mini",
+        )
+        same_cached = CachedTranslator(same_inner, cache_path=cache_file)
+        r2 = same_cached.translate("जन्म के समय UIP में कौन से टीके?", "hi", "en")
         assert r2.cache_hit is True
         assert r2.estimated_cost_usd == 0.0
+        assert r2.latency_ms == 0.0
         assert r2.translated_text == r1.translated_text
         assert mock_url.call_count == 1
+
+        # 3. Different model -> cache miss
+        diff_model = CachedTranslator(
+            OpenAICompatibleTranslator(
+                api_key="test-key",
+                base_url="https://api.openai.com/v1",
+                model="gpt-4.1-mini",
+            ),
+            cache_path=cache_file,
+        )
+        r3 = diff_model.translate("जन्म के समय UIP में कौन से टीके?", "hi", "en")
+        assert r3.cache_hit is False
+        assert mock_url.call_count == 2
+
+        # 4. Different endpoint -> cache miss
+        diff_endpoint = CachedTranslator(
+            OpenAICompatibleTranslator(
+                api_key="test-key",
+                base_url="https://custom-proxy.example.com/v1",
+                model="gpt-4o-mini",
+            ),
+            cache_path=cache_file,
+        )
+        r4 = diff_endpoint.translate("जन्म के समय UIP में कौन से टीके?", "hi", "en")
+        assert r4.cache_hit is False
+        assert mock_url.call_count == 3
+
+        # 5. Different source or target language -> cache miss
+        r5 = same_cached.translate("जन्म के समय UIP में कौन से टीके?", "te", "en")
+        assert r5.cache_hit is False
+        assert mock_url.call_count == 4
+
+        r6 = same_cached.translate("जन्म के समय UIP में कौन से टीके?", "hi", "fr")
+        assert r6.cache_hit is False
+        assert mock_url.call_count == 5
 
 
 def test_lexical_overlap_reranker_promotes_exact_match() -> None:

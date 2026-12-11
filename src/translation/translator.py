@@ -37,6 +37,8 @@ class BaseTranslator(ABC):
     """Abstract translator interface."""
 
     provider_name: str
+    model: str = ""
+    base_url: str = ""
     is_oracle: bool = False
 
     @abstractmethod
@@ -197,9 +199,26 @@ class CachedTranslator(BaseTranslator):
             with open(self.cache_path, encoding="utf-8") as f:
                 self._cache = json.load(f)
 
+    def _normalized_endpoint(self) -> str:
+        return str(getattr(self.inner, "base_url", "") or "").strip().rstrip("/").lower()
+
+    def _model_id(self) -> str:
+        return str(getattr(self.inner, "model", "") or "")
+
     def _make_key(self, text: str, source_lang: str, target_lang: str) -> str:
-        raw = f"{self.provider_name}|{source_lang}|{target_lang}|{text}"
-        return hashlib.sha256(raw.encode("utf-8")).hexdigest()
+        payload = json.dumps(
+            {
+                "provider": self.provider_name,
+                "model": self._model_id(),
+                "endpoint": self._normalized_endpoint(),
+                "source_lang": source_lang,
+                "target_lang": target_lang,
+                "text": text,
+            },
+            sort_keys=True,
+            ensure_ascii=False,
+        )
+        return hashlib.sha256(payload.encode("utf-8")).hexdigest()
 
     def _save_cache(self) -> None:
         self.cache_path.parent.mkdir(parents=True, exist_ok=True)
@@ -241,11 +260,13 @@ class CachedTranslator(BaseTranslator):
 
         res = self.inner.translate(text, source_lang, target_lang, base_id=base_id)
         self._cache[key] = {
+            "provider": self.provider_name,
+            "model": self._model_id(),
+            "endpoint": self._normalized_endpoint(),
             "source_lang": source_lang,
             "target_lang": target_lang,
             "source_text": text,
             "translated_text": res.translated_text,
-            "provider": self.provider_name,
         }
         self._save_cache()
         return res

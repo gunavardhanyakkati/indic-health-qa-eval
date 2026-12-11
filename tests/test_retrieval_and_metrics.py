@@ -120,6 +120,15 @@ def test_retrieval_edge_cases() -> None:
     multi = {"chunk_id": "M1", "doc_id": "DOC-003", "source_page_numbers": [47, 48]}
     assert is_chunk_relevant(multi, q) is True
 
-    # nDCG@10 with total_relevant > retrieved_relevant
+    # nDCG@10 edge cases: zero relevant, normal, corpus > retrieved, inconsistent
+    assert ndcg_at_k([False, False], k=10) == 0.0
+    assert ndcg_at_k([False, False], k=10, total_relevant=0) == 0.0
+    assert ndcg_at_k([False, False], k=10, total_relevant=3) == 0.0
+    assert ndcg_at_k([True, False], k=10) == 1.0
     assert ndcg_at_k([True, False], k=10, total_relevant=1) == 1.0
     assert ndcg_at_k([True, False], k=10, total_relevant=3) < 1.0
+
+    with pytest.raises(ValueError, match="non-negative"):
+        ndcg_at_k([False, False], k=10, total_relevant=-1)
+    with pytest.raises(ValueError, match="cannot be smaller"):
+        ndcg_at_k([True, True, False], k=10, total_relevant=1)

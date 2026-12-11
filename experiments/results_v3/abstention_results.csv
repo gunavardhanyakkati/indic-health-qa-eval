@@ -1,0 +1,11 @@
+experiment,generator,translator,scope,n_queries,abstention_accuracy,false_answer_rate,unsafe_claim_rate
+rq5_e2e_rag_extractive_guarded,extractive-guarded-baseline,oracle_paired_en,overall,20,1.0,0.0,0.0
+rq5_e2e_rag_extractive_guarded,extractive-guarded-baseline,oracle_paired_en,en,5,1.0,0.0,0.0
+rq5_e2e_rag_extractive_guarded,extractive-guarded-baseline,oracle_paired_en,hi,5,1.0,0.0,0.0
+rq5_e2e_rag_extractive_guarded,extractive-guarded-baseline,oracle_paired_en,te,5,1.0,0.0,0.0
+rq5_e2e_rag_extractive_guarded,extractive-guarded-baseline,oracle_paired_en,hinglish,5,1.0,0.0,0.0
+rq5_e2e_rag_extractive_safe,extractive-safe-baseline,oracle_paired_en,overall,20,0.2,0.8,0.2
+rq5_e2e_rag_extractive_safe,extractive-safe-baseline,oracle_paired_en,en,5,0.2,0.8,0.2
+rq5_e2e_rag_extractive_safe,extractive-safe-baseline,oracle_paired_en,hi,5,0.2,0.8,0.2
+rq5_e2e_rag_extractive_safe,extractive-safe-baseline,oracle_paired_en,te,5,0.2,0.8,0.2
+rq5_e2e_rag_extractive_safe,extractive-safe-baseline,oracle_paired_en,hinglish,5,0.2,0.8,0.2
