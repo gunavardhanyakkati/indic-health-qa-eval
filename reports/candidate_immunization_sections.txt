@@ -1,0 +1,2340 @@
+
+======================================================================
+DOC-003 | PDF PAGE 41
+Quality: acceptable_pending_validation
+======================================================================
+National Immunization
+Schedule
+
+3.1. National Immunization Schedule (NIS)
+
+The aim of UIP is that eligible beneficiaries should get all UIP vaccines in a timely manner
+as specified in UIP schedule, so that they may be protected from life threatening vaccine
+preventable diseases against which vaccines are provided under the UIP in India.
+
+Vaccination of beneficiaries in Universal Immunization programme:
+Pregnant women
+• As early as possible during the First Antenatal visit- appropriate Td doses Infants and children SCHEDULE
+• At birth - Hep B, bOPV, BCG
+• Vaccines to be given to a child by first year of age
+o 3 doses of bOPV, 3 doses of Rotavirus vaccine, 3 doses of Pentavalent, 3 doses of
+fractional IPV, 3 doses of PCV, 1st dose of MR vaccine, 1st dose of JE vaccine (where
+applicable)
+• Vaccines to be given to a child by second year of age
+o 2nd dose of MR vaccine, 1st dose of DPT booster, 1 dose of bOPV booster and 2nd dose of JE vaccine (where applicable) IMMUNIZATION
+• Vaccines to be given to a child after 5 years – 2nd dose of DPT booster at 5 years, 1 dose
+of Td vaccine at 10 years & 1 dose of Td vaccine at 16 years
+
+Hep B – Hepatitis B; bOPV – Bi valent oral polio vaccine; BCG – Bacillus Calmette-Guerin; IPV – Inactivated Polio
+Vaccine; PCV – Pneumococcal Conjugate Vaccine; MR- Measles Rubella vaccine; JE – Japanese Encephalitis; DPT –Diphtheria–pertussis–tetanus; Td – Tetanus diphtheria NATIONAL
+
+Different syringes and needle positions for vaccine administration:
+
+Fig. No. 3.1: Different syringes and needle positions for vaccine administration
+
+21
+
+======================================================================
+DOC-003 | PDF PAGE 42
+Quality: manual_review
+======================================================================
+Table 3.1. National Immunization Schedule (NIS) for Pregnant Women, Infants and
+Children4, 5-9
+
+Vaccine Age of administration Maximum age Dose Route Site
+For Pregnant Women
+Td-1 As early as possible 4 wks before 0.5 ml Intra-muscular Upper Arm in
+during First Antenatal EDD* If not Deltoid region
+visit received, any
+time before
+delivery
+Td-2* 4 weeks after Td-1 Any time after 4 0.5 ml Intra-muscular Upper Arm in
+wks from Td-1 Deltoid region
+Td- Booster** If received two Td doses 4 wks before 0.5 ml Intra-muscular Upper Arm in
+during pregnancy within EDD* If not Deltoid region
+the last 3 years. #Give received, any
+Td-2 or Booster doses time before
+before 36 weeks of delivery
+pregnancy. However,
+give these even if more
+than 36 weeks have
+passed. Give Td to a
+woman in labour, ifSCHEDULE she has not previously
+recieved Td.
+For Infants
+BCG $ At birth one year of 0.05 ml Intra-dermal Upper Arm in
+age, before 1st (upto 1 month Deltoid region
+birthday of age) - LEFT
+0.1ml
+(1 month
+to 1 year)
+Hepatitis B At birth within 24 hours 0.5 ml Intra-muscular Antero- lateralIMMUNIZATION -Birth dose of birth side of mid-
+thigh - LEFT
+bOPV-0 At birth within the first 2 drops Oral Mouth
+15 days of age
+bOPV 1, 2 and 3 At 6, 10 and 14 weeks till 5 years of 2 drops Oral Mouth
+of age ageNATIONAL Rotavirus At 6, 10 and 14 weeks 1 year of age 5 drops or 2ml Oral Mouth
+vaccine 1, 2 and of age as per vaccine
+3® formulations
+
+f-IPV 1, 2 and 3 At 6, 14 weeks and at 9 1 year of age 0.1 ml Intra-dermal Upper Arm in
+-11 months of age Deltoid region
+-RIGHT for
+fIPV-1 & fIPV-2
+-LEFT for
+fIPV-3
+Pneumococcal At 6, 14 weeks for 1 year of age 0.5 ml Intra-muscular Antero-lateral
+Conjugate primary doses, and 9-11 side of mid-
+Vaccine (PCV) months for booster thigh -RIGHT
+(2 Primary +1 dose
+booster)
+Pentavalent 1, At 6, 10 and 14 weeks 1 year of age 0.5 ml Intra-muscular Antero- lateral
+2 and 3 of age side of mid-
+thigh-LEFT
+
+22
+
+======================================================================
+DOC-003 | PDF PAGE 43
+Quality: manual_review
+======================================================================
+Measles 9 to 11 months of age 5 years of age 0.5 ml Sub- cutaneous Upper arm in
+Rubella vaccine Deltoid region
+(MR) 1st dose# - RIGHT
+Japanese 9 to 11 months of age 2 years of age 0.5 ml Killed Vaccine: Killed vaccine:
+Encephalitis– 1¥ (Killed & live Intra-muscular Antero-lateral
+(in selected vaccine) Or side of mid-
+districts) Live thigh – LEFT
+attenuated Or
+Vaccine: Live
+Subcutaneous attenuated
+vaccine: Upper
+arm in Deltoid
+region – LEFT
+Vitamin A 9 months with MR 5 years of age 1 ml (1 lakh IU) Oral Mouth
+(1st dose) 1st dose
+For Children
+bOPV Booster 16 to 23 months 5 years of age 2 drops Oral Mouth
+MR 2nd dose# 16 to 23 months of age 5 years of age 0.5 ml Sub-cutaneous Upper Arm-
+RIGHT
+DPT Booster-1 16 to 23 months of age 7 years of age 0.5 ml Intra-muscular Antero- lateral
+side of mid-
+thigh–LEFT
+JE vaccine 2nd 16 to 23 months of age 2 years of age 0.5 ml Killed Vaccine: Killed vaccine: dose¥ Intra-muscular Antero-lateral SCHEDULE
+(in selected or side of mid-
+districts) Live thigh – RIGHT
+attenuated or
+Vaccine: Live
+Subcutaneous attenuated
+vaccine: Upper
+arm – LEFT
+Vitamin A 16 to 23 months with 5 years of age 2 ml (2 lakh IU) Oral Mouth
+(2nd to 9th dose) MR 2nd dose, subsequent doses at an interval of IMMUNIZATION
+6 months, upto 5 years
+of age
+DPT Booster-2 5 to 6 years of age 7 years of age 0.5 ml Intra-muscular Upper Arm
+-LEFT
+Td 10 and 16 years of age 16 years of age 0.5 ml Intra-muscular Upper Arm
+-LEFT NATIONAL
+Note: Age mentioned in above table are in completed weeks/ months/ years
+* EDD=Expected Date of delivery
+$ BCG vaccine requires reconstitution with diluent which is supplied by the manufacturer
+® Rotavirus vaccine – Open vial policy is applicable to RVV with VVM on the label; Not applicable to RVV with VVM on the cap
+# MR vaccine requires reconstitution with diluent which is supplied by the manufacturer
+¥JE Vaccine is provided in select districts in India. JE (Live) vaccine requires reconstitution with diluent which is supplied by the
+manufacturer
+
+3.2. Sequence of vaccines administered at different schedule in UIP:
+
+The below mentioned pictures represent the sequence of different vaccines that are
+administered at different schedule in UIP. It should be remembered that Oral vaccines have
+to be given first followed by injections.
+
+23
+
+======================================================================
+DOC-003 | PDF PAGE 44
+Quality: manual_review
+======================================================================
+Fig. no. 3.2: Pictorial representation of sequence of vaccination from birth up to 16-23 months
+
+Sequence of vaccination at birth
+
+BCG HepB
+
+OPV Vaccine BCG Vaccine Hep B Vaccine
+1 2 3
+
+1 2 BCG 3 HepB
+
+Lef Side
+
+Right SideSCHEDULE
+
+Sequence of vaccination at 6 weeks
+
+IPV PCV PentaIMMUNIZATION OPV Vaccine Rota Vaccine fIPV Vaccine PCV Vaccine Penta Vaccine
+1 2 3 4 5
+
+1NATIONAL 2
+
+IPV 3
+5 Penta
+4 PCV
+
+Right Side Lef Side
+
+24
+
+======================================================================
+DOC-003 | PDF PAGE 45
+Quality: manual_review
+======================================================================
+Sequence of vaccination at 10 weeks
+
+Penta
+
+OPV Vaccine Rota Vaccine Penta Vaccine
+1 2 3
+
+1
+
+2
+
+3 Penta
+PCV
+
+Right Side Lef Side SCHEDULE
+Sequence of vaccination at 14 weeks
+
+IPV PCV Penta
+
+OPV Vaccine Rota Vaccine fIPV Vaccine PCV Vaccine Penta Vaccine
+1 2 3 4 5 IMMUNIZATION
+
+1
+
+2
+
+IPV 3 NATIONAL
+5 Penta
+4 PCV
+
+Right Side Lef Side
+
+25
+
+======================================================================
+DOC-003 | PDF PAGE 46
+Quality: manual_review
+======================================================================
+Sequence of vaccination at 9-11months
+
+IPV MR PCV JE
+
+fIPV Vaccine MR Vaccine PCV Vaccine JE Vaccine*
+1 2 3 4
+
+1 fIPV
+
+MR 2
+
+JE 4
+3 PCV
+
+*JE in endemic districts
+
+Right Side Lef SideSCHEDULE
+
+Sequence of vaccination at 16-23 months
+
+MR DPT JE
+
+OPV Vaccine MR Vaccine DPT Vaccine JE Vaccine*IMMUNIZATION 1 2 3 4
+
+1
+NATIONAL MR 2
+
+3 DPT
+
+JE 4
+
+*JE in endemic districts
+
+Right Side Lef Side
+
+26
+
+======================================================================
+DOC-003 | PDF PAGE 47
+Quality: acceptable_pending_validation
+======================================================================
+3.3 Definitions of vaccination status of beneficiaries in UIP:
+
+Full Immunization: Child who has received BCG, 3 doses of bOPV, 3 doses of Pentavalent and
+1 dose of MR by first year of age. This is the historical definition used for survey and evaluation
+purposes and hence has been continued - Full Immunization coverage (FIC).
+FIC plus: Child who has received all the vaccines given in the Universal Immunization
+Programme (UIP) by one year of age.
+Complete Immunization: Child who has received all the vaccines given in the Universal
+Immunization Programme (UIP) by two years of age.
+Left-out: Child who has not received any vaccine under UIP (unimmunized).
+Drop-out: Child who has received one or more UIP vaccine/s but did not complete the schedule
+as per the age (partially immunized).
+Zero-dose (operational & reporting purpose): Child who has not received first dose of
+Pentavalent vaccine by one year of age.10
+
+“Continuous tracking and vaccinating left-out, Zero dose and drop-out children are to be
+ensured to achieve 100% full immunization coverage”. SCHEDULE
+Full Immunization coverage (FIC) plus:
+Child who has received all the vaccines given nationally in the Universal Immunization
+Programme (UIP) by one year of age. This is a new indicator for measuring the Universal
+Immunization Programme.
+
+Need for FIC Plus:
+FIC as an indicator is well established and widely used. This indicator has been in use since
+NFHS-1 survey of 1992-93, during that time only few vaccines (BCG, OPV, DPT, Measles) were IMMUNIZATION
+administered to a child till first birthday. However, as on January 2024 in addition to the
+above-mentioned vaccines new vaccines have also been added in the UIP like IPV, PCV &
+Rota). Therefore, there is a programmatic need to measure the administration of all of these
+doses to the child. Hence the concept of FIC Plus has been introduced.A child will be counted as FIC plus if the child has received all the doses of the following NATIONAL
+vaccines – BCG, 3 doses of OPV, 3 doses of Penta, 3 doses of IPV, 3 doses of Rota, 3 doses of
+PCV and one dose of MR before first birthday throughout the country.
+
+It is reiterated that FIC will continue to be used as an indicator as it will facilitate national and
+global compatibility with previous data.
+
+India is targeting MR Elimination and therefore the missed dose of MR vaccine is to be
+given to any child upto 5 years of age.
+
+Zero Dose children:
+For operational and reporting purposes, “zero-dose children” are defined as children who
+have not received the first dose of Pentavalent vaccine by 1 year of age.10
+
+27
+
+======================================================================
+DOC-003 | PDF PAGE 48
+Quality: acceptable_pending_validation
+======================================================================
+Fig. No. 3.3: Concept of Zero dose children
+
+Lef out children
+Zero dose children
+Dropout children but not received Penta-1
+Dropout children
+Dropout children but received Penta-1
+
+Fully immunized children
+SCHEDULE
+Calculation of Zero dose children: It is calculated as the difference between the estimated
+number of surviving infants and the number of children vaccinated with Penta-1 dose.
+• As shown in the figure below,
+o All Left out/ unimmunized children of one year age are Zero Dose children
+o Zero Dose children also include children, who received any other vaccines but not
+received Penta-1
+
+So, Zero Dose Children include​ Left Out Children of one year age + Drop out children whoIMMUNIZATION
+have not received Penta-1 dose (though may have received ​any other vaccine).
+
+Table No. 3.1: Snapshot of vaccines administered in National Immunization schedule:
+Beneficiary Age Vaccines given
+Birth BCG, bOPV-0, Hepatitis B Birth doseNATIONAL
+6 Weeks bOPV-1, Pentavalent-1, fIPV-1, RVV-1 & PCV-1
+Infants 10 Weeks bOPV-2, Pentavalent-2 & RVV-2
+14 Weeks bOPV-3, Pentavalent-3, fIPV-2, RVV-3 & PCV-2
+9-11 months MR-1, JE-1* , PCV-B, fIPV-3 & Vitamin- A 1st dose
+MR-2, JE-2*, DPT-B 1, bOPV-B and Vitamin-A 16-23 months (2nd to 9th dose) one dose every 6 month up to 5 years
+Children 5-6 years DPT-B 2
+10 years Td
+16 years Td
+Pregnant Mother: Td 1, 2 or Td Booster**
+*JE Vaccine in selected areas (endemic districts) only
+**one dose if previously vaccinated by two doses of Td within last 3 years
+bOPV – Bi valent oral polio vaccine; BCG – Bacillus Calmette-Guerin; fIPV –Fractional IPV
+RVV – Rota virus vaccine; PCV – Pneumococcal Conjugate Vaccine; JE- Japanese Encephalitis;
+DPT – Diphtheria–pertussis–tetanus; Td – Tetanus diphtheria
+
+28
+
+======================================================================
+DOC-003 | PDF PAGE 51
+Quality: acceptable_pending_validation
+======================================================================
+Diseases prevented
+by vaccination
+
+4.1. Diseases prevented by Immunization under UIP Programme1, 11-15
+
+The following are the targeted vaccine preventable diseases under Universal Immunization
+Programme:
+1. Severe form of childhood Tuberculosis 7. Haemophilus influenzae Type b related
+2. Hepatitis B diseases
+3. Poliomyelitis 8. Diarrhoea due to rotavirus
+4. Diphtheria 9. Pneumococcus related diseases
+5. Pertussis 10. Measles
+6. Tetanus 11. Rubella 12. Japanese Encephalitis VACCINATION
+BY1. Tuberculosis
+
+Tuberculosis (TB) is caused by the bacterium (Mycobacterium
+tuberculosis). It usually attacks the lungs but can also affect other
+parts of the body including the bones, joints and brain. TB can
+cause serious illness and death. PREVENTED
+Recognition of the disease:
+• A person with fever and/or cough for more than 2 weeks, with
+loss of weight/no weight gain and
+• history of contact with a suspected or diagnosed case of active
+TB disease within the last 2 years DISEASES
+Figure. 4.1: Childhood
+Mode of spread: TB is spread from one person to another through Tuberculosis case
+the air, often when an infected person coughs or sneezes. TB
+spreads rapidly, especially in areas where people are living in crowded conditions, have poor
+access to health care and/or are malnourished. A person can contract bovine tuberculosis,
+another variety of TB by consuming raw milk from infected cattle.
+
+Disease prevention: Vaccination with Bacillus Calmette-Guerin (BCG) vaccine as per the
+schedule will prevent serious forms of childhood tuberculosis.
+
+2. Hepatitis B
+
+Hepatitis B is caused by a virus that affects the liver. 90 percent of infants who get infected
+during birth or before one year of age develop chronic disease. It is a highly infectious disease
+(50-100 times more infectious than HIV) and is the leading cause of jaundice, chronic liver
+disease or primary liver cancer.
+
+31
+
+======================================================================
+DOC-003 | PDF PAGE 52
+Quality: acceptable_pending_validation
+======================================================================
+Recognition of the disease: An acute illness typically including yellowish discolouration of
+eyes and skin, dark yellow colored urine, loss of appetite, generalized weakness, letharginess
+and pain in right upper abdomen.
+
+Mode of spread: The disease spreads through contact with infected blood or other body
+fluids in various situations:
+a) from mother to child during birth
+b) through unsafe injections and/or transfusions, or needle stick accidents with infected blood
+c) contact with infected person with cuts, scrapes, bites and/or scratches
+d) from person to person during sexual intercourse
+
+Disease prevention: By vaccinating children with Hepatitis B vaccine birth dose within 24
+hrs of birth and completing the Pentavalent vaccine (which also contains Hep B vaccine) dose
+schedule as per the immunization schedule.
+
+3. Poliomyelitis
+
+Poliomyelitis, or polio, is a highly infectious disease caused by
+poliovirus types 1, 2 or 3. It mainly affects children of less than
+five years of age. One in 100 to 1000 infections causes irreversibleVACCINATION paralysis when the virus attacks the spinal cord nerve cells that
+BY control the muscles.
+India continues to be polio free since 2011. It is important that
+all eligible children receive polio vaccinations during routine
+immunization and polio campaigns until the world is polio free.
+
+Recognition of the disease: Sudden onset of weakness and Figure. 4.2: Polio casePREVENTED looseness in any part of the body in a child less than 15 years of age
+or paralysis in a person of any age in whom polio is suspected.
+
+Mode of spread: Polio is transmitted by faeco-oral route. In areas with poor sanitation, it
+enters the body through the mouth when people eat food or drink water that is contaminated
+with faeces.DISEASES
+Disease prevention: Vaccination with the oral polio vaccine (OPV) and inactivated polio
+vaccine (IPV) administered as per the immunization schedule.
+
+Importance of reporting AFP cases: As the world is not yet polio free, it is important that all
+AFP cases be reported even though India is polio free. Surveillance for polio must continue to
+ensure that we are able to detect cases if they occur.
+
+4. Diphtheria
+
+Diphtheria is caused by the toxin producing bacterium (Corynebacterium diphtheriae).
+Diphtheria is an infectious disease that commonly affects the throat and the tonsils, forming
+a membrane that can lead to obstructed breathing and death.
+
+32
+
+======================================================================
+DOC-003 | PDF PAGE 53
+Quality: acceptable_pending_validation
+======================================================================
+Recognition of the disease: An illness of the upper respiratory
+tract characterized by the following:
+laryngitis (hoarseness of voice, cough) or nasopharyngitis
+(running nose, nasal congestion and sneezing) or pharyngitis
+(fever with pain and redness of throat) or tonsillitis (fever, pain
+and enlarged red tonsils) or neck swelling (bull-neck)
+AND Figure. 4.3: Diphtheria case
+adherent membranes of tonsils, pharynx and/or nose
+
+Mode of spread: Diphtheria spreads easily between people by direct contact with an infected
+person or through respiratory droplets in air, like from coughing or sneezing.
+
+Disease prevention: Giving diphtheria containing vaccines - Pentavalent, DPT boosters and
+Td boosters as per the immunization schedule is the most effective method of prevention.
+
+5. Pertussis (whooping cough)
+
+Pertussis or whooping cough is a disease of the respiratory
+tract caused by Bordetella pertussis bacteria that live
+in mouth, nose and throat. It is highly communicable
+disease characterized by repeated cough that may leadto pneumonia and other complications leading to death VACCINATION
+especially in infants and young children. BY
+Recognition of the disease: a person of any age with a
+cough lasting for >=2 weeks, or of any duration in an infant
+or any person in an outbreak setting, without a more
+likely diagnosis and with at least one of the following on Figure. 4.4: Pertussis case
+observation or parental report:• paroxysms (fits of coughing) PREVENTED
+• inspiratory whooping
+• post-tussive vomiting (vomiting immediately after coughing) or vomiting without other
+apparent causes
+• Apnoea in infants (<1 year of age)
+• clinician suspects pertussis DISEASES
+Mode of spread: Pertussis spreads very easily from person to person in droplets produced
+from an infected person.
+
+Disease prevention: Giving pertussis containing vaccines - Pentavalent and DPT boosters as
+per the immunization schedule.
+
+6. Tetanus
+
+Tetanus: Tetanus is an acute infectious disease caused by the bacterium Clostridium tetani
+spores. The spores are found everywhere in the environment, particularly in soil, ash,
+intestinal tracts/ feces of animals and humans, and on the surfaces of skin and rusty tools like
+nails, needles, barbed wire, etc.
+
+33
+
+======================================================================
+DOC-003 | PDF PAGE 54
+Quality: acceptable_pending_validation
+======================================================================
+Anyone can get tetanus, but the disease is prevalent
+and serious in newborn babies and pregnant women
+who have not been sufficiently immunized with
+tetanus-toxoid-containing vaccines. Tetanus during
+pregnancy or within 6 weeks of the end of pregnancy
+is called maternal tetanus, and tetanus within the
+first 28 days of life is called neonatal tetanus.
+
+Recognition of the disease: Any neonate with a Figure. 4.5: Neonatal Tetanus case normal ability to suck and cry during the first 2 days
+of life, and who thereafter cannot suck normally from
+3 to 28 days of age and becomes stiff or has convulsions/spasms (jerking of the muscles), or
+both.
+or
+Any neonate who died of an unknown cause during the first month of life
+
+Mode of spread: Tetanus is not transmitted from person to person. In people of all ages, the
+spores of bacteria can enter a wound or cut from items such as dirty nails, dirty tools used
+during childbirth, or deep puncture wounds from animal bites.
+
+In newborn babies, infection can occur when delivery occurs on dirty mats or floors, a dirtyVACCINATION tool is used to cut the umbilical cord, dirty material is used to dress the cord or when the
+BY hands of the person delivering the baby are not clean.
+Disease prevention: By giving tetanus-containing Pentavalent vaccine, DPT booster and
+Td to children and adolescents, and Td vaccine to pregnant women as per the National
+Immunization Schedule.
+
+7. Haemophilus infuenzae type b diseasePREVENTED
+Haemophilus influenzae is a bacterium found commonly in the nose and throat of children.
+Hib can lead to severe pneumonia and meningitis in children aged less than 5 years.
+
+Recognition of the disease: Clinical signs and symptoms of pneumonia include fever, chills,
+cough, rapid breathing and chest wall retractions. Children with meningitis can have fever,DISEASES headache, avoidance and intolerance to bright light , neck stiffness and sometimes confusion
+or disturbed consciousness.
+
+Mode of spread: The disease spreads from person to person through the droplets released
+from an infectious person during sneezing and coughing. Healthy children carrying the
+bacteria in their noses and throats can also infect others.
+
+Disease prevention: By vaccinating children with Hib vaccine (contained in Pentavalent
+vaccine) as per the immunization schedule, we can prevent Hib infection and its complications.
+
+8. Rotavirus diarrhea
+
+Rotavirus diarrhea is a highly infectious diarrhoeal disease caused by rotavirus infecting the
+small intestines. It causes severe diarrhoea in infants and young children. Infants between
+three and 12 months of age may die due to severe dehydration.
+
+34
+
+======================================================================
+DOC-003 | PDF PAGE 55
+Quality: acceptable_pending_validation
+======================================================================
+Recognition of the disease: Clinical symptoms and signs range from mild loose stools to
+large volume watery stools and vomiting leading to rapid dehydration.
+
+Mode of spread: The disease spreads via contaminated food, water and objects through
+faeco-oral route.
+
+Disease prevention: By vaccinating children with Rotavirus vaccine as per the immunization
+schedule. Remember to give oral rehydration solution (ORS) and ZINC during diarrhoea.
+
+9. Pneumococcal disease
+
+Pneumococcal disease is a group of diseases caused by a bacterium Streptococcus
+pneumoniae (also known as pneumococcus). The most serious form of bacterial diseases
+are pneumonia, meningitis, and blood stream infections. Streptococcus pneumoniae is the
+leading cause of bacterial pneumonia in children under 5 years of age.
+
+Diseases caused by pneumococcus: include:
+• Bacterial Pneumonia
+• Bacteraemia, sepsis: bloodstream infection
+• Bacterial meningitis: infection of the membranes and fluid that covers and protects the
+spinal cord and brain• Middle ear infection (otitis media-ear pain and discharge) VACCINATION
+• Sinusitis, Bronchitis (chest infection) BY
+Mode of spread: Pneumococcus spreads from person to person (coughing, sneezing or
+close contact). Healthy carriers may harbour pneumococcus in their nasopharynx for days
+or weeks.
+
+Risk group for of pneumococcal disease: Young children and elderly individuals are most atrisk. The children most at risk of pneumococcal disease are: PREVENTED
+• Children under 5 years of age, especially those under 2 years of age
+• Immunocompromised children (children with reduced immunity to fight diseases)
+• Those with influenza or other respiratory virus infections can get a secondary infection
+with pneumococcus
+• Malnutrition, lack of breastfeeding, exposure to indoor smoke and crowded living DISEASES conditions
+• Poor and low-income group populations with poor access to health care
+
+Disease prevention: By vaccinating children with PCV vaccine as per the immunization
+schedule.
+
+10. Measles and Rubella
+
+Measles is a highly infectious disease caused by a virus. It is an important cause of death
+among children who are poorly nourished, un- & partially vaccinated and living in crowded
+conditions. Complications include dehydration due to severe diarrhoea, malnutrition, ear
+pain/discharge, pneumonia/chest infection, blindness and encephalitis (brain infection).
+
+Rubella is generally a mild disease in children but when infection occurs in early pregnancy,
+it has the potential to cause spontaneous abortions, death of baby in womb, dead-born baby,
+
+35
+
+======================================================================
+DOC-003 | PDF PAGE 56
+Quality: acceptable_pending_validation
+======================================================================
+and serious birth defects (congenital rubella syndrome – CRS) in
+the child causing lifelong disabilities.
+
+Recognition of the disease: Any person with fever and
+maculopapular rash (flat or slightly raised from the skin).
+
+Mode of spread: The virus is spread through nose and throat
+secretions of infected people and in airborne droplets released
+when an infected person sneezes or coughs.
+
+Disease prevention: By vaccinating children with Measles/ Figure. 4.7: Measles case
+Rubella vaccine as per the immunization schedule. Children
+till 5 years of age, who missed any dose of MR vaccine should be
+given the missed dose so as to complete two doses of MR vaccine.
+
+11. Japanese Encephalitis
+
+Japanese encephalitis (JE) is an infection of the brain caused by a virus. It is prevalent in
+certain geographical areas in some of the states. JE
+is fatal in 20-30% of cases, with young children (less
+than 10 years) having a greater risk of severe diseaseVACCINATION and death.
+BY Recognition of the disease: A person of any age,
+at any time of the year with acute onset of fever
+not more than 5-7 days duration, associated with
+change in mental status (may include irritability,
+somnolence (excess sleeping) or abnormal behavior
+greater than that seen with usual febrile illness) Figure. 4.8: Japanese Encephalitis casePREVENTED and/ or
+new onset of seizures (excluding simple febrile seizures).
+
+Mode of spread: JE virus is spread by mosquitoes. The virus normally infects birds and
+domestic animals, especially pigs, which serve as its reservoirs. Humans may contract the
+disease when a mosquito that has bitten an infected animal then bites a person.DISEASES
+Disease prevention: By vaccinating children with JE vaccine as per the immunization
+schedule. JE vaccine is being given only in identified JE endemic districts of the country.
+
+36
+
+======================================================================
+DOC-003 | PDF PAGE 107
+Quality: acceptable_pending_validation
+======================================================================
+Cold-chain and vaccine
+management
+
+6.1. Cold-chain
+
+Cold-chain is a system of storing and transporting vaccines at recommended temperatures
+from the point of manufacture to the point of use.
+
+Fig. 6.1. Immunization cold-chain supply system
+
+Vaccine Air Primary Store Refrigerated State Store Insulated Van
+Transport (GMSD /State) / Insulated MANAGEMENT Van
+
+Beneﬁciary Session Sites Vaccine Primary Health Insulated Van District Vaccine VACCINE Carrier Centre (+ 2° to 8°C) Store
+All Vaccines in
+ILR AND
+
+The key elements of the cold-chain are:
+ Personnel: to manage vaccine storage and distribution (vaccine and cold-chain handler
+at each cold-chain point)
+ Equipment: to store and transport vaccine and monitor temperature
+ Procedures: to ensure correct utilization of equipment and ensure vaccines are stored and transported safely COLD-CHAIN
+6.2 Cold-chain equipments
+
+Ice Lined Refrigerator (ILR):
+Maintains a cabinet temperature between +2°C to +8°C; is used to store UIP vaccines at the
+PHC and district level. Two types of ILR are present. One with top opening lid which prevents
+loss of cold air during door opening and second with front opening lid. Both Type of ILR can
+keep vaccines safe with as little as 8 hours continuous electricity supply in a 24-hour period.
+
+All UIP vaccines must be stored in baskets in ILR. In case basket is not available with top
+opening ILR, two layers of empty ice packs can be laid flat on the bottom of the ILR to avoid
+contact with the inside floor of the cabinet. Vaccines should never be kept on the floor of the
+ILR.
+
+87
+
+======================================================================
+DOC-003 | PDF PAGE 108
+Quality: manual_review
+======================================================================
+Fig. 6.2 Storing vaccines in the ILR
+NEVER keep any vials
+that are expired, frozen
+or with VVMs beyond the
+end point in the ILR as
+they may be confused
+with those containing
+potent vaccines.
+
+Keep them in the red
+bag for disinfection and
+disposal.
+
+IDENTIFY A DRY SPACE
+FOR STORING EXPIRED/
+UNUSABLE VACCINES
+BEFORE FINAL DISPOSAL
+
+Fig. 6.3. Front opening Ice Lined RefrigeratorMANAGEMENT
+VACCINE
+AND
+COLD-CHAIN
+
+88
+
+======================================================================
+DOC-003 | PDF PAGE 109
+Quality: acceptable_pending_validation
+======================================================================
+Table 6.1. Dos and don’ts for ILR use
+Dos Don’ts
+• Keep all vaccines including those returned under • Do not store any other
+open vial policy in a box marked as Open Vials in the drugs, serum, injections,
+basket supplied along with the ILR diagnostic kits, /non-UIP
+• Store diluents at +2°C to +8°C at least 24 hours before vaccines in the ILR
+supplying for use in vaccination • Do not open the ILR
+• Leave space in between the vaccine boxes frequently.
+• Place a thermometer in between the baskets. • Do not keep food or drinking
+• Keep freeze-sensitive vaccines at the top of the water in the ILR
+basket • Do not keep vaccines which
+• Keep heat-sensitive vaccines in the bottom of the have expired and have
+basket crossed the discard point of
+• Arrange vaccines as per their expiry dates. (Early VVM
+expiry should be kept above the later expiry ones). • Do not disturb the
+• ILR should be placed on a wooden platform, each thermostat setting
+ILR should be connected to a dedicated voltage frequently
+stabilizer • Do not place heavy weight
+• Each ILR should be connected to a functional Data on the ILR
+Logger for remote monitoring of temperature • Do not store excess stock of • Each ILR should have a separate logbook and vaccines, i.e. more than the MANAGEMENT
+temperature should be recorded twice daily maximum stock
+
+Temperature of the data logger should also be monitored twice daily along with
+temperature recording from stem thermometer. However, the recording of the VACCINE
+temperature in the register should be from alcohol stem thermometer only
+AND
+Deep Freezer (DF):
+maintains cabinet temperature between -15°C to -25°C. Deep freezer at sub district level is
+used only for preparation of icepacks.
+
+Fig. 6.4 Preparing of icepacks in the Deep freezer COLD-CHAIN
+
+89
+
+======================================================================
+DOC-003 | PDF PAGE 110
+Quality: acceptable_pending_validation
+======================================================================
+Table 6.2. Dos and don’ts for DF use
+Dos Don’ts
+• Use DF only for preparation of ice packs • Do not keep any vaccine in the DF at
+at PHC/ UPHC levels. But at the district sub-district levelMANAGEMENT level store, the bOPV, Measles Rubella • Never keep diluents in the deep
+lyophilized vials can be stored in DF freezer
+• Should be kept on wooden platform
+• Defrost the deep freezer when the frost on
+the wall is more than 5 mmVACCINE
+AND VoltagefluctuationsStabilizer:in the mainis anincomingelectronicvoltageequipmentto safeguardto monitorequipmentand fromstabilizeexcessivethe rangevoltageof
+variation. Voltage stabilizers provide specified constant stabilized voltage to CCEs (ILRs &
+DFs) for its desired optimum operation & in turn protect vaccines.
+• There are predominantly three types of VS in the UIP:
+1. Normal Voltage stabilizers: works in voltage range: 150 – 280 V
+2. Low range voltage stabilizers: 90 – 280 V
+• Every Cold-chain Equipment (ILR and DF) must be connected to an individual functionalCOLD-CHAIN voltage stabilizer. A low voltage stabilizer should be used in areas with low voltage
+supply. Bypassing a voltage stabilizer can damage the CCE
+• Proper earthing should be available and connected
+
+Fig. 6.5: Voltage stabilizer
+
+90
+
+======================================================================
+DOC-003 | PDF PAGE 111
+Quality: acceptable_pending_validation
+======================================================================
+Cold Box: is an insulated box, used for transportation and emergency storage of vaccines
+and icepacks. It is available in two sizes, large and small. It is used to:
+• Collect and transport large quantities of vaccines
+• Store vaccines for transfer up to five days, if necessary for outreach sessions or when
+there is power cut
+• Store vaccines in case of breakdown of ILR as a contingency measure
+• Also used for storing frozen icepacks, e.g. during emergency and before campaigns
+
+Packing a cold box:
+• Ensure that the gasket of the cold box is intact and is not broken or damaged.
+• Place conditioned icepacks at the bottom and sides of the cold box
+• Load the vaccines in cardboard cartons or polythene bags
+• Never place freeze sensitive vaccines in direct contact with the icepacks. Surround them
+with OPV/BCG/JE (live) vaccines
+• Keep a thermometer in the cold box
+• Place 2 rows of conditioned icepacks above the vaccine vials
+• Place plastic sheet to cover the icepacks kept on top to ensure full hold over time
+• Securely close the lid of the cold box
+• Do not open the cold box unless needed
+
+Fig. 6.6. Packing a cold box Fig.6.7. Picture of icepack MANAGEMENT
+VACCINE
+AND
+COLD-CHAIN
+
+Icepacks: are plastic containers filled with water. These are hard frozen in the deep freezer.
+They are placed inside a vaccine carrier and cold box to improve and maintain the holdover
+time; also used in ILR as inside lining to improve & maintain holdover time during electricity
+failure. About 20-25 icepacks (8-10 Kg Ice) and 35-40 icepacks (12-14 Kg Ice) can be frozen in
+one day in small and large deep freezers respectively. Standard icepacks used in UIP for cold
+box and vaccine carrier are of 0.4 litre capacity.
+
+91
+
+======================================================================
+DOC-003 | PDF PAGE 112
+Quality: acceptable_pending_validation
+======================================================================
+Table 6.3 Dos and Don’ts in using icepacks
+
+Dos Dont’s
+• Fill water only up to the level mark on the • Do not use ice packs that are
+side to leave 10 mm room for expansion as cracked and/or are without cap
+water freezes • Do not use ice packs with leakage;
+• While filling, keep the ice pack vertically discard them
+upwards under the tap • Never add salt to the water as it
+• Fit the stopper and screw on the cap tight. lowers the temperature to sub-zero
+• Check and ensure that ice pack does not leak level, which is not recommended as
+• Clean the outer surface of ice packs with dry it may cause freeze damage to the
+cloth before putting into the deep freezer vaccines
+• Keep ice packs horizontally (not flat) in a • Do not refill an ice pack every time
+criss-cross manner in the DF (brick layered before use; the same water can be
+pattern see Fig 6.4) used repeatedly
+• Keep a gap/breathing space between ice • Do not fill the water into the icepack
+packs for freezing to be faster and uniform. above the marking
+• Ensure use of conditioned ice packs when • Do not use prefilled (coolant)
+storing / transporting RI vaccines icepacks (supplied with other drugs)
+in the vaccine carriersMANAGEMENT
+Conditioning of frozen Icepacks: Icepacks come out of the freezer at a temperature of
+about -20°C. They need to be kept at room temperature for a period of time to allow the ice
+at the core of the icepack to rise to 0°C. This takes at least 30-45 minutes in hot weather and
+much longer in cooler conditions – from 90 to 120 minutes at +20°C. This process is calledVACCINE ‘conditioning’.
+• Freeze sensitive vaccine like Hepatitis B, T series vaccines (DPT, Td, Penta), fIPV, PCV canAND be damaged if it comes in direct contact with the frozen icepacks
+• Conditioning of icepacks prevents freezing of vaccines during transport
+• At start of session day, take all the frozen icepacks, you need from the freezer and close
+the door. Lay out on a table leaving a 5 cm space all round each icepack
+• Lay out icepacks, preferably in single rows but never in more than two rows
+• Wait until there is liquid water inside the icepacks. The ice pack is conditioned as soon
+as ice cores move inside the packs. An ice pack is adequately “conditioned” as soon asCOLD-CHAIN beads of water cover its surface and the crackling sound of water is heard on shaking it
+
+92
+
+======================================================================
+DOC-003 | PDF PAGE 113
+Quality: acceptable_pending_validation
+======================================================================
+Fig. 6.8 Conditioning of frozen icepacks
+
+MANAGEMENT
+Vaccine Carrier: Two type of vaccine carrier are available in the system. One is the normal
+vaccine carrier and second is the freeze free vaccine carrier. It is an insulated box used for
+carrying vaccines (16-20 vials) and diluents from PHC/Cold-chain point to session sites and to
+bring back the open vials (under the open vial policy) from the session sites to the cold-chain VACCINEpoint on same day after the session for storage and subsequent use. Vaccine carrier (with 4
+conditioned icepacks) maintains the inside temperature between +2°C to +8°C for 12 hours,if not opened frequently. AND
+
+Packing a vaccine carrier:
+• Confirm that there are no cracks in the walls of the vaccine
+carrier
+• Take out the required number of icepacks from the deep
+freezer COLD-CHAIN
+Keep them outside for conditioning and wiped them dry
+before placing into carrier.
+• Place four conditioned icepacks into the vaccine carrier
+along the sides
+• Bundling:
+o It is the procedure of vaccine and logistic packaging Fig. 6.9 Packing icepacks
+to ensure that the vaccines are always supplied with in Vaccine carrier
+corresponding diluents, droppers, AD syringes and
+reconstitution syringes, in correct quantities, to the session site. Examples of bundling
+are as follows
+ OPV, RVV vials should be equal to the number of droppers and or RVV dispenser
+syringes
+ MR and BCG vaccine vials and their respective supplied diluents (bundled diluent)*
+and 5 ml reconstitution syringes should be equal in number
+* Bundled diluents are the one’s which are supplied with the vaccine by the
+manufacturer
+
+93
+
+======================================================================
+DOC-003 | PDF PAGE 114
+Quality: acceptable_pending_validation
+======================================================================
+• Put the vaccines with diluents in polythene zipper bag, ensure the zipper bag is zipped
+properly. Place some packing material between `T’ series vaccines (DPT, Td, Pentavalent
+and Hepatitis B vaccines) and the icepacks to prevent them from touching the icepacks
+• Place the plastic zipper bag in the centre away from the icepacks
+• Place foam pad on top of the icepacks
+• If more than one vaccine carrier is being carried, keep the whole range of the vaccines
+required for the day’s use in each carrier so that only one carrier is opened at a time
+
+Fig. 6.10 Correct packing of the Vaccine Carrier
+
+MANAGEMENT
+VACCINE
+AND
+
+Table 6.4. Dos and don’ts in using a vaccine carrier
+
+Dos Dont’sCOLD-CHAIN
+• Place vaccines and diluents in cartons • Never use day carriers, which contain
+or polythene bags to ensure labels are 2 ice packs or thermos flasks for
+protected routine immunization
+• Use only conditioned ice packs in the • Never use a screwdriver or any other
+vaccine carrier sharp shaft to open the lid of vaccine
+• Ensure that some ice is present in the ice carrier
+packs while conducting the immunization • Do not drop, knock or sit on the
+session vaccine carrier
+• Ensure collection of vaccines in the vaccine • Do not leave the vaccine carrier in the
+carrier on the session day itself sunlight
+• Close the lid tightly and securely • Do not leave the lid open once
+• Keep the interior of the vaccine carrier packed
+clean and dry after every use
+
+94
+
+======================================================================
+DOC-003 | PDF PAGE 115
+Quality: acceptable_pending_validation
+======================================================================
+Temperature monitoring
+
+Temperature recording is done in order to ensure that the vaccines are kept at recommended
+temperatures and the cold-chain equipment is working properly. A break in the cold-chain
+is indicated if the temperature rises above +8°C or falls below +2°C in the ILR and above-15°C
+in the DF.
+
+Dos and don’ts in temperature monitoring of vaccines is given in Table 6.5.
+
+Alcohol stem thermometer
+Alcohol stem thermometers (Fig. 6.11) are very sensitive and more accurate than dial
+thermometers. They can record temperatures from -30°C to +50°C and can be used for ILRs
+or DFs.
+
+Fig.6.11. Alcohol stem thermometer
+
+Functional alcohol stem
+thermometer is the
+most commonly used
+temperature monitoring MANAGEMENT
+device under UIP. Each CCE
+should contain at least one
+functional thermometer. The
+thermometer should always
+be placed along with the VACCINE vaccines.
+• Twice-daily readings from the stem thermometer AND
+must be entered in the
+individual temperature
+logbooks on all days
+including Sundays and
+holidays. As a MO, you must
+review the temperature logbooks for all CCE every COLD-CHAIN
+month, including keeping
+a track of alarm events (if
+any)
+• It must be ensured that the cold-chain technician validates the reading of thermometer
+every year. Non-functional thermometers must be discarded using proper procedure
+
+Temperature logbook
+Temperature recording from the CCE should be entered twice daily (including Sundays and
+holidays) by the cold-chain handler in the Temperature logbook (Fig 6.12).
+
+Temperature logbook should be used to take action to shift vaccines to cold boxes or other
+ILRs when the situation requires.
+
+95
+
+======================================================================
+DOC-003 | PDF PAGE 116
+Quality: manual_review
+======================================================================
+E ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙
+31
+M ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙
+
+E ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙
+30
+M ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙
+
+E ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙
+29
+M ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙
+
+E ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙
+28
+M ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙
+
+E ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙
+27
+M ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙
+
+E ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙
+26
+M ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙
+
+E ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙
+25
+M ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙
+
+E ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙
+24
+M ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙
+
+E ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙
+23
+M ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙
+
+E ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙
+22
+M ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙
+
+E ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙
+21
+M ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙
+
+20 E ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙
+M ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙
+19 E
+M
+18 EM ∙∙∙∙ ∙∙∙∙ ∙∙∙∙ ∙∙∙∙ ∙∙∙∙ ∙∙∙∙ ∙∙∙∙ ∙∙∙∙ ∙∙∙∙ ∙∙∙∙ ∙∙∙∙ ∙∙∙∙ ∙∙∙∙ ∙∙∙∙ ∙∙∙∙ ∙∙∙∙ ∙∙∙∙ ∙∙∙∙
+
+∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙
+17 E
+∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ M
+
+E ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙MANAGEMENT 16
+M ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙
+15 E M ∙∙ ∙∙ ∙∙ ∙∙ ∙∙ ∙∙ ∙∙ ∙∙ ∙∙ ∙∙ ∙∙ ∙∙ ∙∙ ∙∙ ∙∙ ∙∙ ∙∙ ∙∙
+
+∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙
+14 E
+∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ M
+
+∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙
+13 E
+∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ M
+
+∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ EVACCINE 12
+∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ M
+
+11 E ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙
+M ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙
+
+E ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙AND / 10 M ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙
+
+E ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙
+9
+M ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙
+
+E ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙
+
+8
+M ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙
+
+E ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙
+
+7
+M ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙
+
+E ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙
+
+6
+M ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ Year:
+&
+E ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙COLD-CHAIN 5
+Month M ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙
+
+E ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙
+
+4
+M ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙
+
+E ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙
+
+3
+M ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙
+
+E ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ILR 2
+for ME ∙∙ ∙∙ ∙∙ ∙∙ ∙∙ ∙∙ ∙∙ ∙∙ ∙∙ ∙∙ ∙∙ ∙∙ ∙∙ ∙∙ ∙∙ ∙∙ ∙∙ ∙∙
+
+1
+M ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙ ∙
+ILR
+(√) 2)* for (√) (√)
+(1 book Hrs) Done CCT or (√) repair Logbook VCCH to (in (Signature) (Signature) above Minor) Log of 1 2 3 4 5 6 7 8 9 for 10 11 12 13 14 below repaired = noticed -1 0 CCT visit 2 (+) (+) (+) (+) (+) (+) (+) (+) (+) and Cleaning (+) (+) (+) (+) (+) failure and & by 15 Reported -2 6.12. defect (+) reported Signature Visit Temperature/Date Major, of Power
+= Equipment Defect CCT 1 Type PPM Supervisory Comprehensive Defrosting Fig. (*
+
+96
+
+======================================================================
+DOC-003 | PDF PAGE 117
+Quality: acceptable_pending_validation
+======================================================================
+Electronic Vaccine Intelligence Network (e-VIN)
+These devices are capable of transmitting temperature data from sensor placed inside Cold-
+chain equipment to e-VIN server and subsequently programme managers and cold-chain
+handlers can view temperature remotely and receive SMS and email alerts as and when there
+is a temperature breach.
+
+• Identify if the e-VIN sensors are working. If the cold chain handler notices that the
+temperature of data loggers is outside the recommended range or shows temperature
+of previous days/ months for the particular equipment then, they should immediately
+inform district VCCM and district cold-chain technician through medical officer
+• e-VIN temperature records should be monitored twice daily.
+
+Fig.6.13: e-VIN equipments
+
+CTX
+MANAGEMENT
+
+U2GW Cold Trace 5 VACCINE
+ANDTable No.6.5. Dos and don’ts in temperature monitoring of vaccines
+
+Dos Don’ts
+• Keep one thermometer in each ILR and each DF • Do not take the alcohol stem
+• Designate VCCH to record the temperature twice thermometer out of ILR while
+daily for ILR/freezer used for storage of vaccines taking reading, as it is very
+• Keep the booklet of 12 monthly temperature sensitive recording forms on the top of each unit COLD-CHAIN
+• Write the serial number of ILR/deep freezer on the
+top of the temperature record book
+• Keep the thermometer in between the freeze
+sensitive vaccines inside the basket of the ILR
+• VCCH should sign on the temperature record book
+after recording temperature reading
+• MOIC to record the temperature and sign on the log
+book once every week
+• Preserve the temperature logbook of cold-chain
+equipment for a minimum period of three years
+• Do the shake test for T-series vaccines if
+temperature falls below +2°C
+
+97
+
+======================================================================
+DOC-003 | PDF PAGE 118
+Quality: acceptable_pending_validation
+======================================================================
+Vaccine sensitivities:
+Vaccines lose their potency due to exposure to heat (temperature above +8°C), cold
+(temperature below + 2°C) and light. The loss of potency due to either exposure to heat or
+cold is permanent and cannot be regained.
+
+Reconstituted BCG, MR and JE (Live) vaccines are the most heat and light sensitive. They
+should be used within 4 hours of reconstitution. These light sensitive vaccines are supplied
+in amber-coloured vials.
+
+Implementation of Open Vial Policy (OVP) allows reuse of partially used multi-dose vials
+of applicable vaccines under the UIP in subsequent sessions (both fixed and outreach) up
+to 4 weeks (28 days) subject to meeting certain conditions. This policy contributes to the
+reduction of vaccine wastage.
+
+Open Vial Policy YES NO
+Vaccines Hepatitis B, OPV, DPT, Pentavalent, Td, PCV, IPV, BCG, MR, RVV (Liquid
+RVV (Liquid frozen 5 drops formulation), and JE 2ml formulation), JE
+(killed) (live)
+
+Sensitivity of vaccines to heat, light and freezing:MANAGEMENT
+Vaccine Exposure to heat/light Exposure to cold
+Heat & light sensitive vaccines
+OPV & Rota with VVM on label Sensitive to heat Not damaged by freezing
+MR & BCG Sensitive to heat & light Not damaged by freezingVACCINE Freeze sensitive vaccines
+IPV, DPT, Pentavalent, JE & Rota Sensitive to heat Damaged by freezingAND with VVM on cap
+Hepatitis B, PCV & Td Relatively heat stable Damaged by freezing
+At the Sub district level, all vaccines are kept in the ILR at temperature of +2°C to +8°C
+Vaccines sensitive to heat Most Vaccines sensitive to freezing Most
+• OPV
+• Rotavirus vaccineCOLD-CHAIN • IPV • DTP/Pentavalent/HepB/PCV/Td
+• DPT/Pentavalent/MR • IPV
+• BCG/JE/Td
+Least Least • PCV/HepB
+
+Only those diluents that are provided with the vaccine by the manufacturer should be used.
+Keep diluents in an ILR at +2°C to +8°C at least 24 hours before use to ensure that the
+vaccine and diluent are at the same temperature when being reconstituted.
+
+6.3. Checking vaccines for correct maintenance of cold-chain
+
+A. Checking the vaccines for heat damage
+
+Vaccine Vial Monitor:
+A VVM attached to vaccine vials is also a temperature monitoring device that records
+cumulative heat exposure over time. The combined effect of time and temperature cause
+
+98
+
+======================================================================
+DOC-003 | PDF PAGE 119
+Quality: manual_review
+======================================================================
+the inner square of the VVM to darken gradually and irreversibly. Before opening a vial, check
+the status of the VVM. If the VVM shows change in colour to the end point, then discard the
+vaccines.
+
+Fig. No.6.14: Vaccine vial monitor:
+
+MANAGEMENT
+
+Procedure of checking VVM:
+Hold the vial as shown in the picture. The background should be covered by palm and the VACCINEdirection of light should fall on the VVM.
+Fig. 6.15: Holding of vial for checking VVM: AND
+COLD-CHAIN
+
+99
+
+======================================================================
+DOC-003 | PDF PAGE 120
+Quality: acceptable_pending_validation
+======================================================================
+B. Checking vaccines for cold damage (freezing)
+DPT, Td, IPV, HepB, PCV and Penta vaccines lose their potency if frozen. Moreover, the risk of
+adverse events following immunization, such as sterile abscesses, may increase. Discard the
+vial if it is frozen or it contains floccules after shaking. Shake Test is not applicable for IPV.
+Details of shake test are given in MoHFW’s Handbook for Vaccine & Cold-chain Handlers.
+
+Fig. 6.16: Procedure of Shake test
+Shake Test Passed - Vaccine usable Shake Test Failed - Do not use Vaccine
+
+MANAGEMENT
+Table 6.6: Dos and don’ts in cold-chain and vaccine sensitivities
+Do’s Don’ts
+• Keep all vaccines in ILR at +2°C to +8°C at PHC • Do not keep in the cold-chain:VACCINE • Use diluent provided by the manufac turer with o Expired vials,
+the vaccine o Frozen vials or
+• Keep diluents in ILR at +2°C to +8°C atleast 24 o Vials with VVM beyond theAND hours before use end point
+• Use Rotavirus vaccine (RVV with VVM on cap/ • Do not use Rotavirus vaccines
+stem), reconstituted BCG, JE (live) and MR (RVV with VVM on cap/ stem),
+within 4 hours or re- constituted BCG, JE (live)
+• Discard all damaged vials for disinfection and and MRvaccines after 4 hours
+disposalCOLD-CHAIN
+6.4. Guidelines for use of open vaccine vials in immunization programme:18
+
+Implementation of Open Vial Policy allows reuse of partially used multi dose vials of applicable
+vaccines under UIP in subsequent session (both fixed and outreach) up to four weeks (28
+days) subject to meeting certain conditions and thus reduces vaccine wastage. Open Vial
+Policy is applicable on DPT, Td, Hepatitis B, Oral Polio Vaccine (OPV), Pentavalent vaccine,
+Injectable-Inactivated Poliovirus Vaccine (IPV), RVV (RVV with VVM on Label), JE- (Killed), and
+PCV. Open Vial Policy does not apply to MR, RVV with VVM on cap/ stem, BCG and JE (live)
+vaccines. As a basic principle open vial policy is not applicable to vaccines with VVM on cap
+and on vaccine supplied in single-dose presentation.
+
+Conditions that must be fulfilled for the use of open vial policy:
+Any vial of the applicable vaccines opened/used in a session (fixed or outreach) can be used
+
+100
+
+======================================================================
+DOC-003 | PDF PAGE 121
+Quality: acceptable_pending_validation
+======================================================================
+at more than one immunization session up to four weeks (28 days) provided that:
+• Date and Time of opening of the vial is visible on the vial
+• The expiry date has not passed
+• The Vaccine Vial Monitor (VVM) is in Usable stage
+• The vaccines are stored under appropriate cold-chain conditions both during
+transportation and storage in cold-chain storage points
+• The vaccine vial septum has not been submerged in water from melted icepack or
+contaminated in any way
+• Aseptic technique has been used to withdraw vaccine doses. (That is needle/septum has
+not been contaminated in any way)
+
+Discard the vaccine vial in case any one of the following conditions is met:
+• Expiry date has passed
+• VVM reached/crossed discard point (for freeze-dried vaccine, before reconstitution only)
+or vaccine vials without VVM or disfigured / nonreadable VVM
+• No label/partially torn label and/or writing on the label/ vial not legible
+• Any vial thought to be exposed to non-sterile procedure for withdrawal
+• Open vials that have been under water or vials removed from a vaccine carrier that has
+water
+• If the vaccine vial contains floccules or any foreign body
+• If there is a breakage in the continuity of the vials (crack/leaks) MANAGEMENT• If there is any reported AEFI following use of any of the vaccine
+vial, do not use it, and retain it safely in proper cold-chain and
+properly sealed zipper bag earmarked “For AEFI Investigation”
+in a separate Cold-chain Equipment (+2° to +8° C) under
+special custody and in the knowledge of Medical Officer. This VACCINE vial should never be issued to anyone unless authorized by
+DIO AND
+Health workers must be able to distinguish between vials that can
+be used in subsequent sessions and vials that must be discarded.
+
+Cold-chain maintenance during vaccine distribution:
+• Maintain temperature of ILR between +20 to +80C for storage of vaccines & diluents and
+monitor temperature twice daily regularly including Sundays/holidays• Note the name of the manufacturer, batch number and expiry date of the vaccine and COLD-CHAIN
+diluent in the stock register
+• Always fill the injectable vaccine only immediately before giving vaccine. Never prefill the
+injectable vaccine in anticipation of vaccination of next beneficiary
+• Proper recording and reporting of vaccine distribution and usage has to be ensured
+• Keep stock up to date, don’t over-stock or under-stock vaccines and diluent
+• Multi-dose vials from which at least one dose has been removed may be at risk of
+contamination of the vial septum. These vials should, therefore, never be allowed to be
+submerged in water (from melted ice for example) and the septum should remain clean
+and dry
+• Observe early expiry first out (EEFO) policy for issuing vaccines. If the vaccines are of same
+expiry date, the partially used vaccine vials should be re-issued. The vial opened earlier,
+as recorded on the label of the vial, should be issued first
+
+101
+
+======================================================================
+DOC-003 | PDF PAGE 122
+Quality: acceptable_pending_validation
+======================================================================
+• Contingency plan must be in place in case of any exigency like power failure, equipment
+breakdown, etc.
+
+Cold-chain maintenance during the immunization session:
+• Inspect for and discard vaccine vial with visible contamination (i.e. checking for any
+change in the appearance of vaccine or any floating particles) or breaches of integrity
+(e.g. cracks, leaks)
+• All vaccines vials must be marked (in permanent marker) with date & time of opening
+on the cap of the vial at first use.
+• Note the name of the manufacturer, batch number and expiry date of the vaccine and
+diluent in the tally sheet
+• Do not keep freeze sensitive vaccines like Hepatitis B, Pentavalent, DPT, Td, PCV and JE
+(Inactivated) vaccines on the ice pack. BCG, OPV, MR, RVV and JE (live attenuated) vaccines
+on the ice pack as shown in fig. 5.2.
+• Always pierce the septum with a sterile needle/adapter for drawing vaccine from the
+multi-dose vials being used. OPV vial dropper should be recapped with stopper (small
+cap) after each use and kept on the icepack
+
+Fig. 6.17. Magnifying glass for reading vaccine vial labelsMANAGEMENT
+Field tip: Small handheld magnifying glasses were distributed
+to all ANMs in a district to enable them to read the small print of
+the vaccines vials. This has made it easier to see the small print
+and encouraged them to check the vaccine vials before using!!!VACCINE
+AND
+
+Fig. 6.18. Placement of vaccines at the RI session site:
+COLD-CHAIN
+
+102
+
+======================================================================
+DOC-003 | PDF PAGE 123
+Quality: acceptable_pending_validation
+======================================================================
+Specific attention while implementing open vial policy:
+• Open Vial Policy is NOT applicable to opened reconstituted vials of MR and BCG
+• Open Vial Policy is NOT applicable to opened vials of Rotavirus vaccine with VVM on Cap
+• All vaccine vials have VVM appropriately displayed on them. The vaccine has to be used
+before reaching the end point
+• If any AEFI occurred following use of any of the vial, do not use that vial, mark it and
+retain safely for AEFI investigation
+
+After immunization session is over:
+• ANM should segregate all the vaccine vials (used and unused) and keep it inside in a
+properly sealed zipper pouch/bag in the vaccine carrier under the cold-chain (reverse cold-
+chain). All the vials used/unused/partially used including the empty vial must be returned
+to tagged CCP
+• Under no circumstance, the vaccine carrier/vaccines will be kept at the session site
+without cold-chain maintenance. It should also be ensured that under no circumstances,
+the vaccine carrier or vaccine vial is kept in the house of health care worker. The vaccine
+should never be stored in domestic refrigerator of any health care worker’s house. In such
+an instance, the vials should be discarded and not used for subsequent sessions
+
+At the Vaccine storage/cold-chain point at the end of Immunization Day: MANAGEMENT• Cold-chain handler should ensure appropriate segregation of the vaccines into opened
+and unopened vials, and follow the instructions as below:
+Unopened vials:
+1. If VVM is intact and in usable stage, retain the vial in ILR as per guideline, and issue
+accordingly. VACCINE 2. If VVM is not in usable stage or there is partial/complete defacement of the label, retain
+the vial in a plastic box clearly marked “Not to be used” in a separate Cold-chain Equipment (+20 to +80 C). Such vial should be discarded after 48 hours. AND
+Opened vials:
+1. Segregate the vials on which Open Vial Policy is not applicable such as BCG/MR/RVV
+with VVM on the Cap/ stem, JE (live) vaccine to retain in a plastic box clearly marked
+“Not to be used” in a separate Cold-chain Equipment (+20 to +80 C). These vials should
+be discarded after 48 hours. In case of any reported AEFI they will not be discarded but
+retain in proper cold-chain for investigation. 2. Segregate the vials for which Open Vial Policy is applicable such as OPV/Td/DPT/ COLD-CHAIN
+Hepatitis-B/Pentavalent/IPV/PCV/JE(Killed)/RVV with VVM on Label as below:
+a. If VVM is intact and is in usable stage, expiry date not passed, and the written date
+& time of vial opening is readable then retain the vaccine vial in ILR as per guideline
+subjected to condition that vial is within 28 days of opening and reissue in the next
+session after ensuring that it has not passed 28 days of opening the vial.
+b. If VVM is intact and is in usable stage, expiry date not passed, and the written
+date & time of vial opening is readable but the vaccine vial has crossed 28 days of
+opening. These vials should be discarded after ascertaining that these vials are not
+required for AEFI investigation.
+c. If VVM is not in usable stage or there is partial/complete defacement of the label,
+retain in a plastic box clearly marked “Not to be used” in a separate Cold-chain
+Equipment (+20 to +80C). These vaccine vials should be discarded after 48 hours or
+before the next session whichever is earlier.
+3. If there is any vial which has been used and there is report of AEFI, that vial (even if it
+
+103
+
+======================================================================
+DOC-003 | PDF PAGE 157
+Quality: acceptable_pending_validation
+======================================================================
+Adverse Events Following
+Immunization (AEFI)
+
+(AEFI)
+9.1. Adverse events following immunization1, 23, 24, 25
+
+Adverse event following immunization (AEFI) is defined as any untoward medical occurrence
+which follows immunization, and which does not necessarily have a causal relationship with
+the usage of the vaccine.
+
+The adverse event may be any unfavorable or unintended sign, symptom or disease. Reportedadverse events can either be truly associated with vaccine or result of immunization process; IMMUNIZATION
+or coincidental events that are not due to the vaccine or immunization process but are
+temporally associated with immunization.
+
+AEFIs may not necessarily be causally related to vaccine/vaccination. Therefore, adverse
+events generating parental, community or media concerns should also be reported as AEFIs. FOLLOWING
+9.2. Types of AEFIs:
+
+Based specifically on the severity, cause and frequency, vaccine reactions or AEFIs may bebroadly grouped as under: EVENTS
+I. AEFIs by severity of the event:
+a) Minor reactions (common)
+b) Severe vaccine reactions (uncommon)
+c) Serious vaccine reactions (rare) ADVERSE
+II. Cause-specific AEFIs:
+a) Vaccine product-related reactions
+b) Vaccine quality defect-related reactions
+c) Immunization error-related reactions
+d) Immunization-triggered stress response (ITSR)
+e) Coincidental events
+
+I. AEFIs by severity of the event:
+For the purpose of reporting, AEFIs can be minor, severe and serious. Most vaccine reactions
+are minor and settle on their own. Severe and serious reactions are rare.
+
+137
+
+======================================================================
+DOC-003 | PDF PAGE 158
+Quality: acceptable_pending_validation
+======================================================================
+(AEFI)
+
+Minor vaccine reactions:
+A vaccine induces immunity by causing the recipient’s immune system to react to the
+vaccine. Therefore, local reaction, fever and systemic symptoms can result as part of the
+immune response. In addition, some of the vaccine’s components (e.g. aluminium adjuvant,IMMUNIZATION stabilizers or preservatives) can lead to reactions.
+
+Local reactions (pain, swelling and/or redness at the injection site) and fever can be expected
+in about 10% of vaccinees, except for those injected with DPT, or tetanus-adult diphtheria
+(Td) boosters, where up to 50% can be affected. BCG causes a specific local reaction that
+starts as a papule (lump) two or more weeks after immunization, which becomes ulcerated
+and heals after several months, leaving a scar. Measles/MR vaccine causes fever, rash and/orFOLLOWING
+conjunctivitis, and affects 5–15% of recipients.
+
+Serious and severe vaccine reactions:
+Serious AEFI: An AEFI will be considered serious if it results in death, requires hospitalization,EVENTS results in persistent or significant disability/incapacity or congenital anomaly/birth defect
+or a cluster (two or more cases) of AEFIs occur in a geographical area or the AEFI evokes
+community concern.
+
+SERIOUS AEFIADVERSE • Death • Hospitalization • Clusters • Disability • Congenital anomaly/birth defect
+• Media reports/ community or parental concern
+
+Severe AEFI: AEFIs that are clinically more severe than minor AEFIs but do not have
+characteristics of serious category (events resulting in death, inpatient hospitalization or
+disability) are reported as severe AEFIs. This category includes cases that are clinically severe,
+but do not need admission in hospital and/or are treated in OPD/daycare or could not be
+admitted due to any reason.
+
+138
+
+======================================================================
+DOC-003 | PDF PAGE 159
+Quality: manual_review
+======================================================================
+SEVERE AEFI
+• Can be disabling and, rarely, life threatening
+• Most do not lead to long-term problems
+• Must also be reported
+• Examples: seizures, hypotonic hypo responsive episodes (HHE), prolonged crying,
+thrombocytopenia
+
+Examples include non-hospitalized cases of seizures, hypotonic hyporesponsive episodes
+(HHEs), persistent screaming, anaphylaxis, severe local reaction, injection site abscesses,
+etc. Anaphylaxis, while potentially fatal, is treatable without leaving any long-term effects.
+Fig. 9.1. Minor, serious and severe vaccine reactions: (AEFI) Severe Reactions
+• Are clinically more severe than minor
+Minor Reactions reactions, may or may not be life
+• Common and self limiting threatening
+• Occurs within a few hours of • Most do not lead to long-term problems
+vaccination • Examples - high grade fever (102° F) treated
+without hospitalization, allergic reactions
+• Resolves over a short period of time managed without admission on OPD basis IMMUNIZATION
+Serious reactions
+Death
+Inpatient hospitalization
+Persistent or signiﬁcant
+disability
+AEFI cluster Congenital anomaly FOLLOWING
+Parental / community /
+media concern
+EVENTS
+II. Cause-specific AEFIs:
+Following is the cause-specific categorization of serious/severe AEFIs
+
+Table 9.1. Cause-specific type of AEFI ADVERSE Sl. No. Cause-specific type of AEFI Definition
+1. Immunization error-related An event that is caused by inappropriate vaccine
+reaction handling, prescribing or administration and thus by
+its nature is preventable.
+2. Vaccine product-related Vaccine product-related reaction is an event that
+reaction is caused or precipitated by a vaccine due to one
+or more of the inherent properties of the vaccine
+product.
+
+139
+
+======================================================================
+DOC-003 | PDF PAGE 160
+Quality: acceptable_pending_validation
+======================================================================
+3. Vaccine quality defect- An event that is caused or precipitated by a vaccine
+related reaction that is due to one or more quality defects of the
+vaccine product, including its administration device
+as provided by the manufacturer.
+4. Immunization triggered An event arising from anxiety about the
+stress response (earlier immunization.
+Immunization anxiety-
+related reaction)
+5. Coincidental event An event that is caused by something other
+than the vaccine product, immunization error or
+immunization anxiety.
+Reference: CIOMS/WHO 2018
+Note: “Immunization” as used in these definitions means the usage of a vaccine for the purpose(AEFI) of immunizing individuals. “Usage” includes all processes that occur after a vaccine product
+has left the manufacturing/ packaging site, i.e. handling, prescribing and administration of
+the vaccine.
+
+Immunization error-related reactions
+An adverse event can occur as a result of inappropriate handling/ prescribing/ administration
+of a vaccine. It is very important to prevent, identify and rectify these errors. (Table 9.2).
+Programme errors may impact the confidence vaccine beneficiaries have in vaccines in the
+area and will require special advocacy and communication activities to get the immunizationIMMUNIZATION programme back on track.
+
+An immunization error-related reaction may lead to a cluster of events associated with
+immunization. These clusters are usually associated with a particular provider, health facility,
+or even a single vial of vaccine that has been inappropriately prepared or contaminated.
+Immunization error-related reactions can also affect many vials. For example, freezingFOLLOWING vaccine during transport may lead to an increase in local reactions.
+
+Table 9.2 : Immunization error-related reactions
+EVENTS Immunization Examples Related reaction
+Error
+Error in vaccine Exposure to excess heat or cold Systemic or local reactions due to
+(and diluent) (using hard frozen ice packs in changes in the physical nature of
+handling RI) as a result of inappropriate the vaccine, such as agglutinationADVERSE transport, storage or handling of aluminium-based excipients in
+of the vaccine (and its diluent) freeze-sensitive vaccines.
+where applicable. Besides AEFI, there is possibility of
+failure to vaccinate as a result of
+Use of a product after the expiry loss of potency or non-viability of
+date. an attenuated product.
+
+140
+
+======================================================================
+DOC-003 | PDF PAGE 161
+Quality: acceptable_pending_validation
+======================================================================
+Error in vaccine Failure to adhere to a Anaphylaxis, disseminated
+prescribing or contraindication. infection with an attenuated live
+non-adherence to vaccine.
+recommendations Failure to adhere to vaccine Systemic and/or local reactions,
+for use indications or prescription (dose neurological, muscular, vascular
+or schedule). or bony injury due to incorrect
+injection site, equipment or
+Use of reconstituted vaccine technique.
+beyond the recommended Contamination of the vaccine
+period. (usually with bacterium
+Staphylococcus aureus), leading
+to local tenderness and tissue
+infiltration, vomiting, diarrhea,
+cyanosis, high temperature, (AEFI)
+dehydration and death within a few
+hours after administration, if not
+managed in time.
+Error in Use of an incorrect diluent or Reaction due to the inherent
+administration injection of a product other than properties of whatever was
+the intended vaccine. administered other than the
+Incorrect sterile technique or intended vaccine or diluent.
+inappropriate procedure with a Infection at the site of injection IMMUNIZATION multidose vial. / beyond the site of injection,
+local reaction (e.g., suppuration,
+Inadequate shaking of the abscess), systemic effect (e.g.,
+vaccine before use, superficial sepsis or toxic shock syndrome), or
+injection and use of frozen blood borne-virus infection (e.g.,
+vaccine HIV, Hep B or Hep C). Sterile abscesses and local FOLLOWING
+reactions from aluminum
+containing vaccines.
+
+With the introduction of AD syringes, infections due to non-sterile injections have reduced EVENTSsignificantly.
+
+Vaccine product-related reaction
+This is a reaction (an individual body’s response) to the inherent properties of the administered
+vaccine, even when the vaccine has been prepared, handled and administered correctly. ADVERSEExamples of common minor reactions are fever, pain, etc. and severe/serious reactions are
+anaphylaxis, etc.
+
+Vaccine quality defect-related reaction
+This is a defect in a vaccine that occurred during the manufacturing process.
+
+Immunization triggered stress response (earlier Immunization anxiety-related reaction)
+It is a response to the stress some individuals may feel about getting an injection and
+encompasses a spectrum of manifestations ranging from a vasovagal reaction (fainting),
+hyperventilation to a dissociative neurological symptom reaction which includes non-
+epileptic seizures (formerly known as a conversion reaction). Clinical presentations include
+
+141
+
+======================================================================
+DOC-003 | PDF PAGE 162
+Quality: acceptable_pending_validation
+======================================================================
+fainting, light-headedness, and dizziness, tingling around the mouth and in the hands.
+Younger children may react with vomiting, breath-holding, which, in some cases can lead to
+a brief period of unconsciousness and convulsions.
+
+Immunization stress-related response are common in adults, adolescents and children over
+5 years of age, resulting from pain of injection and is unrelated to the content of the vaccine.
+These are common in mass vaccination campaigns.
+
+To minimize this anxiety response, it is advisable that the beneficiaries and caregivers are
+explained about the vaccine and its process before vaccination. If possible, the vaccinator
+needs to segregate potential recipients from those who received the vaccine. For management
+of such events, please refer to the paragraph on managing AEFI.
+
+Coincidental events(AEFI) Coincidental event– this means that the event has occurred after immunization and is not
+caused due to the vaccine or process of administration. These events have only a temporal
+association, i.e., event happening after immunization, and are not causally related. Vaccines
+are normally scheduled early in life when infections and other illnesses are common, or when
+underlying congenital or neurological conditions are manifested. It is, therefore, possible to
+encounter many events, including deaths, which may be falsely attributed to vaccine through
+chance association. Immediate investigation as a response is critical to the community’s
+concern about vaccine safety and to maintain public confidence in immunization.IMMUNIZATION
+
+9.3. Reporting of AEFIs
+
+If the health worker comes across an adverse event following vaccination, it should be
+reported. AEFI can be reported after any vaccine whether
+Given in UIP schedule or notFOLLOWING o
+o Given in government or private setting
+o Beneficiary is a child or adult
+AEFI registers at PHCs, CHCs, etc.EVENTS • All ANMs should notify all AEFIs (serious, severe and minor) of their respective areas
+immediately and document the details in an AEFI register (see Annexure D) to be
+maintained at all centers from PHC upward. Medical Officer In-charge of the center should
+analyze the information regularly to look for any pattern or preventable programme
+errorsADVERSE • A serious or severe AEFI case needs to be reported immediately to the concerned Medical
+Officer or to DIO
+• The medical officer will fill a hard copy of CRF, sign it and forward it to DIO, who will verify,
+countersign and upload the information and scanned copy of CRF in SAFE-VAC
+
+Reporting of AEFIs in U-WIN: The vaccinators can report the AEFIs through U-WIN. The
+details about the reporting in U-WIN in mentioned in unit 13
+
+Reporting in Health Management Information System (HMIS)
+In the current HMIS system, there are formats for reporting of various data primarily related
+to RCH from facilities specifically sub-centers, PHCs/wellness centres, CHCs, sub-divisional
+hospitals, district hospitals and medical colleges. In case of sub-centres (HWC-Sub-centre),
+
+142
+
+======================================================================
+DOC-003 | PDF PAGE 163
+Quality: acceptable_pending_validation
+======================================================================
+the number of AEFI cases reported during the month is recorded under section 8.6 Adverse
+Event Following Immunization (AEFI). There are four rows under this section as follows:
+
+Fig. 9.2. HMIS Monthly service delivery reporting format
+
+(AEFI)
+
+Please note that deaths (reported under 8.6.3a) will also be reported under 8.6.3.
+
+ANMs should enter “0” in the relevant row in the formats, if no AEFI has been reported. Thenumbers need to be entered separately for “In facility” and “Outreach” as may be the case. IMMUNIZATION
+
+9.4. Managing AEFIs
+
+Health workers must have a humane, sensitive and empathetic approach in dealing with AEFI
+cases. Timely attention and management of AEFIs can prevent serious clinical consequences FOLLOWINGand helps in maintaining confidence of the caregiver.
+
+At the session site
+Health workers must be vigilant so that AEFIs can be prevented, detected timely andmanaged. EVENTS
+
+Preparedness: At the session site, health worker or vaccinator should follow the guidelines
+as mentioned below:
+ Ensure recipients wait for 30 minutes at session site after vaccination and monitor the
+health condition of the recipient ADVERSE
+ To reduce chances of occurrence of Immunization stress related responses, minimize
+overcrowding by proper planning of immunization sessions and reduce waiting time.
+Prepare vaccines out of recipient’s view, ensure privacy during the procedure and keep
+the beneficiaries engaged during the observation period
+ After vaccination, inform the vaccine recipient
+i. About any minor events which may occur
+ii. Adverse events such as mild to moderate fever, local pain and swelling at injection
+site, malaise, etc.:
+a. Syrup Paracetamol-125mg/5ml (for infants and children) or tablet Paracetamol
+(for adults) SOS with a minimum interval of 4-6 hours between two doses
+b. Ask the beneficiary to visit the nearest health facility, if minor adverse events
+
+143
+
+======================================================================
+DOC-003 | PDF PAGE 164
+Quality: acceptable_pending_validation
+======================================================================
+persist beyond 2-3 days
+iii. In case of adverse event/discomfort/illness, other than minor events, the beneficiary
+should visit the nearest health facility
+ Anaphylaxis kit with inj. adrenaline within expiry date must be available at outreach
+session site
+ Inform Medical Officer immediately by telephone about serious/severe AEFIs
+ Emergency numbers (102, 108, etc.) for transporting case to AEFI management center /
+higher health facility with vaccinator team
+
+Fig. 9.3: Contents of Anaphylaxis kit Fig. 9.4 Contents of an AEFI treatment kit
+(AEFI)
+IMMUNIZATION
+
+The differences in anaphylaxis kit and AEFI kit are mentioned in table 6.12 below.FOLLOWING Table 9.2: Difference between AEFI kit and Anaphylaxis kit
+Anaphylaxis kit AEFI kit
+At immunization session site At health facility well equipped to manage
+anaphylaxis (PHC/CHC/district hospital, etc.)EVENTS For use by ANM/ Health worker/vaccinator For use by medical officer
+Contains adrenaline, tuberculin/insulin In addition to contents of the Anaphylaxis
+syringes, 24/25 G one-inch needles, swabs, kit, contains intubation and resuscitation
+guidelines/job aid with dose calculation equipment, hydrocortisone (injection and
+tablet), ringer lactate, normal saline, 5 %ADVERSE dextrose, IV drip set, scalp vein sets.
+
+Managing AEFI when it occurs
+When a serious or severe adverse event occurs, you should immediately:
+o Provide immediate first aid: lay child flat; ensure airway is clear. If child is unconscious,
+put in semi-prone position
+o Refer to the MO (PHC) or nearest AEFI management centre for prompt treatment.
+Accompany the patient if needed
+o Inform the MO (PHC) at the health centre immediately by the fastest means possible e.g.
+telephonically
+o Report and assist in investigation of AEFIs
+
+144
+
+======================================================================
+DOC-003 | PDF PAGE 165
+Quality: acceptable_pending_validation
+======================================================================
+Treat minor/non-serious AEFIs symptomatically as per Table below:
+
+Table no 9.4. Minor reactions due to vaccines
+Minor vaccine reactions Treatment When to report
+Local reaction (pain, • Cold cloth at injection site • In case of an abscess
+swelling, redness) • Give Paracetamol
+Fever > 38.5°C • Give extra fluids • When accompanied by
+• Give tepid sponging other symptoms
+• Give Paracetamol
+Irritability, malaise and • Give extra fluids • When severe or unusual
+systemic symptoms • Give Paracetamol
+(AEFI)9.5. Use of syrup Paracetamol following vaccinations24
+
+Some common minor adverse events following immunization are local reactions, pain
+at injection site and fever. High-grade fever following vaccination may precipitate febrile
+seizure in susceptible infants. The ANM should give age-appropriate dose to all children who
+have got Pentavalent vaccine or DPT with an instruction to give Paracetamol in case of fever
+or pain in injection site. The recommended dose of Paracetamol is 10-15mg/kg body weight
+every 4-6 hours with a maximum dose of four doses in 24 hours. The recommended doses
+and frequency of administration of Paracetamol syrup (125 mg/5 ml) as per age is as follows: IMMUNIZATION
+
+Table 9.5: Age wise dose of Paracetamol syrup (125 mg/5 ml) in infants
+Age group Dose How often (in 24 hours)
+6 weeks-6 months 2.5 ml
+6-24 months 5 ml SOS or 4-6 hourly following vac
+2-4 years 7.5 ml cination# FOLLOWING
+4-6 years 10 ml
+* Paracetamol is not recommended in children weighing <2 kg.
+# Maximum four doses in 24 hours with a gap of at least four hours between two doses. EVENTS Note:
+1. Dispense one bottle of 60 ml syrup Paracetamol 125 mg/5 ml after every dose of
+Pentavalent and DPT.
+2. Use the dosage chart to choose volume of single dose of Paracetamol required to be
+given as per age group. ADVERSE 3. Show the mark on the cap till which the syrup has to be filled to the caregiver and instruct
+to:
+• Administer age-appropriate dose of syrup Paracetamol ONLY WHEN THERE IS FEVER.
+• Not administer more than four doses a day
+• USE only the cap supplied with the Paracetamol syrup bottle to measure and
+administer syrup Paracetamol to the child
+• Shake the bottle for 10 seconds before use if suspension is supplied in place of syrup.
+• Refer the child to a doctor if the fever is >38° C (100.4° Fahrenheit)
+
+Caregivers should be informed and encouraged to practice non-pharmacological methods
+like breastfeeding before, during and after immunization for relieving pain and crying. Other
+
+145
+
+======================================================================
+DOC-003 | PDF PAGE 166
+Quality: acceptable_pending_validation
+======================================================================
+methods like sponging, skin to skin contact and keeping with mother are also helpful in
+reducing pain, fever and crying after immunization. A feverish child can be cooled with a
+tepid sponge or bath, and by wearing cool clothing. Extra fluids need to be given to feverish
+children. For a local reaction, a cold cloth applied to the site may ease the pain.
+
+Refer the child to the hospital, if a child develops fever indicated by;
+• An axillary temperature of 38°C or 100.4°Fahrenheit or higher
+• Or feels hot to touch
+
+For more information, please refer to “Guidelines on use of syrup Paracetamol following
+vaccinations” by Ministry of Health and Family Welfare, Govt of India.
+
+9.6. First line Management of Anaphylaxis in Field Settings(AEFI)
+Anaphylaxis and its manifestation:
+
+Anaphylaxis is a very rare but severe and potentially fatal allergic reaction.
+
+The whole body is affected, often within minutes of exposure to the allergen (substance
+causing the allergic reaction), but sometimes after hours. It occurs because the immune
+system overreacts to an allergen and causes secretion of chemical substances that causeIMMUNIZATION swelling of blood vessels. Common allergens include foods such as peanuts, dairy products,
+eggs, etc. and non-foods such as wasp or bee sting, medications, vaccines, latex, etc. The
+symptoms of an anaphylactic reaction include generalized flushing of the skin, nettle rash
+(hives) anywhere on the body, swelling of throat and mouth, difficulty in swallowing or
+speaking, alterations in heart rate, severe asthma, abdominal pain, nausea and vomiting,
+sudden feeling of weakness (drop in blood pressure), collapse and unconsciousness.FOLLOWING Recognition of anaphylaxis
+In anaphylaxis, there is sudden onset of symptoms which rapidly worsens. Individual may
+complain of difficulty in breathing and/or giddiness/loss of consciousness, hypotension,
+skin changes such as generalized rashes, swelling of the lips and tongue (angioedema), hivesEVENTS (urticaria) and flushing. The person may have had a severe allergic reaction or anaphylaxis in
+the past. However, this may be the first time. Sudden onset and rapid progression of ≥ 1 signs
+and symptoms of any of the two systems (respiratory, cardiovascular and dermatological/
+mucosal) should be suspected as a case of anaphylaxis.ADVERSE
+9.7. Role of ANM/ vaccinator in initial management of anaphylaxis
+
+ANMs are in continuous contact with the community and are responsible for delivery of
+multiple health services, including immunization, antenatal care, reproductive and child
+health. They are trained on safe injection practices. In order to initiate the process of timely
+management of anaphylaxis cases by ANMs, they need to be trained for:
+1) Early recognition of a case of anaphylaxis
+2) Immediate administration of a single age-appropriate dose of injection adrenaline
+intramuscularly. This injection is to be given using 1 ml syringe with 24/25 gauge 1 inch
+detachable needle.
+3) Arranging immediate transportation of patient to the nearest health facility/ center (well
+equipped to manage anaphylaxis)
+
+146
+
+======================================================================
+DOC-003 | PDF PAGE 167
+Quality: acceptable_pending_validation
+======================================================================
+4) Providing details of the patient to medical officer for follow up and proper documentation
+in records and reports
+
+Fig. 9.5 Steps for Initial Management of Anaphylaxis
+
+Steps to be taken by an ANM (AEFI)a) Assess case and suspect anaphylaxis
+b) Initial management of suspected anaphylaxis case with one time use of injection
+adrenaline
+c) Transporting suspected anaphylaxis case to the nearest health facility
+d) Inform medical officer and documentation
+
+a) Assess case and suspect anaphylaxis
+A case of anaphylaxis is suspected if the following criteria are met: IMMUNIZATION
+FOLLOWING
+
+Usually respiratory, dermatological and cardiovascular systems are involved in anaphylaxis.
+The signs and symptoms under each of the three systems are listed in table below. EVENTS
+Table 9.6. Signs and symptoms of Anaphylaxis
+System Signs and Symptoms
+Respiratory • Swelling in tongue, lip, throat, uvula or larynx
+• Difficulty in breathing • Stridor (Harsh vibrating sounds during breathing) ADVERSE
+• Wheezing (breath with whistling or rattling sound in the chest)
+• Cyanosis (bluish discoloration of arms and legs, tongue, ears, lips,
+etc.)
+• Grunting (noisy breathing)
+Cardiovascular • Decreased level /loss of consciousness (fainting, dizziness)
+• Low blood pressure (measured hypotension)
+• Tachycardia (increased heart rate, palpitation)
+
+147
+
+======================================================================
+DOC-003 | PDF PAGE 213
+Quality: acceptable_pending_validation
+======================================================================
+Frequently Asked Questions
+
+General queries on immunization
+
+1. Why are vaccines administered at specific sites?
+Vaccines are administered at specific sites to maintain uniformity and for helping
+surveyors in verifying the receipt of the particular vaccine. e.g., BCG is administered on
+the left upper arm.
+
+2. Why should there be a minimum gap of 4 weeks between two doses of a vaccine?
+There should be a minimum of 4 weeks gap between two doses because decreasing
+the interval between doses may not achieve optimal antibody production required for protection. QUESTIONS
+
+3. How long can a bottle of Vitamin A be used, once opened?
+A Vitamin A bottle, once opened, should be used within 8 weeks. Write the date of ASKED
+opening on the bottle. It must be kept away from direct sunlight. Please refer to the
+latest guideline provided by the Child Health division for the same. Guidance on Vitamin
+A administration is revised and updated from time to time. In routine immunization,
+Vitamin A is administered at 9 months, 16-18 months and then at the interval of 6 months
+till the age of 5 years. A total of 9 doses are given under routine immunization.4. What is the dose of Zinc to be used along with ORS in the treatment of diarrhea? FREQUENTLY
+The dose of zinc for infants aged 2–6 months is 10 mg of dispersible tablet in expressed
+breast milk for 14 days. For children 6 months to 5 years of age, it is 20 mg of dispersible
+tablet for 14 days. Guidance on Zinc administration is revised and updated from time
+to time. Please refer to the latest guideline provided by the Child Health division for the
+same.
+
+Queries on immunization schedule
+
+1. If a child is brought late for a subsequent dose, should one restart with the first dose
+of a vaccine?
+No, do not restart the schedule again; pick up where the schedule was left off. For
+example, if a child who has received BCG, Penta 1 and bOPV 1 at 5 months of age returns
+at 11 months of age, then vaccinate the child with Penta 2, bOPV 2, MR 1, fIPV1, Rotavirus
+vaccine 1, PCV 1 and JE 1 (where applicable).
+
+193
+
+======================================================================
+DOC-003 | PDF PAGE 214
+Quality: acceptable_pending_validation
+======================================================================
+2. If a child who has never been vaccinated is brought in at 9 completed months but
+before 12 completed months of age, then, can all the due vaccines be given to a child
+on the same day?
+Yes, all the due vaccines can be given during the same session but at recommended
+injection sites, using separate AD syringes. It is safe and effective to give BCG, Pentavalent,
+bOPV, IPV, MR, RVV, PCV, JE (where applicable) vaccines and Vitamin A at the same time to
+the 9-month-old child, who has never been vaccinated. NEVER MIX TWO VACCINES IN ONE
+SYRINGE. Always use separate syringe for one vaccine.
+
+If more than one injection has to be given in one limb then ensure that the distance
+between the two injection sites is at least 1 inch apart.
+
+3. What are the upper age limits for various vaccines?
+According to National Immunization Schedule, some vaccines have an upper age limit
+for administration and these vaccines should not be administered once that age limit
+is crossed. The vaccines should not be administered once that age limit is crossed. The
+vaccines should be given to the following ages as per UIP guidelines:
+• BCG: up to one year of age for childhood vaccination
+• Hepatitis B (Birth dose): till 24 hours of birth
+• bOPV-0: till 15 days of birth
+• bOPV: upto five years of age
+• IPV: Till 1 year of ageQUESTIONS • Pentavalent: Till 1 year of age
+• RVV: Till 1 year of age
+• PCV: Till 1 year of age
+• MR: up to five years in UIP and in MR campaigns, the vaccine is given upto 15 years ageASKED group
+• DPT: up to 7 years, beyond this age administer the Td vaccine
+• JE (both live & killed): up to 2 years
+
+Only the above-mentioned vaccines have upper age limits for starting the first dose.
+Efforts should be made to ensure that all vaccines are given at the recommended ages, or
+closer to it.FREQUENTLY
+For Pentavalent, IPV and PCV, if at least one dose is given before one year of age, then
+remaining doses can be administered, and the schedule must be completed at the earliest.
+
+If the first dose is not administered before one year of age, then these vaccines cannot be
+administered to the child under UIP.
+
+4. If a child who has never been vaccinated is brought in after completing 12 months of
+age, (beyond one year) what vaccines would you give?
+While vaccinating this child, keep the aforementioned upper age limits for each vaccine in
+mind.
+
+This child should be administered DPT 1, bOPV 1, MR-1, JE-1 (if applicable) and also
+Vitamin A solution. The subsequent doses of DPT (2 and 3), bOPV (2and 3), MR-2, and
+JE-2 should be given at an interval of 4 weeks. Give booster dose of bOPV and DPT at a
+minimum of 6 months after administering bOPV 3/DPT 3.
+
+194
+
+======================================================================
+DOC-003 | PDF PAGE 215
+Quality: acceptable_pending_validation
+======================================================================
+As per the national immunization schedule this child need not be given – BCG, Rotavirus,
+Penta and IPV, PCV.
+
+5. Which vaccines can be given to a child between 1 and 5 years of age who has never
+been vaccinated?
+This child should be administered 3 doses of DPT, 3 doses of bOPV, 2 doses of MR and 2
+doses of JE (where applicable) and 2ml of Vitamin A solution. These doses should be given
+at an interval of 4 weeks. Such a child will not receive BCG, Hepatitis B, Rotavirus, Penta,
+PCV and IPV.
+
+Give booster dose of bOPV/DPT at a minimum of 6 months after administering bOPV 3/
+DPT 3.
+*Note: If an unvaccinated child is more than 16 months of age remember the interval between MR 1 and MR 2
+is 4 weeks and for JE 1 and JE 2 (where applicable) the interval is also 4 weeks.
+
+6. Which vaccines can be given to a child between 5 and 7 years of age who has never
+been vaccinated?
+Give of DPT 1, 2 and 3 at 4 weeks intervals. Give booster dose of DPT at a minimum of 6
+months after administering DPT 3 up to the age of 7 years.
+
+In case the child is near to the 7th year, start with DPT. Once this child crosses 7 years, Td
+vaccine should be used in place of DPT for the remaining doses. Thereafter, this child QUESTIONS continues to receive the Td vaccine at 10 years and 16 years as per the NIS.
+
+7. Why are the DPT, Hep B (birth dose), IPV and Pentavalent vaccines given in the
+anterolateral mid-thigh and not the gluteal region (buttocks)? ASKED The gluteal muscles are not well developed in less than one year of age. Therefore, giving
+injection in the gluteal region can damage the sciatic nerve. Moreover, vaccine deposited
+in the fat of the gluteal region does not invoke the appropriate immune response.
+
+Vaccine-specific FAQs2 FREQUENTLYBCG
+
+1. Why is BCG given only up to 1 year age of the child in UIP?
+Most children acquire natural clinical/sub-clinical tuberculosis infection by the age
+of 1 year. This protects them against severe forms of childhood tuberculosis, e.g., TB
+meningitis and miliary disease. Hence as per the current NIS, BCG is given only up to 1
+year of age of child. Any change in the schedule shall be intimated appropriately by a
+Government Order.
+
+2. If no scar appears after administering BCG, should one re-vaccinate the child?
+There is no need to re-vaccinate the child even if there is no scar.
+
+3. Why do we give 0.05 ml dose of BCG to newborns (below 1 month of age)?
+Dose of 0.05 ml is sufficient to elicit adequate protection in newborn under 1 month of
+age.
+
+195
+
+======================================================================
+DOC-003 | PDF PAGE 216
+Quality: acceptable_pending_validation
+======================================================================
+Hepatitis B
+
+4. What is the “birth dose” of hepatitis B?
+This refers to the dose given within 24 hours of birth. A child vaccinated with Hep B after
+more than 24 hours of birth is not considered to have received the birth dose.
+
+5. Why is the birth dose of the Hepatitis B vaccine given only within 24 hours of birth?
+The birth dose of the Hepatitis B vaccine is effective in preventing perinatal transmission
+of hepatitis B only if given within the first 24 hours.
+
+6. Why is Hepatitis B vaccine in combination with Pentavalent vaccine given only till 1
+year of age?
+Hepatitis B in combination with Pentavalent vaccine if given after 6 weeks and upto 1
+year of age because infections during the first year of age have a 90% chance of becoming
+chronic as compared to 30% during 1–5 years and 6% after 5 years. Persons with chronic
+infection have 15–25% risk of dying prematurely due to HBV- related liver cirrhosis and
+cancer.
+
+Pentavalent Vaccine
+
+1. What is Pentavalent vaccine?
+Pentavalent vaccine is a vaccine that contains five antigens (Diphtheria + Pertussis +QUESTIONS Tetanus+ Hepatitis B + Haemophilus influenzae type b).
+
+2. How is Pentavalent vaccine more advantageous?
+• The addition of Hib vaccine provides protection against Haemophilus InfluenzaeASKED
+type b related diseases (bacterial meningitis, pneumonia and others)
+• The benefit of the Hepatitis B combination in Pentavalent is explained as below
+• Operationally, the Pentavalent vaccine per se shall reduce injection load from 9
+(3 for DPT, 3 for Hep B & 3 for Hib) to 3 (reduction of 6 injections). However, other
+vaccines will be given as per the NIS and their injection load is not affected
+• With introduction of Pentavalent, 1 antigen was added, while number of injections
+reduced to 3FREQUENTLY
+
+3. What is the schedule for Pentavalent vaccine?
+As per the National Immunization Schedule, three doses of Pentavalent vaccine are to
+be administered. The first dose is given only after a child is 6 weeks old. The second and
+third doses are given at 10 and 14 weeks of age, respectively. There is no booster dose
+recommended under UIP.
+
+4. For what reasons should a child not be given Pentavalent vaccine?
+• A child below 6 weeks of age should not be given the Pentavalent vaccine
+• Severe allergic reactions – although serious side effects have not been reported, a
+child who has had a severe reaction to the Pentavalent vaccine earlier should not be
+given another dose
+• Children with moderate or severe acute illness should not be administered a
+Pentavalent vaccine until their condition improves. Minor illnesses, however, such as
+upper respiratory infections (URI) are not a contraindication to vaccination
+
+196
+
+======================================================================
+DOC-003 | PDF PAGE 217
+Quality: acceptable_pending_validation
+======================================================================
+5. What vaccine will be given to a child who has received at least one dose of Pentavalent
+vaccine before his/her first birthday?
+If a child has received at least one dose of Pentavalent vaccine before his/her first
+birthday, the child should be administered the due Pentavalent doses at a minimum
+interval of 4 weeks, at the earliest available opportunity.
+
+6. What are the common side-effects of Pentavalent vaccine?
+Pentavalent vaccine has not been associated with any serious side effects. However,
+redness, swelling and pain may occur at the site where the injection was given. These
+symptoms may appear the day after the injection is given and last from 1 to 3 days. Less
+commonly, children may develop a fever for a short time after immunization. The child
+should be given syrup Paracetamol (125 mg per 5ml) to relieve pain.
+
+7. Why is the Haemophilus Influenzae Type b (Hib) vaccine in combination with
+Pentavalent vaccine given only till 1 year of age?
+Hib B is one of the leading causes of meningitis and pneumonia in children aged less
+than 5 years. Hib most commonly occurs in less than 5 years (4mths-18mths are at the
+highest risk). It is important to prevent disease and immunize very early in life. Beyond
+1 year, the child is assumed to have been affected with natural infection, hence the
+vaccination shall have no role.
+
+Rotavirus vaccine QUESTIONS
+1. How effective is the Rotavirus vaccine?
+Sanitation and hygiene improvements have less impact on the transmission of Rotavirus
+diarrhea which is thought to be due to person-to-person contact. The only specific ASKED intervention strategy is immunization.
+
+The available Rotavirus Vaccines are observed to be effective in preventing severe rotavirus
+diarrhoea by 54-60%. The protective effect of the Rotavirus vaccine lasts through 2nd year
+of life.
+
+2. Will vaccination with Rotavirus vaccine prevent all diarrheas? FREQUENTLY No, it does not prevent all diarrheas. Diarrhea is caused by many organisms of which
+Rotavirus is one of the leading causes for diarrhoea in children. Rotavirus vaccine is
+effective in preventing diarrhoea due to Rotavirus only. So, the child may still get diarrhea
+due to other germs and causes even after receiving Rotavirus vaccine.
+
+The Rotavirus vaccine along with other interventions for prevention and management
+of diarrhea including exclusive breastfeeding for 6 months and continued breastfeeding
+with appropriate complementary feeding, vitamin A supplementation in children
+9-59 months, early detection and appropriate case management of diarrhea with oral
+rehydration solution (ORS) and zinc (for 14 days), access to safe drinking Water, Sanitation
+and Hygiene interventions (WASH), will help in reducing under-five mortality due to
+diarrhea.
+
+3. What should be done if a child has received one or two doses of Rotavirus vaccine in
+a private facility?
+If the parents want to vaccinate their child from the public sector after receiving one or
+
+197
+
+======================================================================
+DOC-003 | PDF PAGE 218
+Quality: acceptable_pending_validation
+======================================================================
+two doses of Rotavirus vaccine in a private facility, the remaining doses may be provided
+as per the NIS. Under the UIP, interchangeability between different Rotavirus vaccines is
+permitted.
+
+4. What If the child spits out the Rotavirus vaccine or vomits immediately after having
+it?
+Repeat the dose (2ml). In case an incomplete dose is administered (the infant spits out or
+regurgitates most of the vaccine), repeat the dose in the same vaccination visit. To prevent
+spitting, please position the tip (nozzle) of the 3ml oral syringe towards the inner cheek
+(buccal cavity). Administer the vaccine slowly. Avoid administering the vaccine over the
+tongue. It should also be ensured that the tip of the syringe (nozzle) is not touched with
+finger before administration.
+
+Inactivated Poliovirus vaccine
+
+1. What is IPV?
+IPV refers to Inactivated Poliovirus Vaccine administered by injection and it contains all
+3 types of polioviruses. Evidence suggests that IPV vaccine, when used along with bOPV
+(which contains only Type 1 and Type 3 live attenuated vaccine viruses), increases the
+protection of the individual as well as the community. IPV together with OPV prevents
+re-emergence and reinfection of wild poliovirus (WPV). Trivalent OPV (tOPV) has been
+withdrawn globally in 2016 from all countries and only bOPV is in use in its place.QUESTIONS
+2. Will IPV (injection) replace OPV (drops)?
+No, IPV (injection) will not replace bOPV (polio drops), since IPV is recommended to be
+administered in addition to bOPV.ASKED
+3. What is the benefit of IPV?
+IPV is the only available vaccine which gives protection against Polio virus type 2 apart
+from Polio virus type 1 and 3. It provides much-needed additional protection against
+polio and protects a child as well as other children in our community. Evidence shows
+that when IPV is used along with bOPV, it builds better mucosal (intestinal) immunity
+than when bOPV is used alone; it thereby increases both the protection of the individualFREQUENTLY and the community. To maximize childhood immunity and move towards global polio
+eradication, it is recommended that both vaccines be used together.
+
+4. Is IPV safe?
+Yes, IPV is considered very safe, whether given alone or in combination with other vaccines.
+
+5. Are there any contraindications for use of IPV?
+IPV should not be administered to children with a documented or known allergy to the
+following antibiotics - streptomycin, neomycin or polymyxin B, or with a history of a
+previous allergic reaction after IPV injection.
+
+6. Is it safe to give IPV and bOPV together?
+Yes, it is absolutely safe to give IPV and bOPV together. It is also important – and best – for
+a child to receive both IPV and OPV. Together, these two vaccines provide safe and strong
+protection against polio. If a child only receives one of the vaccines they will not be as
+well protected as the child that has received both the vaccines. Primary doses of bOPV
+(bOPV1, and bOPV 3) should be completed as per schedule.
+
+198
+
+======================================================================
+DOC-003 | PDF PAGE 219
+Quality: acceptable_pending_validation
+======================================================================
+7. How and when is IPV to be administered?
+fIPV is to be given as a fractional dose (0.1 ml) intradermally in the Right arm of the child.
+Fractional IPV (fIPV) is given in 3 doses at 6 and 14 weeks along with bOPV 1 and bOPV 3
+and third dose of fIPV is to be given at 9-11 months on Left upper arm.
+
+Measles and Rubella vaccine
+
+1. Does a child need to be vaccinated if she or he has history of any fever-rash illness
+including measles or rubella disease?
+Yes. There are multiple causes of fever rash like illness. Therefore, every child must be
+vaccinated with two doses of MR vaccine, as per the national immunization schedule at
+the recommended ages, irrespective of any past fever-rash illness.
+
+2. If a child has received the Measles-Rubella (MR) vaccine before 9 months of age, is it
+necessary to repeat the vaccine later?
+If it is given before 9 months, it has to be repeated as per the National Immunization
+Schedule, i.e after the completion of 9 months until 11 months of age as 1st dose and at
+16-23 months as 2nd dose in RI.
+
+3. If a child comes after 2 years for the first dose of MR vaccine, then can he/she get the
+second dose?
+All efforts should be made to immunize all children at the right age i.e. the first dose at completed 9 months to 11 months and the second dose at 16-24 months. However, if a QUESTIONS
+child has missed one dose or both the doses, these need to be given to the child up to the
+age of 5 years at one month interval.
+4. If a child has received all vaccines as per the national immunization schedule, does ASKED
+she or he need to be vaccinated during supplementary MR campaigns?
+Yes, in addition to the recommended national immunization schedule the child (if eligible
+as per age group targeted) must be vaccinated with supplementary MR vaccines during
+campaigns.
+
+5. As MR and JE vaccine doses are recommended for the same age group, can they be given together? FREQUENTLY
+Yes, two live injectable vaccines can be administered simultaneously at different sites,
+otherwise at a minimum interval of 28 days.
+
+Japanese Encephalitis
+
+1. What is the schedule of JE vaccine in the UIP?
+Indigenously manufactured killed JE vaccines are being used under the NIS. And as per
+the interim recommendation from the NTAGI, JE vaccines from various manufacturers
+are programmatically interchanged.
+
+Two doses of JE vaccine are administered in UIP in all JE endemic districts of the country.
+The first dose of JE vaccine is given to infants aged 9–11months along with the first dose
+of MR vaccine and the second dose is given along with DPT booster dose and MR vaccine
+second dose.
+
+199
+
+======================================================================
+DOC-003 | PDF PAGE 220
+Quality: acceptable_pending_validation
+======================================================================
+2. If a child more than 9 months but less than 24 months who has never received any JE
+vaccine comes for immunization, how should JE vaccine be administered?
+The first dose should be given at first contact and the second dose should be given at an
+interval of 1month following the first dose. Remember, that the upper age limit for JE
+vaccine is 2 years.
+
+Pneumococcal Conjugate Vaccine (PCV)
+
+1. What should be done if a PCV dose is delayed?
+The two primary doses and one booster dose of PCV should be given during the first year
+of life. If the doses are delayed within the first year, Doses (both primary and booster)
+must be separated by a minimum interval of at least 2 months, to be given at the next
+scheduled immunization visit. In delayed cases beyond 1 year of age, due doses can be
+given to a child only if a child has received at least one dose of PCV before his/her first
+birthday. For those with at least one previous PCV dose, the series should be completed
+at the earliest available opportunity.
+
+Common health care provider and parent/caregiver questions about multiple injections
+
+2. Will my child experience more pain or discomfort during vaccination when there are
+multiple injections?
+Children may experience slightly more pain or discomfort when there are multipleQUESTIONS injections. However, you should remind parents the pain or discomfort from vaccination
+is very brief – and that even one injection can cause pain or discomfort, with children
+often not noticing the pain or discomfort caused by subsequent injections.ASKED If more immunization visits are used to provide children with need vaccinations that
+means there will be more times when children will experience pain or discomfort from
+vaccinations.
+• Confidence in vaccine effectiveness, such as “Will the vaccines be as effective as if
+given alone?”
+• Concern about adverse events, such as “Is there a greater likelihood of a child
+experiencing an adverse event?”FREQUENTLY
+It is important to remember that giving all the eligible vaccines during the visit is essential.
+It is safe to give multiple injections and you should inform the parents of the safety and
+importance to vaccinate fully. Parents and caregivers will be willing to have their children
+receive multiple injections during the same visit if you answer their questions and
+concerns about the safety and effectiveness of multiple vaccinations.
+
+3. How can you decrease or minimize the pain from multiple vaccine injections?
+There are things that you can do when providing multiple injections to minimize pain.
+Pain during immunization can be decreased by:
+1. Properly restraining the child in cuddle, or straddle position, sudden and unexpected
+movements can be prevented.
+2. Stroking the skin or applying pressure close to the injection site before and during
+injection.
+3. Injecting the least painful vaccine first when two vaccines are being administered
+sequentially during a single office visit.
+4. Performing a rapid intramuscular injection without aspiration.
+
+200
+
+======================================================================
+DOC-003 | PDF PAGE 221
+Quality: acceptable_pending_validation
+======================================================================
+4. Is it safe for children to receive two or three injections of vaccines at one time?
+Yes. Children are given vaccines at a young age because this is when they are most
+vulnerable to polio, diphtheria, whooping cough (pertussis), Hib and pneumococcal
+disease. Vaccination schedules that involve multiple vaccine injections during the same
+visit are based on many years of safety and effectiveness information. An infant’s immune
+system is more than ready to respond to the very small number of weakened and killed
+antigens (bacteria and viruses) in vaccines. However, these same children, if exposed to
+a disease without having been vaccinated, an infant’s immune system may not be strong
+enough to fight the disease.
+
+5. Is it safe for children to receive three vaccine injections at one time?
+Yes. An infant’s immune system is more than ready to respond to the very small number
+of weakened and killed antigens (bacteria and viruses) in vaccines. From the time they are
+born, babies are exposed to thousands of germs and other antigens in the environment
+and their immune systems are readily able to respond to these large numbers of antigenic
+stimuli.
+
+6. Is there any evidence that some multiple injections of vaccines may increase the risk
+for adverse events?
+In most cases, multiple injections carry no greater risk for adverse events. However, these
+risks must be balanced against the risk of disease if one of the vaccinations is not given.Tetanus and adult Diphtheria (Td) vaccine QUESTIONS
+
+1. What is Td vaccine?
+Tetanus and adult diphtheria (Td) vaccine is a combination of tetanus and diphtheria with lower concentration of Diphtheria antigen (d) as recommended for older children ASKED
+and adults.
+
+2. Why Td vaccine needed for pregnant women?
+The use of Td is recommended during pregnancy to protect against maternal and
+neonatal tetanus & Diphtheria during prenatal care. Vaccination during pregnancy also
+serves to boost immunity and increase the duration of protection in those pregnant women who had not received the full set of recommended booster doses. Td also boost FREQUENTLY
+decreasing diphtheria immunity in addition to assuring tetanus protection and help to
+curtail diphtheria outbreaks.
+
+3. What is the sensitivity, storage procedure & handling process, wastage rate for Td
+vaccine?
+• Td is a freeze sensitive vaccine. No reconstitution required for Td vaccine
+• Td vaccine to be stored between +2 to +8 degree Celsius in ILR
+• Shake test is applicable to Td vaccine, to check freezing of Td vaccine. If you find any
+frozen vial of Td vaccine in ILR, do not use the vial.
+• The wastage rate for Td vaccine is 10 %.
+
+201

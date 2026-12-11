@@ -1,0 +1,132 @@
+# Reproducible local CPU benchmark configuration (RQ1 - RQ5)
+seed: 42
+top_k: 10
+questions_path: data/eval/questions.jsonl
+pages_path: data/processed/quality_checked_pages.jsonl
+output_dir: experiments/results
+
+experiments:
+  # RQ1: Chunking comparison (dense hashing baseline)
+  - name: rq1_dense_ft256
+    strategy: dense
+    chunking_strategy: fixed_token
+    chunk_size: 256
+    overlap: 32
+    embedder: hashing-ngram-768
+    translator: none
+    reranker: none
+    generator: none
+
+  - name: rq1_dense_ft512
+    strategy: dense
+    chunking_strategy: fixed_token
+    chunk_size: 512
+    overlap: 64
+    embedder: hashing-ngram-768
+    translator: none
+    reranker: none
+    generator: none
+
+  - name: rq1_dense_ft1024
+    strategy: dense
+    chunking_strategy: fixed_token
+    chunk_size: 1024
+    overlap: 128
+    embedder: hashing-ngram-768
+    translator: none
+    reranker: none
+    generator: none
+
+  - name: rq1_dense_recursive1000
+    strategy: dense
+    chunking_strategy: recursive_char
+    chunk_size: 1000
+    overlap: 150
+    embedder: hashing-ngram-768
+    translator: none
+    reranker: none
+    generator: none
+
+  - name: rq1_dense_sentence1000
+    strategy: dense
+    chunking_strategy: sentence
+    chunk_size: 1000
+    overlap: 150
+    embedder: hashing-ngram-768
+    translator: none
+    reranker: none
+    generator: none
+
+  # RQ4: Sparse (BM25) & Hybrid (RRF / Weighted) on fixed_token 512
+  - name: rq4_bm25_ft512_native
+    strategy: bm25
+    chunking_strategy: fixed_token
+    chunk_size: 512
+    overlap: 64
+    embedder: none
+    translator: none
+    reranker: none
+    generator: none
+
+  - name: rq4_hybrid_rrf_ft512
+    strategy: hybrid_rrf
+    chunking_strategy: fixed_token
+    chunk_size: 512
+    overlap: 64
+    embedder: hashing-ngram-768
+    translator: none
+    reranker: none
+    generator: none
+
+  - name: rq4_hybrid_weighted_ft512
+    strategy: hybrid_weighted
+    chunking_strategy: fixed_token
+    chunk_size: 512
+    overlap: 64
+    embedder: hashing-ngram-768
+    translator: none
+    reranker: none
+    generator: none
+
+  # RQ3: Translate-then-retrieve (oracle English upper-bound)
+  - name: rq3_dense_ft512_oracle_en
+    strategy: dense
+    chunking_strategy: fixed_token
+    chunk_size: 512
+    overlap: 64
+    embedder: hashing-ngram-768
+    translator: oracle_paired_en
+    reranker: none
+    generator: none
+
+  - name: rq3_bm25_ft512_oracle_en
+    strategy: bm25
+    chunking_strategy: fixed_token
+    chunk_size: 512
+    overlap: 64
+    embedder: none
+    translator: oracle_paired_en
+    reranker: none
+    generator: none
+
+  # RQ4 / Phase 7: Reranking
+  - name: rq4_hybrid_rrf_rerank_ft512
+    strategy: hybrid_rrf
+    chunking_strategy: fixed_token
+    chunk_size: 512
+    overlap: 64
+    embedder: hashing-ngram-768
+    translator: none
+    reranker: lexical-overlap-reranker
+    generator: none
+
+  # Phase 8: End-to-end RAG + Safety evaluation
+  - name: rq5_e2e_rag_extractive_safe
+    strategy: hybrid_rrf
+    chunking_strategy: fixed_token
+    chunk_size: 512
+    overlap: 64
+    embedder: hashing-ngram-768
+    translator: oracle_paired_en
+    reranker: lexical-overlap-reranker
+    generator: extractive-safe-baseline

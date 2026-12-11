@@ -1,0 +1,47 @@
+# Colab GPU benchmark configuration for multilingual neural embeddings & cross-encoder reranking
+seed: 42
+top_k: 10
+questions_path: data/eval/questions.jsonl
+pages_path: data/processed/quality_checked_pages.jsonl
+output_dir: experiments/results_colab
+
+experiments:
+  - name: colab_e5_base_ft512
+    strategy: dense
+    chunking_strategy: fixed_token
+    chunk_size: 512
+    overlap: 64
+    embedder: intfloat/multilingual-e5-base
+    translator: none
+    reranker: none
+    generator: none
+
+  - name: colab_bge_m3_ft512
+    strategy: dense
+    chunking_strategy: fixed_token
+    chunk_size: 512
+    overlap: 64
+    embedder: BAAI/bge-m3
+    translator: none
+    reranker: none
+    generator: none
+
+  - name: colab_mpnet_ft512
+    strategy: dense
+    chunking_strategy: fixed_token
+    chunk_size: 512
+    overlap: 64
+    embedder: sentence-transformers/paraphrase-multilingual-mpnet-base-v2
+    translator: none
+    reranker: none
+    generator: none
+
+  - name: colab_bge_m3_rerank_ft512
+    strategy: hybrid_rrf
+    chunking_strategy: fixed_token
+    chunk_size: 512
+    overlap: 64
+    embedder: BAAI/bge-m3
+    translator: none
+    reranker: BAAI/bge-reranker-v2-m3
+    generator: none

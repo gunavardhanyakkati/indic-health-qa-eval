@@ -1,0 +1,26 @@
+{
+  "dataset_name": "indic-health-qa-eval",
+  "version": "1.0.0-draft",
+  "total_records": 200,
+  "pilot_records": 24,
+  "total_base_questions": 50,
+  "answerable_base_questions": 45,
+  "unanswerable_base_questions": 5,
+  "languages": [
+    "en",
+    "hi",
+    "te",
+    "hinglish"
+  ],
+  "review_status": "pending_human_validation",
+  "translation_provenance": {
+    "en": "Human/benchmark-authored in English from source passages",
+    "hi": "Machine-generated draft; requires native Hindi speaker review",
+    "te": "Machine-generated draft; requires native Telugu speaker review",
+    "hinglish": "Machine-generated draft; requires bilingual Hindi-English speaker review"
+  },
+  "source_caveats": [
+    "DOC-002 (Anemia Mukt Bharat Abhiyaan Operational Guidelines, June 2026 candidate) was obtained from a Studocu-labelled PDF and has not been independently verified against an official government source.",
+    "All gold answers and translations are pending_human_validation."
+  ]
+}
