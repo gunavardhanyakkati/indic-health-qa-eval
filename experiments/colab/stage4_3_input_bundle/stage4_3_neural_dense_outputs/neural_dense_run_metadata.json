@@ -1,0 +1,73 @@
+{
+  "timestamp_utc": "2026-12-11T17:38:40.534143+00:00",
+  "snapshot_version": "stage4-v3.1-20261211",
+  "bundle_root": "/content/stage4_3_input_bundle",
+  "bundle_created_utc": "2026-12-11T17:12:13.272405+00:00",
+  "code_provenance": {
+    "git_head_commit": "238e0ce60e0672511368107bd0f8ae277c21c792",
+    "source_mode": "bundled_src_with_sha256_verification",
+    "src_files_verified": 12
+  },
+  "checksums_sha256": {
+    "questions.jsonl": "9bca7d760b877b7f920d57acf667d1588197fe74faa3f90f4aa613fd4b3a7528",
+    "benchmark_eligibility_manifest.jsonl": "739c6d527f5702a885b5040e9aae780603cc0aacb0e7fce70f179fb3fad73ffc",
+    "snapshot_manifest.json": "6c327c471b04a9d3b0e88dbb933e88f5709565c8d18adf2421f84491272ea72e",
+    "quality_checked_pages.jsonl": "067a0813cbdc5195b869fac555a184238b7cee82c137f144ea94625b90517036",
+    "baseline_results.csv": "8b4e5fbb1cc9264846f51ab07f6289f2ac38d0ea857084dac6c99baf7c272ca1",
+    "dense_results.csv": "9752fa5d8999a04dab3061eb95ded32fa836288824bef6e5f36f211bce3a0e0a"
+  },
+  "corpus_provenance_note": "Historical corpus identity limitation: Stage 4.1 and Stage 4.2 did not record corpus SHA-256 checksums, so byte-for-byte historical equivalence with earlier runs cannot be established.",
+  "hardware": {
+    "device": "cuda",
+    "gpu_name": "Tesla T4",
+    "vram_gb": 14.56,
+    "python": "3.13.18",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.24.1",
+    "sentence_transformers": "5.7.0",
+    "faiss": "1.16.1"
+  },
+  "chunking": {
+    "strategy": "fixed_token",
+    "chunk_size": 512,
+    "overlap": 64,
+    "n_chunks": 529
+  },
+  "n_queries": 124,
+  "seed": 42,
+  "top_k": 10,
+  "batch_size": 32,
+  "model_runs": [
+    {
+      "model_name": "intfloat/multilingual-e5-base",
+      "revision": null,
+      "embedding_dim": 768,
+      "prefix_mode": "query:/passage:",
+      "load_time_ms": 22996.08,
+      "embed_build_ms": 12292.21,
+      "total_retrieval_ms": 2316.59,
+      "status": "success"
+    },
+    {
+      "model_name": "BAAI/bge-m3",
+      "revision": null,
+      "embedding_dim": 1024,
+      "prefix_mode": "none",
+      "load_time_ms": 51786.97,
+      "embed_build_ms": 53866.66,
+      "total_retrieval_ms": 2897.95,
+      "status": "success"
+    },
+    {
+      "model_name": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
+      "revision": null,
+      "embedding_dim": 768,
+      "prefix_mode": "none",
+      "load_time_ms": 14859.72,
+      "embed_build_ms": 3328.74,
+      "total_retrieval_ms": 2225.68,
+      "status": "success"
+    }
+  ],
+  "model_failures": []
+}
