@@ -1,0 +1,49 @@
+
+documents:
+  - doc_id: DOC-001
+    title: National Guidelines for Management of Drug Resistant TB
+    organization: Central TB Division
+    topic: tuberculosis
+    version: "2025"
+    path: data/raw/tuberculosis/National-Guidelines-for-Management-of-DR-TB_27-3-2025.pdf
+    active: true
+
+  - doc_id: DOC-002
+    title: Anemia Mukt Bharat Abhiyaan Operational Guidelines
+    organization: Ministry of Health and Family Welfare
+    topic: anemia
+    version: "June 2026"
+    path: "data/raw/anemia/[studocu.com] - AMB Anemia Mukt Bharat Abhiyaan Operational Guidelines.pdf"
+    active: true
+
+  - doc_id: DOC-002-OLD
+    title: Anemia Mukt Bharat Operational Guidelines
+    organization: Ministry of Health and Family Welfare
+    topic: anemia
+    version: "April 2018"
+    path: data/raw/anemia/Anemia-Mukt-Bharat-Operational-Guidelines-FINAL.pdf
+    active: false
+
+  - doc_id: DOC-003
+    title: Routine Immunization Manual for Health Workers
+    organization: Ministry of Health and Family Welfare
+    topic: immunization
+    version: "2024"
+    path: data/raw/immunization/gi_20261019083321043_fee27a.pdf
+    active: true
+
+  - doc_id: DOC-004
+    title: WHO Anaemia Fact Sheet
+    organization: World Health Organization
+    topic: anemia
+    version: "2025-02-10"
+    path: data/raw/who/Anaemia.pdf
+    active: true
+
+  - doc_id: DOC-005
+    title: WHO Tuberculosis Fact Sheet
+    organization: World Health Organization
+    topic: tuberculosis
+    version: "2026-11-12"
+    path: data/raw/who/Tuberculosis.pdf
+    active: true
