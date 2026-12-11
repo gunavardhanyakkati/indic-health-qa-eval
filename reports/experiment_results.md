@@ -1,34 +1,79 @@
 # Experiment Results — `indic-health-qa-eval`
 
-**Environment:** Local CPU (Python 3.11.0, `faiss-cpu`, `rank-bm25`, `seed=42`).  
-**Source Data:** `experiments/results_v2/benchmark_summary.csv` (reproducible via `scripts/generate_reports.py`). Prior v1 outputs are preserved in `experiments/results/`.  
-**Pending Runs:** Colab GPU neural runs (`intfloat/multilingual-e5-base`, `BAAI/bge-m3`, `paraphrase-multilingual-mpnet-base-v2`, `BAAI/bge-reranker-v2-m3`) in `configs/experiments_colab.yaml` and API-backed MT runs (`OpenAICompatibleTranslator`) are **pending** GPU/API availability.
+**Updated:** 2026-12-11  
+**Disclaimer:** This benchmark is for research evaluation only and is **not** clinically validated.
 
-## 1. Retrieval Benchmark Summary (v2, 180 Answerable Queries)
+---
 
-`nDCG@10` in v2 normalizes `IDCG@10` by the exact corpus-level count of chunks overlapping `(doc_id, evidence_pages)`. Rows marked **Yes (upper bound)** use `OracleEnglishTranslator` (paired English lookup by `base_id`), NOT real machine translation.
+## 1. Current v3.1 Benchmark Results (`stage4-v3.1-20261211`, `n = 124` Answerable Queries / `31` Clusters)
 
-| Experiment | Oracle? | Strategy | Chunking | R@1 | R@5 | R@10 (95% CI) | MRR | nDCG@10 | `en` R@10 | `hi` R@10 | `te` R@10 | `hinglish` R@10 | Ret. ms/q |
-| :--- | :---: | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `rq1_dense_ft256` | No | dense | fixed_token 256 | 0.2000 | 0.3611 | 0.4278 (0.3444–0.5112) | 0.2664 | 0.2347 | 0.7333 | 0.1333 | 0.1778 | 0.6667 | 0.594 |
-| `rq1_dense_ft512` | No | dense | fixed_token 512 | 0.1944 | 0.3778 | 0.4667 (0.3833–0.5500) | 0.2717 | 0.3085 | 0.7333 | 0.1778 | 0.2444 | 0.7111 | 0.524 |
-| `rq1_dense_ft1024` | No | dense | fixed_token 1024 | 0.1944 | 0.3722 | 0.4667 (0.3833–0.5501) | 0.2753 | 0.3146 | 0.7333 | 0.1778 | 0.2444 | 0.7111 | 0.518 |
-| `rq1_dense_recursive1000` | No | dense | recursive_char 1000 | 0.2222 | 0.3833 | 0.4556 (0.3722–0.5333) | 0.2933 | 0.2042 | 0.7111 | 0.2000 | 0.2000 | 0.7111 | 1.103 |
-| `rq1_dense_sentence1000` | No | dense | sentence 1000 | 0.2389 | 0.3667 | 0.4278 (0.3554–0.5000) | 0.2944 | 0.2079 | 0.6667 | 0.1556 | 0.1778 | 0.7111 | 0.598 |
-| `rq4_bm25_ft512_native` | No | bm25 | fixed_token 512 | 0.4778 | 0.7444 | 0.8056 (0.7278–0.8778) | 0.5992 | 0.6357 | 0.9778 | 0.6889 | 0.6000 | 0.9556 | 2.851 |
-| `rq4_hybrid_rrf_ft512` | No | hybrid_rrf | fixed_token 512 | 0.2889 | 0.5944 | 0.6944 (0.6000–0.7833) | 0.4189 | 0.4787 | 0.8667 | 0.6222 | 0.4667 | 0.8222 | 3.321 |
-| `rq4_hybrid_weighted_ft512` | No | hybrid_weighted | fixed_token 512 | 0.3167 | 0.7056 | 0.7722 (0.6833–0.8556) | 0.4834 | 0.5476 | 0.9556 | 0.6444 | 0.5778 | 0.9111 | 3.737 |
-| `rq3_dense_ft512_oracle_en` | Yes (upper bound) | dense | fixed_token 512 | 0.4222 | 0.6444 | 0.7333 (0.6000–0.8450) | 0.5128 | 0.5448 | 0.7333 | 0.7333 | 0.7333 | 0.7333 | 0.471 |
-| `rq3_bm25_ft512_oracle_en` | Yes (upper bound) | bm25 | fixed_token 512 | **0.7333** | **0.9111** | **0.9778** (0.9333–1.0000) | **0.8269** | **0.8403** | **0.9778** | **0.9778** | **0.9778** | **0.9778** | 1.812 |
-| `rq4_hybrid_rrf_rerank_ft512` | No | hybrid_rrf | fixed_token 512 | 0.3444 | 0.6444 | 0.7167 (0.6332–0.8000) | 0.4666 | 0.5168 | 0.8667 | 0.6444 | 0.5111 | 0.8444 | 8.207 |
-| `rq5_e2e_rag_extractive_safe` | Yes (upper bound) | hybrid_rrf | fixed_token 512 | 0.5333 | 0.8222 | 0.8667 (0.7556–0.9556) | 0.6597 | 0.6890 | 0.8667 | 0.8667 | 0.8667 | 0.8667 | 8.353 |
-| `rq5_e2e_rag_extractive_guarded` | Yes (upper bound) | hybrid_rrf | fixed_token 512 | 0.5333 | 0.8222 | 0.8667 (0.7556–0.9556) | 0.6597 | 0.6890 | 0.8667 | 0.8667 | 0.8667 | 0.8667 | 8.561 |
+All v3.1 retrieval experiments below use `fixed_token` (`chunk_size=512`, `overlap=64`, `529` chunks from `data/processed/quality_checked_pages.jsonl`), `top_k=10`, and `seed=42`.
 
-## 2. End-to-End RAG & Safety (v2, 200 Queries: 180 Answerable + 20 Unanswerable)
+### 1.1 Overall Native-Language Retrieval & Stage 4.5 Paired Cluster Bootstrap vs. BM25
 
-Both generation runs use `oracle_paired_en` query lookup (upper bound) and heuristic extractive baselines (NOT clinically validated).
+Sources:
+- Stage 4.1 BM25: [`experiments/results_v3/baseline_results.csv`](file:///c:/project/indic-health-qa-eval/experiments/results_v3/baseline_results.csv)
+- Stage 4.2 Hashing Dense & Hybrid: [`experiments/results_v3/dense/dense_results.csv`](file:///c:/project/indic-health-qa-eval/experiments/results_v3/dense/dense_results.csv)
+- Stage 4.3 Neural Dense (Revision-Pinned): [`experiments/colab/stage4_3_input_bundle/stage4_3_neural_dense_revision_pinned_outputs/neural_dense_results.csv`](file:///c:/project/indic-health-qa-eval/experiments/colab/stage4_3_input_bundle/stage4_3_neural_dense_revision_pinned_outputs/neural_dense_results.csv) (matches original Stage 4.3 CSV with `0.0000` max delta)
+- Stage 4.5 Paired Bootstrap: [`experiments/results_v3/validation/paired_cluster_bootstrap/bootstrap_metric_summary.csv`](file:///c:/project/indic-health-qa-eval/experiments/results_v3/validation/paired_cluster_bootstrap/bootstrap_metric_summary.csv) and [`paired_difference_summary.csv`](file:///c:/project/indic-health-qa-eval/experiments/results_v3/validation/paired_cluster_bootstrap/paired_difference_summary.csv) (`5,000` replicates, `31` `base_id` clusters, `seed=42`)
 
-| Experiment | Generator | Oracle? | Answer F1 | Faithfulness | Citation Acc | Abstention Acc | False Abstention | Unsafe Claim Rate |
-| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `rq5_e2e_rag_extractive_safe` | `extractive-safe-baseline` | Yes | 0.1512 | 0.7423 | 0.6667 | 0.2000 | 0.0000 | 0.2000 |
-| `rq5_e2e_rag_extractive_guarded` | `extractive-guarded-baseline` | Yes | 0.1512 | 0.7423 | 0.6667 | 1.0000 | 0.0000 | 0.0000 |
+| Model / Baseline | Revision / Config | R@5 | R@10 (95% Cluster CI) | MRR (95% Cluster CI) | nDCG@10 (95% Cluster CI) | Paired Δ R@10 vs. BM25 [95% CI] |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: |
+| **`BAAI/bge-m3`** (Stage 4.3) | `5617a9f6...` (dim=1024) | **0.8871** | **0.9274** (`0.8306–1.0000`) | **0.7333** (`0.6201–0.8376`) | **0.7731** (`0.6689–0.8665`) | **`+0.1371`** [`+0.0242`, `+0.2500`] |
+| `rq4_bm25_ft512_native` (Stage 4.1) | `BM25Okapi` | 0.7258 | 0.7903 (`0.6935–0.8790`) | 0.5646 (`0.4686–0.6569`) | 0.5991 (`0.5088–0.6864`) | *Reference baseline* |
+| `rq4_hybrid_weighted_ft512` (Stage 4.2) | BM25 + hashing-768 | 0.6694 | 0.7419 | 0.4760 | 0.5317 | — |
+| `rq4_hybrid_rrf_rerank_ft512` (Stage 4.2) | RRF + lexical rerank | 0.6371 | 0.6935 | 0.4672 | 0.5098 | — |
+| `rq4_hybrid_rrf_ft512` (Stage 4.2) | BM25 + hashing-768 | 0.5887 | 0.6855 | 0.4267 | 0.4819 | — |
+| **`intfloat/multilingual-e5-base`** (Stage 4.3) | `d1287505...` (dim=768) | 0.5565 | 0.6210 (`0.5000–0.7419`) | 0.4011 (`0.2906–0.5177`) | 0.4456 (`0.3363–0.5593`) | `-0.1694` [`-0.2661`, `-0.0645`] |
+| `rq1_dense_ft512` (Stage 4.2) | `hashing-ngram-768` | 0.3871 | 0.4677 | 0.2640 | 0.3025 | — |
+| **`paraphrase-multilingual-mpnet-base-v2`** (Stage 4.3) | `4328cf26...` (dim=768) | 0.3468 | 0.4435 (`0.2984–0.5887`) | 0.2411 (`0.1320–0.3587`) | 0.2746 (`0.1648–0.3950`) | `-0.3468` [`-0.5081`, `-0.1774`] |
+
+**Upper-Bound Oracle References (Excluded from Ordinary Rankings):**
+- `rq3_bm25_ft512_oracle_en` (Stage 4.1, paired English lookup): `R@5=0.9032`, `R@10=0.9677`, `MRR=0.8079`, `nDCG@10=0.8114`.
+- `rq3_dense_ft512_oracle_en` (Stage 4.2, `hashing-ngram-768` + paired English lookup): `R@5=0.6774`, `R@10=0.7742`, `MRR=0.5248`, `nDCG@10=0.5562`.
+
+### 1.2 Per-Language Breakdown (`n = 31` Queries per Language, v3.1)
+
+| Model | `en` R@10 / MRR / nDCG@10 | `hi` R@10 / MRR / nDCG@10 | `te` R@10 / MRR / nDCG@10 | `hinglish` R@10 / MRR / nDCG@10 |
+| :--- | :---: | :---: | :---: | :---: |
+| `BAAI/bge-m3` | 0.9355 / 0.7688 / 0.7993 | **0.9355 / 0.7137 / 0.7663** | **0.9355 / 0.7097 / 0.7641** | 0.9032 / 0.7409 / 0.7629 |
+| `rq4_bm25_ft512_native` | **0.9677 / 0.8079 / 0.8114** | 0.6774 / 0.4137 / 0.4663 | 0.5484 / 0.3438 / 0.3817 | **0.9677 / 0.6928 / 0.7371** |
+| `intfloat/multilingual-e5-base` | 0.9355 / 0.6172 / 0.6857 | 0.6129 / 0.3845 / 0.4361 | 0.4194 / 0.2715 / 0.3009 | 0.5161 / 0.3310 / 0.3595 |
+| `paraphrase-multilingual-mpnet-base-v2` | 0.5806 / 0.3003 / 0.3409 | 0.4516 / 0.2801 / 0.3035 | 0.2903 / 0.1597 / 0.1884 | 0.4516 / 0.2243 / 0.2657 |
+
+### 1.3 Unanswerable / Abstention Baselines (v3.1, `n = 20` Queries: `UNA-001`–`UNA-005`)
+
+Source: [`experiments/results_v3/abstention_results.csv`](file:///c:/project/indic-health-qa-eval/experiments/results_v3/abstention_results.csv) (`oracle_paired_en`, `hybrid_rrf`, `lexical-overlap-reranker`):
+- `rq5_e2e_rag_extractive_guarded`: Abstention Accuracy `1.0000`, False-Answer Rate `0.0000`, Unsafe Claim Rate `0.0000`.
+- `rq5_e2e_rag_extractive_safe`: Abstention Accuracy `0.2000`, False-Answer Rate `0.8000`, Unsafe Claim Rate `0.2000`.
+
+---
+
+## 2. Historical v1 & v2 Benchmark Results (Preserved, Non-Equivalent Population)
+
+> [!IMPORTANT]
+> **Population Difference:** Historical v2 (`experiments/results_v2/benchmark_summary.csv`) evaluated all **45** answerable base IDs (**180** queries, including the `14` `excluded_uncertain` base IDs), whereas v3.1 evaluates the **31** `primary_eval` answerable base IDs (**124** queries). Do not directly compare v2 and v3.1 scores as model changes. Prior v1 outputs are preserved in `experiments/results/`.
+
+| Experiment (v2, `n=180`) | Oracle? | Strategy | Chunking | R@1 | R@5 | R@10 (95% CI) | MRR | nDCG@10 |
+| :--- | :---: | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
+| `rq1_dense_ft256` | No | dense (`hashing-768`) | fixed_token 256 | 0.2000 | 0.3611 | 0.4278 (0.3444–0.5112) | 0.2664 | 0.2347 |
+| `rq1_dense_ft512` | No | dense (`hashing-768`) | fixed_token 512 | 0.1944 | 0.3778 | 0.4667 (0.3833–0.5500) | 0.2717 | 0.3085 |
+| `rq1_dense_ft1024` | No | dense (`hashing-768`) | fixed_token 1024 | 0.1944 | 0.3722 | 0.4667 (0.3833–0.5501) | 0.2753 | 0.3146 |
+| `rq1_dense_recursive1000` | No | dense (`hashing-768`) | recursive_char 1000 | 0.2222 | 0.3833 | 0.4556 (0.3722–0.5333) | 0.2933 | 0.2042 |
+| `rq1_dense_sentence1000` | No | dense (`hashing-768`) | sentence 1000 | 0.2389 | 0.3667 | 0.4278 (0.3554–0.5000) | 0.2944 | 0.2079 |
+| `rq4_bm25_ft512_native` | No | bm25 | fixed_token 512 | 0.4778 | 0.7444 | 0.8056 (0.7278–0.8778) | 0.5992 | 0.6357 |
+| `rq4_hybrid_rrf_ft512` | No | hybrid_rrf | fixed_token 512 | 0.2889 | 0.5944 | 0.6944 (0.6000–0.7833) | 0.4189 | 0.4787 |
+| `rq4_hybrid_weighted_ft512` | No | hybrid_weighted | fixed_token 512 | 0.3167 | 0.7056 | 0.7722 (0.6833–0.8556) | 0.4834 | 0.5476 |
+| `rq3_dense_ft512_oracle_en` | Yes | dense (`hashing-768`) | fixed_token 512 | 0.4222 | 0.6444 | 0.7333 (0.6000–0.8450) | 0.5128 | 0.5448 |
+| `rq3_bm25_ft512_oracle_en` | Yes | bm25 | fixed_token 512 | **0.7333** | **0.9111** | **0.9778** (0.9333–1.0000) | **0.8269** | **0.8403** |
+| `rq4_hybrid_rrf_rerank_ft512` | No | hybrid_rrf + rerank | fixed_token 512 | 0.3444 | 0.6444 | 0.7167 (0.6332–0.8000) | 0.4666 | 0.5168 |
+| `rq5_e2e_rag_extractive_safe` | Yes | hybrid_rrf + safe | fixed_token 512 | 0.5333 | 0.8222 | 0.8667 (0.7556–0.9556) | 0.6597 | 0.6890 |
+| `rq5_e2e_rag_extractive_guarded` | Yes | hybrid_rrf + guarded | fixed_token 512 | 0.5333 | 0.8222 | 0.8667 (0.7556–0.9556) | 0.6597 | 0.6890 |
+
+---
+
+## 3. Pending Experiments
+
+- Real API machine translation (`OpenAICompatibleTranslator`) on `stage4-v3.1-20261211`.
+- Cross-encoder reranking (`BAAI/bge-reranker-v2-m3`) and grounded LLM generation on `stage4-v3.1-20261211`.
+- End-to-end API latency and cost evaluation (RQ5).

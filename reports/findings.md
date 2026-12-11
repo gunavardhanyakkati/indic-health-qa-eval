@@ -1,45 +1,56 @@
 # Key Findings — `indic-health-qa-eval`
 
-All numerical results below are sourced directly from `experiments/results_v2/benchmark_summary.csv` (v2 audited benchmark, `seed=42`).
+**Updated:** 2026-12-11  
+**Primary Sources:**
+- Stage 4.1–4.3 v3.1 CSVs: [`experiments/results_v3/baseline_results.csv`](file:///c:/project/indic-health-qa-eval/experiments/results_v3/baseline_results.csv), [`dense_results.csv`](file:///c:/project/indic-health-qa-eval/experiments/results_v3/dense/dense_results.csv), [`stage4_3_neural_dense_revision_pinned_outputs/neural_dense_results.csv`](file:///c:/project/indic-health-qa-eval/experiments/colab/stage4_3_input_bundle/stage4_3_neural_dense_revision_pinned_outputs/neural_dense_results.csv)
+- Stage 4.5 Paired Cluster Bootstrap: [`experiments/results_v3/validation/paired_cluster_bootstrap/paired_difference_summary.csv`](file:///c:/project/indic-health-qa-eval/experiments/results_v3/validation/paired_cluster_bootstrap/paired_difference_summary.csv) and [`bootstrap_findings.md`](file:///c:/project/indic-health-qa-eval/experiments/results_v3/validation/paired_cluster_bootstrap/bootstrap_findings.md)
+- Historical v2 CPU Benchmark (preserved): `experiments/results_v2/benchmark_summary.csv` (`180` queries)
 
-## Execution Scope & Provenance Distinction
-- **Native CPU baselines (executed):** `hashing-ngram-768` dense retrieval, `BM25Okapi`, hybrid RRF/weighted fusion, and `lexical-overlap-reranker`.
-- **Oracle paired-English upper-bound experiments (executed):** `oracle_paired_en_upper_bound` looks up the paired English question by `base_id`. This measures a theoretical ceiling, **not** machine translation quality.
-- **Real API translation (not yet executed):** `OpenAICompatibleTranslator` + `CachedTranslator` are implemented and unit-tested with mocked transport, but not executed because `TRANSLATION_API_KEY` / `LLM_API_KEY` are unset.
-- **Neural GPU experiments (not yet executed):** `intfloat/multilingual-e5-base`, `BAAI/bge-m3`, `paraphrase-multilingual-mpnet-base-v2`, and `BAAI/bge-reranker-v2-m3` (`configs/experiments_colab.yaml`) are pending Colab GPU execution.
-- **Human validation (still pending):** All 200 records in `data/eval/questions.jsonl` remain `pending_human_validation` (`hi`/`te`/`hinglish` are machine-generated drafts).
+> **Disclaimer:** This benchmark is for research evaluation only and is **not** clinically validated.
 
 ---
 
-## Research Question Answers (v2 Local CPU Results)
+## 1. Execution Scope & Provenance Distinction
 
-### RQ1: How do chunking strategies affect retrieval quality? (Native CPU Baseline)
-- Among `fixed_token` sizes on `hashing-ngram-768`, **512** (`R@10=0.4667`, `MRR=0.2717`, `nDCG@10=0.3085`) and **1024** (`R@10=0.4667`, `MRR=0.2753`, `nDCG@10=0.3146`) outperform **256** (`R@10=0.4278`, `MRR=0.2664`, `nDCG@10=0.2347`), because larger windows keep multi-part clinical criteria together.
-- **Sentence-based chunking (`sentence`, 1000 chars)** achieves the highest `R@1` (`0.2389`) and `MRR` (`0.2944`) among chunkers, while corpus-normalized `nDCG@10` (`0.2079`) reflects that splitting a page into multiple chunks spreads relevant passages across ranks.
+- **Completed on Frozen v3.1 (`31` clusters / `124` answerable + `20` unanswerable queries):**
+  - Stage 4.1 BM25 & abstention baselines (`baseline_results.csv`, `abstention_results.csv`).
+  - Stage 4.2 `hashing-ngram-768` dense & hybrid baselines (`dense_results.csv`).
+  - Stage 4.3 & Revision-Pinned Neural Dense Rerun on Colab T4 GPU (`BAAI/bge-m3` @ `5617a9f6...`, `intfloat/multilingual-e5-base` @ `d1287505...`, `paraphrase-multilingual-mpnet-base-v2` @ `4328cf26...`).
+  - Stage 4.4B per-query relevance audit (`0/372` mismatches under binary hit@K `metrics.py`) & Stage 4.5 `5,000`-replicate paired cluster bootstrap.
+- **Pending Work (Not Yet Executed):**
+  - Real API translation (`OpenAICompatibleTranslator` + `CachedTranslator`) comparison against `oracle_paired_en`.
+  - Neural cross-encoder reranking (`BAAI/bge-reranker-v2-m3`) and grounded LLM generation on v3.1.
+  - End-to-end API latency and cost evaluation (RQ5).
+- **Human Validation & Corpus Limitations (Explicit):**
+  - All `200` records in `data/eval/questions.jsonl` retain `review_status: "pending_human_validation"`. Only `en` (`50/50`) has single-reviewer screening (`36` approved, `14` uncertain; `0` independently verified by >=2 reviewers); `hi`, `te`, and `hinglish` have `0/50` human reviews.
+  - `DOC-002` (Studocu-labelled PDF) remains unverified against an official government source and is excluded from v3.1 `primary_eval`.
 
-### RQ2: Multilingual embeddings across English, Hindi, Telugu, and Hinglish
-- On the non-neural `hashing-ngram-768` CPU baseline, performance bifurcates sharply by script: **Latin-script queries** (`en` `R@10=0.7333`, `hinglish` `R@10=0.7111` at `ft512`) succeed via shared medical terms and character n-grams, whereas **Indic-script queries** (`hi` `R@10=0.1778`, `te` `R@10=0.2444`) fail without cross-lingual semantic alignment.
-- Neural multilingual embedding comparisons (`multilingual-e5-base`, `bge-m3`, `paraphrase-multilingual-mpnet-base-v2`) are **not yet executed** (pending Colab GPU).
+---
 
-### RQ3: Does native multilingual retrieval outperform translate-then-retrieve?
-- Comparing native CPU baselines against the **oracle paired-English upper bound (`oracle_paired_en_upper_bound`)**:
-  - BM25 increases from native `R@10=0.6889` (`hi`) / `0.6000` (`te`) (`MRR=0.5992` overall) to the oracle ceiling of `R@10=0.9778` across all languages (`MRR=0.8269`, `nDCG@10=0.8403`).
-  - Dense hashing increases from native `R@10=0.1778` (`hi`) / `0.2444` (`te`) to the oracle ceiling of `R@10=0.7333` (`MRR=0.5128`, `nDCG@10=0.5448`).
-- **Real API translation (`OpenAICompatibleTranslator`) has not yet been executed**; actual translate-then-retrieve performance will sit below the oracle upper bound depending on medical-term translation accuracy.
-- **Hinglish** behaves distinctly from Hindi: native BM25 (`R@10=0.9556`, `MRR=0.7291`) and native hashing (`R@10=0.7111`, `MRR=0.4333`) perform nearly as well on Hinglish as on English (`0.9778` / `0.7333`) because Hinglish preserves English clinical nouns (`BPaLM`, `Red-IFA`, `ILR`, `Pentavalent`).
+## 2. Verified Findings by Research Question
 
-### RQ4: Dense, sparse, hybrid, and reranked comparison (Native CPU Baselines)
-- Exact lexical matching (**native BM25**, `rq4_bm25_ft512_native`: `R@10=0.8056`, `MRR=0.5992`, `nDCG@10=0.6357`) is the strongest native CPU baseline for clinical guidelines rich in acronyms, drug names, and numeric thresholds.
-- Combining the weaker `hashing-ngram-768` dense baseline with BM25 via unweighted RRF (`rq4_hybrid_rrf_ft512`: `R@10=0.6944`, `MRR=0.4189`, `nDCG@10=0.4787`) *dilutes* BM25; weighted fusion (`rq4_hybrid_weighted_ft512`: `R@10=0.7722`, `MRR=0.4834`, `nDCG@10=0.5476`) recovers much of that gap.
-- Adding second-stage `lexical-overlap-reranker` on top of `hybrid_rrf` (`rq4_hybrid_rrf_rerank_ft512`) improves `R@1` (`0.2889 -> 0.3444`), `R@10` (`0.6944 -> 0.7167`), `MRR` (`0.4189 -> 0.4666`), and `nDCG@10` (`0.4787 -> 0.5168`).
-- Neural cross-encoder reranking (`BAAI/bge-reranker-v2-m3`) is **not yet executed** (pending Colab GPU).
+### RQ1: Chunking Strategies (`fixed_token`, `recursive_char`, `sentence`)
+- In v3.1 BM25 (`experiments/results_v3/baseline_results.csv`), `fixed_token` `512/64` (`R@10=0.7903`, `MRR=0.5646`, `nDCG@10=0.5991`), `256/32` (`R@10=0.8145`, `MRR=0.5339`, `nDCG@10=0.4544`), `1024/128` (`R@10=0.7742`, `MRR=0.5691`, `nDCG@10=0.6043`), `recursive_char 1000` (`R@10=0.7823`), and `sentence 1000` (`R@10=0.7903`, `MRR=0.5761`) perform similarly in `R@10`, while `512/64` and `1024/128` yield higher corpus-normalized `nDCG@10` than `256/32` or `1000`-char splitters. (Historical v2 `hashing-ngram-768` chunking ablations on `180` queries are preserved in `experiments/results_v2/benchmark_summary.csv`.)
 
-### RQ5: Quality, latency, and cost trade-offs
-- Native CPU retrieval runs in **0.518–8.207 ms/query** at **\$0.00** API cost.
-- Under oracle paired-English query lookup, `extractive-safe-baseline` had `gen_abstention_acc=0.2000` and `gen_unsafe_claim_rate=0.2000` on the 20 unanswerable queries. Adding false-premise, out-of-scope, ambiguity, and content-coverage safeguards in `extractive-guarded-baseline` raised `gen_abstention_acc` to `1.0000` and reduced `gen_unsafe_claim_rate` to `0.0000` without increasing `gen_false_abstention` (`0.0000`). However, this remains a **heuristic English-centric research baseline**, not a clinically safe medical system.
+### RQ2 & Stage 4.5: Multilingual Neural Dense Retrieval vs. BM25 (`v3.1`, `31` Clusters / `124` Queries)
+- **`BAAI/bge-m3` outperforms BM25 across all four overall metrics**, with all 95% paired cluster bootstrap CIs excluding zero:
+  - `ΔR@5 = +0.1613` [`+0.0645`, `+0.2581`] (`0.8871` vs. `0.7258`)
+  - `ΔR@10 = +0.1371` [`+0.0242`, `+0.2500`] (`0.9274` vs. `0.7903`)
+  - `ΔMRR = +0.1687` [`+0.0539`, `+0.2833`] (`0.7333` vs. `0.5646`)
+  - `ΔnDCG@10 = +0.1740` [`+0.0732`, `+0.2742`] (`0.7731` vs. `0.5991`)
+- **Gains concentrate in Hindi and Telugu (exploratory):**
+  - **Hindi (`n=31`):** `ΔR@10 = +0.2581` [`+0.0968`, `+0.4516`], `ΔMRR = +0.3000` [`+0.1178`, `+0.4745`], `ΔnDCG@10 = +0.3001` [`+0.1359`, `+0.4571`].
+  - **Telugu (`n=31`):** `ΔR@10 = +0.3871` [`+0.2258`, `+0.5806`], `ΔMRR = +0.3659` [`+0.2005`, `+0.5358`], `ΔnDCG@10 = +0.3825` [`+0.2285`, `+0.5429`].
+- **English and Hinglish comparisons are inconclusive:** For `BAAI/bge-m3` vs. BM25 on `en` (`ΔR@10 = -0.0323` [`-0.1298`, `+0.0645`]) and `hinglish` (`ΔR@10 = -0.0645` [`-0.1935`, `+0.0645`]), all paired 95% CIs include zero (not proof of equivalence).
+- **`intfloat/multilingual-e5-base` and `paraphrase-multilingual-mpnet-base-v2` underperform BM25 overall:** All four overall paired 95% CIs lie entirely below zero (E5 `ΔR@10 = -0.1694` [`-0.2661`, `-0.0645`]; MPNet `ΔR@10 = -0.3468` [`-0.5081`, `-0.1774`]), with sharp drops on `hinglish` (`-0.4516` and `-0.5161` R@10).
 
-## Limitations
-1. **Sample size:** 50 base questions (200 records) is a small research benchmark, not exhaustive clinical coverage.
-2. **Human validation:** Gold answers and `hi`/`te`/`hinglish` translations remain `pending_human_validation`.
-3. **DOC-002 provenance:** Studocu-labelled PDF is unverified against an official government release.
-4. **Pending GPU & API runs:** Neural multilingual bi-encoders, cross-encoder rerankers, and real API-backed MT/LLM generation have not been executed yet.
+### RQ3: Native Multilingual Retrieval vs. Oracle Paired-English Upper Bound (`v3.1`)
+- `rq3_bm25_ft512_oracle_en` reaches `R@10=0.9677`, `MRR=0.8079`, `nDCG@10=0.8114` (`124` queries) as an upper-bound reference. `BAAI/bge-m3` (`R@10=0.9274`, `MRR=0.7333`) closes most of the cross-lingual gap on `hi` and `te` (`R@10=0.9355` for both) without translation.
+- Real API translation (`OpenAICompatibleTranslator`) remains **pending**.
+
+### RQ4: Sparse, Hashing Dense, Hybrid, and Reranked Baselines (`v3.1`)
+- Among CPU-only baselines (`stage4-v3.1-20261211`), native `BM25Okapi` (`R@10=0.7903`) outperforms `hashing-ngram-768` (`0.4677`), `hybrid_rrf` (`0.6855`), `hybrid_weighted` (`0.7419`), and `hybrid_rrf_rerank` (`0.6935`), because `hashing-ngram-768` fails on `hi` (`0.1613`) and `te` (`0.2581`).
+
+### RQ5: Latency, Cost & Abstention (`v3.1` & Pending Work)
+- Neural dense retrieval on Colab T4 GPU averaged `17.9–23.3 ms/query` (`batch_size=32`); CPU BM25/hashing ran in `< 4 ms/query` at `\$0.00` API cost.
+- On the `20` v3.1 unanswerable queries (`UNA-001`–`UNA-005` under `oracle_paired_en`), `extractive-guarded-baseline` achieved `1.0000` abstention accuracy / `0.0000` unsafe claim rate vs. `0.2000` / `0.2000` for `extractive-safe-baseline`. Real LLM generation and API latency/cost evaluation remain **pending**.

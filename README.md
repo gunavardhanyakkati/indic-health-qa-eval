@@ -1,51 +1,101 @@
 # Indic Health QA Eval
 
-A reproducible research benchmark for evaluating multilingual retrieval and RAG systems on Indian public-health guidelines across **English (`en`)**, **Hindi (`hi`)**, **Telugu (`te`)**, and **Hinglish (`hinglish`)**.
+A reproducible research benchmark for evaluating multilingual retrieval and RAG systems on English public-health guidelines across **English (`en`)**, **Hindi (`hi`)**, **Telugu (`te`)**, and **Hinglish (`hinglish`)**.
 
-> **Disclaimer:** This project is an information-retrieval and RAG evaluation benchmark, **not** a clinically validated medical chatbot.
+> **Disclaimer:** This project is a research information-retrieval and RAG evaluation benchmark, **not** a clinically validated medical system.
 
-## Repository Structure
+---
 
-- `configs/corpus.yaml`: Active corpus registry (`DOC-001`..`DOC-005`, 512 pages total).
-- `configs/experiments.yaml`: Reproducible local CPU benchmark sweep (RQ1–RQ5).
-- `configs/experiments_colab.yaml`: Colab GPU sweep (`multilingual-e5-base`, `bge-m3`, `paraphrase-multilingual-mpnet-base-v2`, `bge-reranker-v2-m3`).
-- `data/eval/`: `questions.jsonl` (200 records), `pilot_questions.jsonl` (24 records), `dataset_metadata.json`.
-- `src/ingestion/`: PDF extraction (`pdf_loader.py`), cleaning (`text_cleaner.py`), quality audit (`quality_audit.py`).
-- `src/chunking/`: Fixed-token (256/512/1024), recursive character, and sentence chunkers.
-- `src/embeddings/`: Normalized embedding interfaces (CPU hashing baseline + `SentenceTransformerEmbedder`).
-- `src/retrieval/`: FAISS dense (`dense.py`), `BM25Okapi` (`bm25.py`), hybrid RRF/weighted (`hybrid.py`), and rerankers (`reranker.py`).
-- `src/translation/`: Native vs. translate-then-retrieve (`OracleEnglishTranslator`, `OpenAICompatibleTranslator`).
-- `src/generation/`: Grounded RAG generation with citations and safety abstention.
-- `src/evaluation/`: Retrieval/generation metrics, `base_id`-grouped bootstrap CIs, and W&B/CSV tracker.
-- `reports/`: `project_status.md`, `methodology.md`, `experiment_results.md`, `findings.md`, `failure_analysis.md`, `research_validity_audit.md`, `dataset_review_guide.md`, `experiment_reproducibility.md`.
+## 1. Motivation & Research Questions
 
-## Setup & Reproduction
+Public-health guidelines in India (e.g., DR-TB, anemia, routine immunization) are predominantly published as English PDFs, while frontline workers and patients frequently ask questions in Hindi, Telugu, or Romanized Hindi-English (Hinglish). This benchmark evaluates:
 
-Use the existing Python 3.11 virtual environment (`.venv`):
+- **RQ1 (Chunking):** How do chunking strategies (`fixed_token` 256/512/1024, `recursive_char`, `sentence`) affect retrieval quality?
+- **RQ2 (Multilingual Embeddings):** How do neural multilingual dense models (`BAAI/bge-m3`, `intfloat/multilingual-e5-base`, `paraphrase-multilingual-mpnet-base-v2`) compare across `en`, `hi`, `te`, and `hinglish`?
+- **RQ3 (Native vs. Translate-Then-Retrieve):** How close does native multilingual retrieval come to an `oracle_paired_en` upper bound (and how does real MT compare once executed)?
+- **RQ4 (Sparse, Dense, Hybrid, Reranked):** How do dense, BM25, hybrid fusion, and reranked pipelines compare?
+- **RQ5 (Quality, Latency, Cost & Safety):** What are the retrieval/generation quality, latency, cost, and abstention trade-offs?
+
+---
+
+## 2. Corpus & Frozen v3.1 Dataset
+
+- **Active Corpus (`configs/corpus.yaml`, 512 pages across 5 English documents):**
+  - `DOC-001`: *National Guidelines for Management of Drug Resistant TB* (2025, `82` pages)
+  - `DOC-002`: *Anemia Mukt Bharat Abhiyaan Operational Guidelines* (June 2026 candidate, `146` pages)
+  - `DOC-003`: *Routine Immunization Manual for Health Workers* (2024, `272` pages)
+  - `DOC-004`: *WHO Anaemia Fact Sheet* (2025, `6` pages)
+  - `DOC-005`: *WHO Tuberculosis Fact Sheet* (2026, `6` pages)
+  - `DOC-002-OLD` (2018) is marked `active: false` and excluded.
+- **Full Dataset (`data/eval/questions.jsonl`):** `200` records (`50` base questions × `4` language variants: `en`, `hi`, `te`, `hinglish`).
+- **Frozen `stage4-v3.1-20261211` Snapshot (`data/eval/snapshots/stage4-v3.1-20261211/`):**
+  - `31` `primary_eval` answerable base questions (`124` query rows: `31` per language).
+  - `5` `primary_eval` unanswerable base questions (`20` rows: `UNA-001`–`UNA-005`, `5` per language).
+  - `14` `excluded_uncertain` base questions (`56` rows, including all `10` `DOC-002` items `AMB-001`–`AMB-010`, `DRTB-008`, `DRTB-009`, `IMM-013`, `WHOT-002`).
+
+> [!WARNING]
+> **Provenance & Validation Caveats:**
+> - `DOC-002` was sourced from a Studocu-labelled PDF and has **not** been independently verified against an official government release.
+> - All `200` records retain `review_status: "pending_human_validation"`; only `en` (`50/50`) has single-reviewer screening (`36` approved, `14` uncertain), while `hi`, `te`, and `hinglish` (`0/50` human-reviewed) lack independent human verification.
+
+---
+
+## 3. System Architecture & Repository Structure
+
+- `src/ingestion/`: PyMuPDF extraction (`pdf_loader.py`), conservative NFC/whitespace cleaning (`text_cleaner.py`), page-level quality audit (`quality_audit.py`).
+- `src/chunking/`: `fixed_token` (256/512/1024), `recursive_char` (1000), `sentence` (1000) chunkers preserving `doc_id` and `source_page_numbers`.
+- `src/embeddings/`: `HashingNgramEmbedder` (`hashing-ngram-768` CPU baseline) and `SentenceTransformerEmbedder` (L2-normalized embeddings with `query: `/`passage: ` prefixes for E5).
+- `src/retrieval/`: `DenseFaissRetriever` (`faiss.IndexFlatIP`), `BM25Retriever` (`BM25Okapi` with deterministic tie-breaking), `HybridRetriever` (RRF / min-max weighted), and rerankers (`LexicalOverlapReranker`, `CrossEncoderReranker`).
+- `src/translation/`: `OracleEnglishTranslator` (upper-bound lookup by `base_id`), `OpenAICompatibleTranslator`, and `CachedTranslator`.
+- `src/generation/`: `ExtractiveSafeGenerator` and `ExtractiveGuardedGenerator` (citation + abstention heuristics).
+- `src/evaluation/`: Page-level relevance (`is_chunk_relevant`), binary hit@K `recall_at_k`, `mrr_at_k`, corpus-normalized `ndcg_at_k`, `grouped_bootstrap_ci`, and Stage 4.5 `cluster_bootstrap.py`.
+- `notebooks/`: `stage4_3_neural_dense.ipynb` and `stage4_3_neural_dense_revision_pinned.ipynb` (Colab GPU evaluation).
+- `experiments/colab/stage4_3_input_bundle/`: Self-contained immutable Colab bundle (`input_checksums.json`, `stage4_3_input_bundle.zip`).
+- `experiments/results_v3/`: Current v3.1 results (Stage 4.1 BM25/abstention, Stage 4.2 hashing/hybrid, Stage 4.3 neural dense, Stage 4.4B metric audit, Stage 4.5 paired cluster bootstrap). Historical v1/v2 outputs remain preserved in `experiments/results/` and `experiments/results_v2/`.
+
+---
+
+## 4. Neural Experiments, Paired Bootstrap & Verified Findings (v3.1)
+
+Stage 4.3 evaluated three neural multilingual embedding models on the frozen `stage4-v3.1-20261211` `primary_eval` answerable subset (`31` clusters / `124` queries, `529` `fixed_token` `512/64` chunks), and the Stage 4.4 revision-pinned rerun pinned exact HuggingFace commit SHAs and exported per-query results (`experiments/colab/stage4_3_input_bundle/stage4_3_neural_dense_revision_pinned_outputs/`):
+
+- `BAAI/bge-m3` (`1024`-dim, revision `5617a9f61b028005a4858fdac845db406aefb181`)
+- `intfloat/multilingual-e5-base` (`768`-dim, revision `d128750597153bb5987e10b1c3493a34e5a4502a`)
+- `sentence-transformers/paraphrase-multilingual-mpnet-base-v2` (`768`-dim, revision `4328cf26390c98c5e3c738b4460a05b95f4911f5`)
+
+Stage 4.5 (`scripts/run_stage4_5_bootstrap.py`) ran **paired cluster bootstrap resampling** (`5,000` replicates, `seed=42`, sampling `31` `base_id` clusters with replacement while keeping all `4` language variants paired across models). Key verified findings (`experiments/results_v3/validation/paired_cluster_bootstrap/paired_difference_summary.csv`):
+
+- **`BAAI/bge-m3` vs. BM25 (Overall, `n = 124`):** BGE-M3 (`R@5=0.8871`, `R@10=0.9274`, `MRR=0.7333`, `nDCG@10=0.7731`) outperforms Stage 4.1 BM25 (`R@5=0.7258`, `R@10=0.7903`, `MRR=0.5646`, `nDCG@10=0.5991`) across all four overall metrics, with paired 95% CIs entirely above zero (`ΔR@5=+0.1613 [+0.0645, +0.2581]`, `ΔR@10=+0.1371 [+0.0242, +0.2500]`, `ΔMRR=+0.1687 [+0.0539, +0.2833]`, `ΔnDCG@10=+0.1740 [+0.0732, +0.2742]`).
+- **Where BGE-M3 Gains Concentrate:** Exploratory per-language paired CIs show large improvements on **Hindi** (`ΔR@10=+0.2581 [+0.0968, +0.4516]`, `ΔMRR=+0.3000 [+0.1178, +0.4745]`) and **Telugu** (`ΔR@10=+0.3871 [+0.2258, +0.5806]`, `ΔMRR=+0.3659 [+0.2005, +0.5358]`). **English** and **Hinglish** paired CIs include zero and are inconclusive.
+- **`intfloat/multilingual-e5-base` and `paraphrase-multilingual-mpnet-base-v2` vs. BM25:** Both underperform BM25 overall, with all four paired 95% CIs entirely below zero (E5 `ΔR@10=-0.1694 [-0.2661, -0.0645]`; MPNet `ΔR@10=-0.3468 [-0.5081, -0.1774]`).
+
+---
+
+## 5. Setup, Tests & Reproduction
+
+Use the Python 3.11 virtual environment (`.venv`):
 
 ```powershell
-# 1. Run all unit & integration tests (23 tests)
-.\.venv\Scripts\python.exe -m pytest tests/ -v
+# 1. Run the full test suite (32 tests)
+.\.venv\Scripts\python.exe -m pytest -q
 
 # 2. Validate evaluation dataset & near-duplicate checks
 .\.venv\Scripts\python.exe scripts/validate_dataset.py
 
-# 3. Export human review sheet for dataset validation
-.\.venv\Scripts\python.exe scripts/review_dataset.py --mode export-markdown
+# 3. Reproduce Stage 4.5 paired cluster bootstrap (uses verified Stage 4.4B CSVs)
+.\.venv\Scripts\python.exe scripts/run_stage4_5_bootstrap.py
 
-# 4. Run audited v2 local CPU benchmark (13 experiments -> experiments/results_v2/)
+# 4. Run historical v2 local CPU benchmark (13 experiments -> experiments/results_v2/)
 .\.venv\Scripts\python.exe experiments/run_benchmark.py --config configs/experiments.yaml
-
-# 5. Regenerate markdown tables from raw CSV
-.\.venv\Scripts\python.exe scripts/generate_reports.py --csv experiments/results_v2/benchmark_summary.csv
 ```
 
-For Colab GPU experiments (neural multilingual embeddings & cross-encoder reranking):
-```bash
-pip install sentence-transformers torch wandb
-python experiments/run_benchmark.py --config configs/experiments_colab.yaml --device cuda --wandb
-```
+For Google Colab neural dense evaluation, use `notebooks/stage4_3_neural_dense_revision_pinned.ipynb` with the self-contained `experiments/colab/stage4_3_input_bundle/stage4_3_input_bundle.zip` on a T4 GPU runtime.
 
-## Source Caveats
-- `DOC-002` (*Anemia Mukt Bharat Abhiyaan Operational Guidelines*, June 2026 candidate) was sourced from a Studocu-labelled PDF and has **not** been independently verified against an official government release.
-- Evaluation questions and translations currently carry `review_status: "pending_human_validation"`.
+---
+
+## 6. Clearly Labelled Pending Work
+
+- **Real Machine Translation Experiment:** `OpenAICompatibleTranslator` + `CachedTranslator` have not yet been executed against a live translation API (`TRANSLATION_API_KEY` unset); only `oracle_paired_en` upper-bound baselines have been run.
+- **Latency & Cost Evaluation:** End-to-end API translation and LLM generation latency/cost trade-offs (RQ5) remain pending live API runs.
+- **Final Generation Evaluation:** Grounded LLM RAG generation and neural cross-encoder reranking (`BAAI/bge-reranker-v2-m3`) on the frozen `stage4-v3.1-20261211` subset remain pending.
+- **Multilingual Human Validation:** Independent native-speaker verification of `hi`, `te`, and `hinglish` queries/translations and `DOC-002` official source verification remain pending.
