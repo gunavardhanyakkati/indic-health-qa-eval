@@ -1,13 +1,22 @@
-"""Query translation interfaces for native vs translate-then-retrieve comparison."""
+"""Query translation interfaces for native vs translate-then-retrieve comparison.
+
+Distinguishes:
+  - OracleEnglishTranslator: Theoretical upper bound using paired English questions
+    by base_id (NOT real machine translation).
+  - OpenAICompatibleTranslator: Genuine API-backed machine translation.
+  - CachedTranslator: Disk-backed cache wrapper to avoid duplicate API calls/costs.
+"""
 
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import time
 import urllib.request
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Any
 
 
@@ -20,12 +29,15 @@ class TranslationResult:
     provider: str
     latency_ms: float = 0.0
     estimated_cost_usd: float = 0.0
+    cache_hit: bool = False
+    is_oracle: bool = False
 
 
 class BaseTranslator(ABC):
     """Abstract translator interface."""
 
     provider_name: str
+    is_oracle: bool = False
 
     @abstractmethod
     def translate(
@@ -39,13 +51,14 @@ class BaseTranslator(ABC):
 
 
 class OracleEnglishTranslator(BaseTranslator):
-    """Upper-bound reference translator using paired English questions by base_id.
+    """ORACLE UPPER BOUND ONLY (not real machine translation).
 
-    Used to quantify the theoretical ceiling of translate-then-retrieve when no
-    external translation API or GPU model is available.
+    Looks up the paired English question by base_id to measure the theoretical
+    ceiling of translate-then-retrieve when translation is error-free.
     """
 
-    provider_name = "oracle_paired_en"
+    provider_name = "oracle_paired_en_upper_bound"
+    is_oracle = True
 
     def __init__(self, questions: list[dict[str, Any]]) -> None:
         self._en_by_base: dict[str, str] = {
@@ -77,13 +90,16 @@ class OracleEnglishTranslator(BaseTranslator):
             provider=self.provider_name,
             latency_ms=dt_ms,
             estimated_cost_usd=0.0,
+            cache_hit=False,
+            is_oracle=True,
         )
 
 
 class OpenAICompatibleTranslator(BaseTranslator):
-    """API-backed translator using an OpenAI-compatible endpoint via env vars."""
+    """Genuine API-backed translator using an OpenAI-compatible endpoint via env vars."""
 
     provider_name = "openai_compatible"
+    is_oracle = False
 
     def __init__(
         self,
@@ -91,13 +107,18 @@ class OpenAICompatibleTranslator(BaseTranslator):
         base_url: str | None = None,
         model: str = "gpt-4o-mini",
     ) -> None:
-        self.api_key = api_key or os.getenv("TRANSLATION_API_KEY") or os.getenv("LLM_API_KEY")
+        self.api_key = (
+            api_key or os.getenv("TRANSLATION_API_KEY") or os.getenv("LLM_API_KEY")
+        )
         if not self.api_key:
             raise ValueError(
                 "No TRANSLATION_API_KEY or LLM_API_KEY found in environment."
             )
-        self.base_url = (base_url or os.getenv("LLM_BASE_URL") or "https://api.openai.com/v1").rstrip("/")
+        self.base_url = (
+            base_url or os.getenv("LLM_BASE_URL") or "https://api.openai.com/v1"
+        ).rstrip("/")
         self.model = model
+        self.provider_name = f"openai_compatible:{model}"
 
     def translate(
         self,
@@ -117,8 +138,9 @@ class OpenAICompatibleTranslator(BaseTranslator):
 
         prompt = (
             f"Translate the following {source_lang} public-health question into {target_lang}. "
-            "Preserve all medical terms, drug names, and numbers accurately. "
-            "Return only the translated question.\n\n"
+            "Strictly preserve all numbers, units (mg, mcg, ml, g/dL, °C), abbreviations "
+            "(UIP, BPaLM, MDR-TB, RR-TB, ILR, IFA, AEFI, WHO), medical terminology, and "
+            "named entities. Return only the translated question.\n\n"
             f"{text}"
         )
         payload = {
@@ -150,7 +172,80 @@ class OpenAICompatibleTranslator(BaseTranslator):
             translated_text=translated,
             source_lang=source_lang,
             target_lang=target_lang,
-            provider=f"{self.provider_name}:{self.model}",
+            provider=self.provider_name,
             latency_ms=dt_ms,
             estimated_cost_usd=est_cost,
+            cache_hit=False,
+            is_oracle=False,
         )
+
+
+class CachedTranslator(BaseTranslator):
+    """Disk-cached wrapper around any BaseTranslator to avoid repeated API cost."""
+
+    def __init__(
+        self,
+        inner: BaseTranslator,
+        cache_path: Path = Path("data/processed/translation_cache.json"),
+    ) -> None:
+        self.inner = inner
+        self.provider_name = inner.provider_name
+        self.is_oracle = inner.is_oracle
+        self.cache_path = cache_path
+        self._cache: dict[str, dict[str, Any]] = {}
+        if self.cache_path.exists():
+            with open(self.cache_path, encoding="utf-8") as f:
+                self._cache = json.load(f)
+
+    def _make_key(self, text: str, source_lang: str, target_lang: str) -> str:
+        raw = f"{self.provider_name}|{source_lang}|{target_lang}|{text}"
+        return hashlib.sha256(raw.encode("utf-8")).hexdigest()
+
+    def _save_cache(self) -> None:
+        self.cache_path.parent.mkdir(parents=True, exist_ok=True)
+        with open(self.cache_path, "w", encoding="utf-8") as f:
+            json.dump(self._cache, f, ensure_ascii=False, indent=2)
+
+    def translate(
+        self,
+        text: str,
+        source_lang: str,
+        target_lang: str = "en",
+        base_id: str | None = None,
+    ) -> TranslationResult:
+        if source_lang == target_lang:
+            return TranslationResult(
+                source_text=text,
+                translated_text=text,
+                source_lang=source_lang,
+                target_lang=target_lang,
+                provider=self.provider_name,
+                cache_hit=True,
+                is_oracle=self.is_oracle,
+            )
+
+        key = self._make_key(text, source_lang, target_lang)
+        if key in self._cache:
+            entry = self._cache[key]
+            return TranslationResult(
+                source_text=text,
+                translated_text=entry["translated_text"],
+                source_lang=source_lang,
+                target_lang=target_lang,
+                provider=self.provider_name,
+                latency_ms=0.0,
+                estimated_cost_usd=0.0,
+                cache_hit=True,
+                is_oracle=self.is_oracle,
+            )
+
+        res = self.inner.translate(text, source_lang, target_lang, base_id=base_id)
+        self._cache[key] = {
+            "source_lang": source_lang,
+            "target_lang": target_lang,
+            "source_text": text,
+            "translated_text": res.translated_text,
+            "provider": self.provider_name,
+        }
+        self._save_cache()
+        return res

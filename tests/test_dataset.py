@@ -5,9 +5,12 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+from scripts.review_dataset import record_review_decision
 from scripts.validate_dataset import (
+    check_near_duplicate_questions,
     load_active_doc_ids,
     load_page_lookup,
+    load_page_quality_lookup,
     validate_file,
     validate_records,
 )
@@ -62,3 +65,17 @@ def test_validator_catches_bad_records() -> None:
     assert any("invalid question_language" in e for e in errors)
     assert any("invalid or inactive doc_id" in e for e in errors)
     assert any("expected languages" in e for e in errors)
+
+
+def test_near_duplicate_and_review_log(tmp_path) -> None:
+    recs = [
+        {"base_id": "A", "question_language": "en", "question": "What temperature should ILR maintain?"},
+        {"base_id": "B", "question_language": "en", "question": "What temperature should ILR maintain?"},
+    ]
+    dups = check_near_duplicate_questions(recs, threshold=0.8)
+    assert len(dups) == 1
+
+    log_file = tmp_path / "review_log.jsonl"
+    entry = record_review_decision("IMM-001", "tester", "needs_revision", "Check Hindi phrasing", log_path=log_file)
+    assert entry["review_status"] == "needs_revision"
+    assert log_file.exists()

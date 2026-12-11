@@ -28,7 +28,7 @@ Pages are extracted via PyMuPDF (`src/ingestion/pdf_loader.py`), conservatively 
   - Sparse `BM25Okapi` (`rank-bm25`). Note: BM25 on untranslated `hi`/`te` queries against an English corpus is not a fair lexical baseline and is evaluated alongside translated queries.
   - Hybrid fusion: Reciprocal Rank Fusion (`rrf`) and min-max `weighted` fusion.
   - Second-stage reranking: `lexical-overlap-reranker` (CPU) and `BAAI/bge-reranker-v2-m3` (Colab GPU).
-- **Translation (`src/translation/`)**: Native multilingual retrieval vs. translate-then-retrieve (`oracle_paired_en` upper-bound locally; `OpenAICompatibleTranslator` when `TRANSLATION_API_KEY` is set). Hinglish is evaluated as its own category.
+- **Translation (`src/translation/`)**: Native multilingual retrieval vs. translate-then-retrieve (`oracle_paired_en_upper_bound` theoretical ceiling via `base_id` lookup, vs. genuine `OpenAICompatibleTranslator` wrapped in `CachedTranslator` when `TRANSLATION_API_KEY` is set). Hinglish is evaluated as its own category.
 
-## 4. Statistical Evaluation
-Retrieval relevance is judged at the `(doc_id, evidence_pages)` level. Metrics (`Recall@1`, `Recall@5`, `Recall@10`, `MRR`, `nDCG@10`, latency, and cost) are aggregated with **95% `base_id`-grouped bootstrap confidence intervals** (`n_bootstrap=1000`, `seed=42`) so language variants of the same underlying question are resampled together as clusters.
+## 4. Statistical Evaluation & Versioning
+Retrieval relevance is judged at the `(doc_id, evidence_pages)` level (a coarse proxy for passage-level relevance). Metrics (`Recall@1`, `Recall@5`, `Recall@10`, `MRR`, `nDCG@10`, separate `translation_latency_ms` / `retrieval_latency_ms` / `generation_latency_ms`, and `translation_cost_usd` / `generation_cost_usd`) are aggregated with **95% `base_id`-grouped bootstrap confidence intervals** (`n_bootstrap=1000`, `seed=42`). Prior v1 results are preserved in `experiments/results/`; audited v2 results (with corpus-level `IDCG@10` and deterministic BM25 tie-breaking) are stored in `experiments/results_v2/`.

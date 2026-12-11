@@ -38,14 +38,19 @@ def mrr_at_k(relevances: Sequence[bool], k: int | None = None) -> float:
     return 0.0
 
 
-def ndcg_at_k(relevances: Sequence[bool], k: int = 10) -> float:
-    """Binary-relevance nDCG@k."""
+def ndcg_at_k(
+    relevances: Sequence[bool],
+    k: int = 10,
+    total_relevant: int | None = None,
+) -> float:
+    """Binary-relevance nDCG@k with optional corpus-level IDCG normalization."""
     rels = [1.0 if r else 0.0 for r in relevances[:k]]
     if not any(rels):
         return 0.0
     dcg = sum(rel / math.log2(idx + 2) for idx, rel in enumerate(rels))
-    ideal = sorted(rels, reverse=True)
-    idcg = sum(rel / math.log2(idx + 2) for idx, rel in enumerate(ideal))
+    n_ideal = min(k, total_relevant) if total_relevant is not None else int(sum(rels))
+    n_ideal = max(n_ideal, int(sum(rels)))
+    idcg = sum(1.0 / math.log2(idx + 2) for idx in range(n_ideal))
     return dcg / idcg if idcg > 0 else 0.0
 
 
@@ -53,6 +58,7 @@ def score_query_results(
     question: dict[str, Any],
     retrieved: Sequence[RetrievedChunk | dict[str, Any]],
     latency_ms: float = 0.0,
+    total_relevant: int | None = None,
 ) -> dict[str, Any]:
     """Compute per-query retrieval metrics."""
     rels = [is_chunk_relevant(c, question) for c in retrieved]
@@ -67,7 +73,7 @@ def score_query_results(
         "recall_at_5": recall_at_k(rels, 5),
         "recall_at_10": recall_at_k(rels, 10),
         "mrr": mrr_at_k(rels, None),
-        "ndcg_at_10": ndcg_at_k(rels, 10),
+        "ndcg_at_10": ndcg_at_k(rels, 10, total_relevant=total_relevant),
         "latency_ms": latency_ms,
     }
 

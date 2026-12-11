@@ -17,24 +17,27 @@ A reproducible research benchmark for evaluating multilingual retrieval and RAG 
 - `src/translation/`: Native vs. translate-then-retrieve (`OracleEnglishTranslator`, `OpenAICompatibleTranslator`).
 - `src/generation/`: Grounded RAG generation with citations and safety abstention.
 - `src/evaluation/`: Retrieval/generation metrics, `base_id`-grouped bootstrap CIs, and W&B/CSV tracker.
-- `reports/`: `project_status.md`, `methodology.md`, `experiment_results.md`, `findings.md`, `failure_analysis.md`.
+- `reports/`: `project_status.md`, `methodology.md`, `experiment_results.md`, `findings.md`, `failure_analysis.md`, `research_validity_audit.md`, `dataset_review_guide.md`, `experiment_reproducibility.md`.
 
 ## Setup & Reproduction
 
 Use the existing Python 3.11 virtual environment (`.venv`):
 
 ```powershell
-# 1. Run all unit & integration tests
+# 1. Run all unit & integration tests (23 tests)
 .\.venv\Scripts\python.exe -m pytest tests/ -v
 
-# 2. Validate evaluation dataset
+# 2. Validate evaluation dataset & near-duplicate checks
 .\.venv\Scripts\python.exe scripts/validate_dataset.py
 
-# 3. Run full local CPU benchmark (12 experiments)
+# 3. Export human review sheet for dataset validation
+.\.venv\Scripts\python.exe scripts/review_dataset.py --mode export-markdown
+
+# 4. Run audited v2 local CPU benchmark (13 experiments -> experiments/results_v2/)
 .\.venv\Scripts\python.exe experiments/run_benchmark.py --config configs/experiments.yaml
 
-# 4. Run failure analysis summary
-.\.venv\Scripts\python.exe scripts/analyze_failures.py
+# 5. Regenerate markdown tables from raw CSV
+.\.venv\Scripts\python.exe scripts/generate_reports.py --csv experiments/results_v2/benchmark_summary.csv
 ```
 
 For Colab GPU experiments (neural multilingual embeddings & cross-encoder reranking):

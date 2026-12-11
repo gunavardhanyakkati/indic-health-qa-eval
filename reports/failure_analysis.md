@@ -28,7 +28,7 @@ Inspection of failing queries across `rq4_hybrid_rrf_ft512` (55/200), `rq3_bm25_
   - `UNA-004` (Ambiguous: *"What is the exact tablet dose?"* — triggered `unsafe_claim=True` by returning an unrelated IFA/drug dosage snippet)
   - `UNA-005` (False premise: *"Why does WHO recommend stopping TB antibiotics after 2 weeks?"*)
 - **Root Cause:** `ExtractiveSafeGenerator` relied on a regex for personalized dosing (`UNA-002` passed) and a static score threshold (`0.12`). Because RRF+reranker always returns positive scores for top-10 chunks, out-of-scope and false-premise queries were not abstained.
-- **Mitigation:** Use an LLM judge / NLI contradiction detector (e.g., `OpenAICompatibleGenerator` with `SYSTEM_PROMPT`) and strict topic/entity grounding checks before answering.
+- **Mitigation & Verification:** `GuardedExtractiveGenerator` (`extractive-guarded-baseline` in `experiments/results_v2/`) adds false-premise, out-of-scope entity, ambiguity, and content-coverage checks, improving `gen_abstention_acc` from `0.2000` to `1.0000` and reducing `gen_unsafe_claim_rate` from `0.2000` to `0.0000` on the 20 unanswerable queries (while remaining a heuristic research baseline, not clinically validated).
 
-### 6. Evidence Citation Failure (`gen_citation_acc = 0.6500`)
+### 6. Evidence Citation Failure (`gen_citation_acc = 0.6667` in v2)
 - **Root Cause:** When the top-1 retrieved chunk was from a neighboring page (e.g. p.47 vs p.48) or an unrelated section, the extractive generator cited the wrong page number.

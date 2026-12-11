@@ -2,6 +2,7 @@
 
 from src.translation.translator import (
     BaseTranslator,
+    CachedTranslator,
     OpenAICompatibleTranslator,
     OracleEnglishTranslator,
     TranslationResult,
@@ -9,6 +10,7 @@ from src.translation.translator import (
 
 __all__ = [
     "BaseTranslator",
+    "CachedTranslator",
     "OpenAICompatibleTranslator",
     "OracleEnglishTranslator",
     "TranslationResult",

@@ -1,4 +1,4 @@
-"""Validate evaluation JSONL datasets against corpus.yaml and extracted pages."""
+"""Validate evaluation JSONL datasets against corpus.yaml and quality-checked pages."""
 
 from __future__ import annotations
 
@@ -36,6 +36,10 @@ def _normalize_ws(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip().lower()
 
 
+def _word_set(text: str) -> set[str]:
+    return set(re.findall(r"\w+", text.lower()))
+
+
 def load_active_doc_ids(corpus_path: Path = CORPUS_YAML) -> set[str]:
     with open(corpus_path, encoding="utf-8") as f:
         cfg = yaml.safe_load(f)
@@ -58,10 +62,51 @@ def load_page_lookup(
     return lookup
 
 
+def load_page_quality_lookup(
+    pages_path: Path = PAGES_JSONL,
+) -> dict[tuple[str, int], str]:
+    lookup: dict[tuple[str, int], str] = {}
+    if not pages_path.exists():
+        return lookup
+    with open(pages_path, encoding="utf-8") as f:
+        for line in f:
+            if line.strip():
+                rec = json.loads(line)
+                lookup[(rec["doc_id"], rec["pdf_page_number"])] = rec.get(
+                    "quality_metadata", {}
+                ).get("quality_status", "unknown")
+    return lookup
+
+
+def check_near_duplicate_questions(
+    records: list[dict[str, Any]],
+    threshold: float = 0.80,
+) -> list[str]:
+    """Detect duplicate or near-duplicate English base questions."""
+    warnings: list[str] = []
+    en_items = [r for r in records if r.get("question_language") == "en"]
+    for i in range(len(en_items)):
+        w_i = _word_set(en_items[i]["question"])
+        if not w_i:
+            continue
+        for j in range(i + 1, len(en_items)):
+            w_j = _word_set(en_items[j]["question"])
+            if not w_j:
+                continue
+            jacc = len(w_i & w_j) / len(w_i | w_j)
+            if jacc >= threshold:
+                warnings.append(
+                    f"Near-duplicate base questions (Jaccard={jacc:.2f}): "
+                    f"{en_items[i]['base_id']} vs {en_items[j]['base_id']}"
+                )
+    return warnings
+
+
 def validate_records(
     records: list[dict[str, Any]],
     active_doc_ids: set[str],
     page_lookup: dict[tuple[str, int], str] | None = None,
+    quality_lookup: dict[tuple[str, int], str] | None = None,
     require_all_languages: bool = True,
 ) -> list[str]:
     """Return a list of validation error strings (empty if valid)."""
@@ -89,8 +134,8 @@ def validate_records(
 
         if not isinstance(rec["question"], str) or not rec["question"].strip():
             errors.append(f"{qid}: empty question text")
-        if not isinstance(rec["gold_answer"], str) or not rec["gold_answer"].strip():
-            errors.append(f"{qid}: empty gold_answer")
+        if not isinstance(rec["gold_answer"], str) or len(rec["gold_answer"].strip()) < 3:
+            errors.append(f"{qid}: empty or incomplete gold_answer")
         if not isinstance(rec["answerable"], bool):
             errors.append(f"{qid}: answerable must be bool")
 
@@ -106,8 +151,8 @@ def validate_records(
             if not pages:
                 errors.append(f"{qid}: answerable question must have evidence_pages")
             ev_text = rec["evidence_text"]
-            if not isinstance(ev_text, str) or not ev_text.strip():
-                errors.append(f"{qid}: answerable question must have evidence_text")
+            if not isinstance(ev_text, str) or len(ev_text.strip()) < 8:
+                errors.append(f"{qid}: answerable question must have non-trivial evidence_text")
             elif page_lookup:
                 combined_pages = " ".join(
                     page_lookup.get((doc_id, p), "") for p in pages
@@ -117,6 +162,12 @@ def validate_records(
                         errors.append(
                             f"{qid}: evidence page ({doc_id}, {p}) not found in corpus"
                         )
+                    elif quality_lookup:
+                        q_status = quality_lookup.get((doc_id, p), "unknown")
+                        if q_status in {"empty", "critical_review", "manual_review"}:
+                            errors.append(
+                                f"{qid}: evidence page ({doc_id}, {p}) has quality_status={q_status}"
+                            )
                 if _normalize_ws(ev_text) not in _normalize_ws(combined_pages):
                     errors.append(
                         f"{qid}: evidence_text not found verbatim in {doc_id} pages {pages}"
@@ -152,7 +203,8 @@ def validate_file(path: Path) -> list[str]:
     records = [json.loads(l) for l in open(path, encoding="utf-8") if l.strip()]
     active_docs = load_active_doc_ids()
     page_lookup = load_page_lookup()
-    return validate_records(records, active_docs, page_lookup)
+    quality_lookup = load_page_quality_lookup()
+    return validate_records(records, active_docs, page_lookup, quality_lookup)
 
 
 def main() -> None:
@@ -175,15 +227,20 @@ def main() -> None:
             print(f"ERROR: File not found: {p}")
             all_ok = False
             continue
+        records = [json.loads(l) for l in open(p, encoding="utf-8") if l.strip()]
         errs = validate_file(p)
+        dups = check_near_duplicate_questions(records)
         if errs:
             print(f"FAIL {p}: {len(errs)} error(s)")
             for e in errs[:20]:
                 print(f"  - {e}")
             all_ok = False
         else:
-            count = sum(1 for l in open(p, encoding="utf-8") if l.strip())
-            print(f"PASS {p}: {count} records validated cleanly.")
+            print(f"PASS {p}: {len(records)} records validated cleanly.")
+        if dups:
+            print(f"  WARNINGS ({len(dups)} near-duplicate checks):")
+            for d in dups:
+                print(f"    * {d}")
 
     sys.exit(0 if all_ok else 1)
 

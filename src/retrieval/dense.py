@@ -49,6 +49,9 @@ class DenseFaissRetriever:
     ) -> "DenseFaissRetriever":
         if not chunks:
             raise ValueError("Cannot build DenseFaissRetriever with 0 chunks")
+        cids = [c["chunk_id"] for c in chunks]
+        if len(cids) != len(set(cids)):
+            raise ValueError("Duplicate chunk_id detected in DenseFaissRetriever.build")
         texts = [c["chunk_text"] for c in chunks]
         embeddings = l2_normalize(embedder.encode_passages(texts, batch_size=batch_size))
         dim = embeddings.shape[1]

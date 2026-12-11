@@ -3,16 +3,19 @@
 from __future__ import annotations
 
 import numpy as np
+import pytest
 
 from src.embeddings.embedder import HashingNgramEmbedder
 from src.evaluation.metrics import (
     aggregate_metrics,
     grouped_bootstrap_ci,
+    is_chunk_relevant,
     mrr_at_k,
     ndcg_at_k,
     recall_at_k,
     score_query_results,
 )
+from src.retrieval.bm25 import BM25Retriever
 from src.retrieval.dense import DenseFaissRetriever
 
 
@@ -90,3 +93,33 @@ def test_metrics_and_grouped_bootstrap() -> None:
     assert np.isclose(agg["recall_at_10"], 2.0 / 3.0)
     mean, lo, hi = grouped_bootstrap_ci(rows, "recall_at_10", n_bootstrap=200)
     assert lo <= mean <= hi
+
+
+def test_retrieval_edge_cases() -> None:
+    # Duplicate chunk_id rejected
+    dup_chunks = [
+        {"chunk_id": "C1", "doc_id": "D1", "source_page_numbers": [1], "chunk_text": "alpha"},
+        {"chunk_id": "C1", "doc_id": "D1", "source_page_numbers": [2], "chunk_text": "beta"},
+    ]
+    with pytest.raises(ValueError, match="Duplicate chunk_id"):
+        BM25Retriever(dup_chunks)
+    with pytest.raises(ValueError, match="Duplicate chunk_id"):
+        DenseFaissRetriever.build(dup_chunks, HashingNgramEmbedder())
+
+    # BM25 deterministic tie-breaking preserves corpus order
+    tie_chunks = [
+        {"chunk_id": "C_first", "doc_id": "D1", "source_page_numbers": [1], "chunk_text": "vaccine schedule"},
+        {"chunk_id": "C_second", "doc_id": "D1", "source_page_numbers": [2], "chunk_text": "vaccine schedule"},
+    ]
+    bm25 = BM25Retriever(tie_chunks)
+    hits = bm25.retrieve("vaccine", top_k=2)
+    assert [h.chunk_id for h in hits] == ["C_first", "C_second"]
+
+    # Multi-page chunk relevance
+    q = {"doc_id": "DOC-003", "evidence_pages": [48], "answerable": True}
+    multi = {"chunk_id": "M1", "doc_id": "DOC-003", "source_page_numbers": [47, 48]}
+    assert is_chunk_relevant(multi, q) is True
+
+    # nDCG@10 with total_relevant > retrieved_relevant
+    assert ndcg_at_k([True, False], k=10, total_relevant=1) == 1.0
+    assert ndcg_at_k([True, False], k=10, total_relevant=3) < 1.0

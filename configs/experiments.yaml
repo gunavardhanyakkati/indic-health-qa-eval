@@ -3,7 +3,7 @@ seed: 42
 top_k: 10
 questions_path: data/eval/questions.jsonl
 pages_path: data/processed/quality_checked_pages.jsonl
-output_dir: experiments/results
+output_dir: experiments/results_v2
 
 experiments:
   # RQ1: Chunking comparison (dense hashing baseline)
@@ -120,7 +120,7 @@ experiments:
     reranker: lexical-overlap-reranker
     generator: none
 
-  # Phase 8: End-to-end RAG + Safety evaluation
+  # Phase 8: End-to-end RAG + Safety evaluation (baseline vs guarded, oracle translation)
   - name: rq5_e2e_rag_extractive_safe
     strategy: hybrid_rrf
     chunking_strategy: fixed_token
@@ -130,3 +130,13 @@ experiments:
     translator: oracle_paired_en
     reranker: lexical-overlap-reranker
     generator: extractive-safe-baseline
+
+  - name: rq5_e2e_rag_extractive_guarded
+    strategy: hybrid_rrf
+    chunking_strategy: fixed_token
+    chunk_size: 512
+    overlap: 64
+    embedder: hashing-ngram-768
+    translator: oracle_paired_en
+    reranker: lexical-overlap-reranker
+    generator: extractive-guarded-baseline
