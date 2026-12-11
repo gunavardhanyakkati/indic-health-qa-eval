@@ -1,0 +1,23 @@
+
+# Data processing
+numpy
+pandas
+
+# Document processing
+PyMuPDF
+
+# Configuration
+PyYAML
+python-dotenv
+
+# Progress and utilities
+tqdm
+
+# Testing
+pytest
+
+# Evaluation
+rank-bm25
+
+# Vector search
+faiss-cpu

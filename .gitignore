@@ -1,0 +1,48 @@
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE
+.vscode/
+.idea/
+
+# Experiment tracking
+wandb/
+mlruns/
+
+# Model artifacts
+*.safetensors
+*.pt
+*.pth
+*.bin
+*.onnx
+
+# Vector databases and generated indexes
+*.faiss
+*.index
+vector_store/
+
+# Temporary files
+*.log
+*.tmp
+.DS_Store
+
+# Generated data
+data/processed/
+data/raw/
