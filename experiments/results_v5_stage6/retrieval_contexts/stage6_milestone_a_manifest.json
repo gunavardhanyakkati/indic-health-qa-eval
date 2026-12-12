@@ -1,0 +1,47 @@
+{
+  "milestone": "stage6_milestone_a_retrieval_contexts",
+  "created_utc": "2026-12-12T16:20:56.164280+00:00",
+  "snapshot_version": "stage4-v3.1-20261211",
+  "counts": {
+    "una_non_en_translations": 15,
+    "bm25_context_rows": 396,
+    "bm25_by_system": {
+      "bm25_native": 144,
+      "bm25_mt": 144,
+      "bm25_oracle": 108
+    },
+    "bge_m3_context_rows": 396,
+    "bge_m3_by_system": {
+      "bge_m3_native": 144,
+      "bge_m3_mt": 144,
+      "bge_m3_oracle": 108
+    }
+  },
+  "stage5_parity": {
+    "bm25": {
+      "reference_csv": "C:\\project\\indic-health-qa-eval\\experiments\\results_v4_stage5\\retrieval_eval\\stage5_bm25_per_query.csv",
+      "n_rows_checked": 372,
+      "max_abs_delta": 0.0,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    "bge_m3": {
+      "reference_csv": "/content/indic-health-qa-eval/experiments/results_v4_stage5/retrieval_eval/stage5_bge_m3_per_query.csv",
+      "n_rows_checked": 372,
+      "max_abs_delta": 0.0,
+      "tolerance": 1e-12,
+      "passed": true
+    }
+  },
+  "checksums_sha256": {
+    "questions.jsonl": "9bca7d760b877b7f920d57acf667d1588197fe74faa3f90f4aa613fd4b3a7528",
+    "benchmark_eligibility_manifest.jsonl": "739c6d527f5702a885b5040e9aae780603cc0aacb0e7fce70f179fb3fad73ffc",
+    "quality_checked_pages.jsonl": "067a0813cbdc5195b869fac555a184238b7cee82c137f144ea94625b90517036",
+    "translations_indictrans2_v1.jsonl": "b5f491cf6e83d5148a7beeffb005f7c16c55de6d1856351a46c33ce12e109ca2",
+    "bm25_top10_contexts.jsonl": "5d4d39dd29c9b289c91ca97e38007356cad9735535e049dc12c65b2f056acf1a",
+    "una_translations_indictrans2_v1.jsonl": "443fec6457b8ed906842875843a80889be39a244917fc56f6e3da041873f5b01",
+    "bge_m3_top10_contexts.jsonl": "2db1b2e6445c18872c5d1ed5893bba79e1cf19da2023022f26a8a98bc7b46fed",
+    "bm25_contexts_manifest.json": "1d0978a9a58ce2eed5edfb2aa41cec892002ad716dc338b9ebc8f3549cf9d35e",
+    "bge_m3_contexts_manifest.json": "33a4b0a72315fd9573a5003e2e00d99183d0e84cc6b28249c522f4e0345dda59"
+  }
+}

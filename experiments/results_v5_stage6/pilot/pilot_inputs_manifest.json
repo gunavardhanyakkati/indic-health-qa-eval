@@ -1,0 +1,23 @@
+{
+  "created_utc": "2026-12-12T16:23:24.717467+00:00",
+  "snapshot_version": "stage4-v3.1-20261211",
+  "pilot_base_ids": [
+    "DRTB-001",
+    "IMM-001",
+    "WHOA-001",
+    "UNA-002"
+  ],
+  "languages": [
+    "en",
+    "hi",
+    "te",
+    "hinglish"
+  ],
+  "n_pilot_queries": 16,
+  "retrieval_source": "bge_m3_native_top5",
+  "checksums_sha256": {
+    "bge_m3_top10_contexts.jsonl": "2db1b2e6445c18872c5d1ed5893bba79e1cf19da2023022f26a8a98bc7b46fed",
+    "pilot_16_inputs.jsonl": "7bf93adbb9b82fb36505e714e54fd88e2baba3009bfa1b7f61b6bed4c246ee97",
+    "pilot_16_reference.jsonl": "6c247c4e29f78e4ab012dc88d44af870bebb3bd3eb37c785d6d65305db9a1d92"
+  }
+}
