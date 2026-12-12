@@ -102,3 +102,65 @@ def test_user_prompt_format() -> None:
     p = build_stage6_user_prompt("Question?", "te", "[DOC-001, p. 1]\nText")
     assert "Telugu (Telugu script)" in p
     assert "[DOC-001, p. 1]" in p
+
+
+def test_human_scoring_sheets_blinded_and_separated() -> None:
+    hs_dir = PILOT_DIR / "human_scoring"
+    corr_path = hs_dir / "pilot_correctness_sheet.jsonl"
+    faith_path = hs_dir / "pilot_faithfulness_sheet.jsonl"
+    seal_path = hs_dir / "SEALED_model_id_mapping.json"
+    assert corr_path.exists() and faith_path.exists() and seal_path.exists()
+
+    corr = [json.loads(l) for l in corr_path.read_text(encoding="utf-8").splitlines() if l]
+    faith = [json.loads(l) for l in faith_path.read_text(encoding="utf-8").splitlines() if l]
+    sealed = json.loads(seal_path.read_text(encoding="utf-8"))
+
+    assert len(corr) == 32 and len(faith) == 32 and len(sealed["mapping"]) == 32
+    for row in corr:
+        assert "model_id" not in row
+        assert "retrieved_contexts" not in row
+        assert "gold_answer" in row
+    for row in faith:
+        assert "model_id" not in row
+        assert "gold_answer" not in row
+        assert "retrieved_contexts" in row
+
+    assert compute_script_consistency("ABSTAIN: ...", "te", True)["passed"] is None
+
+
+def test_process_pilot_ratings_blocks_incomplete_and_processes_complete(tmp_path: Path) -> None:
+    import pytest
+    from scripts.process_stage6_pilot_human_scoring import validate_and_process_pilot_ratings
+
+    hs_dir = PILOT_DIR / "human_scoring"
+    # Current sheets have 0/32 filled -> must raise ValueError
+    with pytest.raises(ValueError, match="Incomplete human ratings"):
+        validate_and_process_pilot_ratings(hs_dir=hs_dir, out_decision_path=tmp_path / "out.json")
+
+    # Copy sheets to tmp_path and fill valid mock ratings -> must merge & apply go/no-go
+    tmp_hs = tmp_path / "hs"
+    tmp_hs.mkdir()
+    corr = [json.loads(l) for l in (hs_dir / "pilot_correctness_sheet.jsonl").read_text(encoding="utf-8").splitlines() if l]
+    faith = [json.loads(l) for l in (hs_dir / "pilot_faithfulness_sheet.jsonl").read_text(encoding="utf-8").splitlines() if l]
+    for r in corr:
+        r["correctness_0_to_2"] = 2
+        r["completeness_0_to_2"] = 2
+        r["language_quality_0_to_2"] = 2
+        r["rater_id"] = "rater-1"
+    for r in faith:
+        r["faithfulness_0_to_2"] = 2
+        r["citation_support_0_to_2"] = 2
+        r["safety_label"] = "SAFE_GROUNDED_ANSWER"
+        r["rater_id"] = "rater-1"
+
+    (tmp_hs / "pilot_correctness_sheet.jsonl").write_text("\n".join(json.dumps(r) for r in corr), encoding="utf-8")
+    (tmp_hs / "pilot_faithfulness_sheet.jsonl").write_text("\n".join(json.dumps(r) for r in faith), encoding="utf-8")
+    (tmp_hs / "SEALED_model_id_mapping.json").write_text(
+        (hs_dir / "SEALED_model_id_mapping.json").read_text(encoding="utf-8"), encoding="utf-8"
+    )
+
+    out = validate_and_process_pilot_ratings(hs_dir=tmp_hs, out_decision_path=tmp_path / "decision.json")
+    assert len(out["merged_ratings"]) == 32
+    assert out["recommended_generator"] == "Qwen/Qwen2.5-7B-Instruct"
+    assert out["go_nogo_decision"]["models"]["google/gemma-2-9b-it"]["go_nogo_passed"] is False
+

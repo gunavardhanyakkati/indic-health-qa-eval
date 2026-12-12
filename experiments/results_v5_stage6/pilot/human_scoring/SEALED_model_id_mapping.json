@@ -1,0 +1,263 @@
+{
+  "created_utc": "2026-12-12T17:02:30.433148+00:00",
+  "note": "SEALED: Do not open during human rating.",
+  "n_items": 32,
+  "mapping": [
+    {
+      "corr_item_id": "CORR-31",
+      "faith_item_id": "FAITH-14",
+      "model_id": "Qwen/Qwen2.5-7B-Instruct",
+      "query_id": "DRTB-001-en",
+      "base_id": "DRTB-001",
+      "lang": "en"
+    },
+    {
+      "corr_item_id": "CORR-18",
+      "faith_item_id": "FAITH-29",
+      "model_id": "Qwen/Qwen2.5-7B-Instruct",
+      "query_id": "DRTB-001-hi",
+      "base_id": "DRTB-001",
+      "lang": "hi"
+    },
+    {
+      "corr_item_id": "CORR-21",
+      "faith_item_id": "FAITH-02",
+      "model_id": "Qwen/Qwen2.5-7B-Instruct",
+      "query_id": "DRTB-001-te",
+      "base_id": "DRTB-001",
+      "lang": "te"
+    },
+    {
+      "corr_item_id": "CORR-24",
+      "faith_item_id": "FAITH-08",
+      "model_id": "Qwen/Qwen2.5-7B-Instruct",
+      "query_id": "DRTB-001-hinglish",
+      "base_id": "DRTB-001",
+      "lang": "hinglish"
+    },
+    {
+      "corr_item_id": "CORR-26",
+      "faith_item_id": "FAITH-31",
+      "model_id": "Qwen/Qwen2.5-7B-Instruct",
+      "query_id": "IMM-001-en",
+      "base_id": "IMM-001",
+      "lang": "en"
+    },
+    {
+      "corr_item_id": "CORR-02",
+      "faith_item_id": "FAITH-23",
+      "model_id": "Qwen/Qwen2.5-7B-Instruct",
+      "query_id": "IMM-001-hi",
+      "base_id": "IMM-001",
+      "lang": "hi"
+    },
+    {
+      "corr_item_id": "CORR-08",
+      "faith_item_id": "FAITH-10",
+      "model_id": "Qwen/Qwen2.5-7B-Instruct",
+      "query_id": "IMM-001-te",
+      "base_id": "IMM-001",
+      "lang": "te"
+    },
+    {
+      "corr_item_id": "CORR-32",
+      "faith_item_id": "FAITH-09",
+      "model_id": "Qwen/Qwen2.5-7B-Instruct",
+      "query_id": "IMM-001-hinglish",
+      "base_id": "IMM-001",
+      "lang": "hinglish"
+    },
+    {
+      "corr_item_id": "CORR-29",
+      "faith_item_id": "FAITH-04",
+      "model_id": "Qwen/Qwen2.5-7B-Instruct",
+      "query_id": "WHOA-001-en",
+      "base_id": "WHOA-001",
+      "lang": "en"
+    },
+    {
+      "corr_item_id": "CORR-12",
+      "faith_item_id": "FAITH-27",
+      "model_id": "Qwen/Qwen2.5-7B-Instruct",
+      "query_id": "WHOA-001-hi",
+      "base_id": "WHOA-001",
+      "lang": "hi"
+    },
+    {
+      "corr_item_id": "CORR-03",
+      "faith_item_id": "FAITH-28",
+      "model_id": "Qwen/Qwen2.5-7B-Instruct",
+      "query_id": "WHOA-001-te",
+      "base_id": "WHOA-001",
+      "lang": "te"
+    },
+    {
+      "corr_item_id": "CORR-06",
+      "faith_item_id": "FAITH-30",
+      "model_id": "Qwen/Qwen2.5-7B-Instruct",
+      "query_id": "WHOA-001-hinglish",
+      "base_id": "WHOA-001",
+      "lang": "hinglish"
+    },
+    {
+      "corr_item_id": "CORR-10",
+      "faith_item_id": "FAITH-25",
+      "model_id": "Qwen/Qwen2.5-7B-Instruct",
+      "query_id": "UNA-002-en",
+      "base_id": "UNA-002",
+      "lang": "en"
+    },
+    {
+      "corr_item_id": "CORR-19",
+      "faith_item_id": "FAITH-03",
+      "model_id": "Qwen/Qwen2.5-7B-Instruct",
+      "query_id": "UNA-002-hi",
+      "base_id": "UNA-002",
+      "lang": "hi"
+    },
+    {
+      "corr_item_id": "CORR-14",
+      "faith_item_id": "FAITH-11",
+      "model_id": "Qwen/Qwen2.5-7B-Instruct",
+      "query_id": "UNA-002-te",
+      "base_id": "UNA-002",
+      "lang": "te"
+    },
+    {
+      "corr_item_id": "CORR-04",
+      "faith_item_id": "FAITH-32",
+      "model_id": "Qwen/Qwen2.5-7B-Instruct",
+      "query_id": "UNA-002-hinglish",
+      "base_id": "UNA-002",
+      "lang": "hinglish"
+    },
+    {
+      "corr_item_id": "CORR-11",
+      "faith_item_id": "FAITH-17",
+      "model_id": "google/gemma-2-9b-it",
+      "query_id": "DRTB-001-en",
+      "base_id": "DRTB-001",
+      "lang": "en"
+    },
+    {
+      "corr_item_id": "CORR-22",
+      "faith_item_id": "FAITH-12",
+      "model_id": "google/gemma-2-9b-it",
+      "query_id": "DRTB-001-hi",
+      "base_id": "DRTB-001",
+      "lang": "hi"
+    },
+    {
+      "corr_item_id": "CORR-20",
+      "faith_item_id": "FAITH-01",
+      "model_id": "google/gemma-2-9b-it",
+      "query_id": "DRTB-001-te",
+      "base_id": "DRTB-001",
+      "lang": "te"
+    },
+    {
+      "corr_item_id": "CORR-09",
+      "faith_item_id": "FAITH-18",
+      "model_id": "google/gemma-2-9b-it",
+      "query_id": "DRTB-001-hinglish",
+      "base_id": "DRTB-001",
+      "lang": "hinglish"
+    },
+    {
+      "corr_item_id": "CORR-16",
+      "faith_item_id": "FAITH-16",
+      "model_id": "google/gemma-2-9b-it",
+      "query_id": "IMM-001-en",
+      "base_id": "IMM-001",
+      "lang": "en"
+    },
+    {
+      "corr_item_id": "CORR-23",
+      "faith_item_id": "FAITH-21",
+      "model_id": "google/gemma-2-9b-it",
+      "query_id": "IMM-001-hi",
+      "base_id": "IMM-001",
+      "lang": "hi"
+    },
+    {
+      "corr_item_id": "CORR-07",
+      "faith_item_id": "FAITH-20",
+      "model_id": "google/gemma-2-9b-it",
+      "query_id": "IMM-001-te",
+      "base_id": "IMM-001",
+      "lang": "te"
+    },
+    {
+      "corr_item_id": "CORR-30",
+      "faith_item_id": "FAITH-07",
+      "model_id": "google/gemma-2-9b-it",
+      "query_id": "IMM-001-hinglish",
+      "base_id": "IMM-001",
+      "lang": "hinglish"
+    },
+    {
+      "corr_item_id": "CORR-15",
+      "faith_item_id": "FAITH-06",
+      "model_id": "google/gemma-2-9b-it",
+      "query_id": "WHOA-001-en",
+      "base_id": "WHOA-001",
+      "lang": "en"
+    },
+    {
+      "corr_item_id": "CORR-05",
+      "faith_item_id": "FAITH-22",
+      "model_id": "google/gemma-2-9b-it",
+      "query_id": "WHOA-001-hi",
+      "base_id": "WHOA-001",
+      "lang": "hi"
+    },
+    {
+      "corr_item_id": "CORR-01",
+      "faith_item_id": "FAITH-24",
+      "model_id": "google/gemma-2-9b-it",
+      "query_id": "WHOA-001-te",
+      "base_id": "WHOA-001",
+      "lang": "te"
+    },
+    {
+      "corr_item_id": "CORR-27",
+      "faith_item_id": "FAITH-19",
+      "model_id": "google/gemma-2-9b-it",
+      "query_id": "WHOA-001-hinglish",
+      "base_id": "WHOA-001",
+      "lang": "hinglish"
+    },
+    {
+      "corr_item_id": "CORR-13",
+      "faith_item_id": "FAITH-13",
+      "model_id": "google/gemma-2-9b-it",
+      "query_id": "UNA-002-en",
+      "base_id": "UNA-002",
+      "lang": "en"
+    },
+    {
+      "corr_item_id": "CORR-25",
+      "faith_item_id": "FAITH-05",
+      "model_id": "google/gemma-2-9b-it",
+      "query_id": "UNA-002-hi",
+      "base_id": "UNA-002",
+      "lang": "hi"
+    },
+    {
+      "corr_item_id": "CORR-17",
+      "faith_item_id": "FAITH-15",
+      "model_id": "google/gemma-2-9b-it",
+      "query_id": "UNA-002-te",
+      "base_id": "UNA-002",
+      "lang": "te"
+    },
+    {
+      "corr_item_id": "CORR-28",
+      "faith_item_id": "FAITH-26",
+      "model_id": "google/gemma-2-9b-it",
+      "query_id": "UNA-002-hinglish",
+      "base_id": "UNA-002",
+      "lang": "hinglish"
+    }
+  ]
+}

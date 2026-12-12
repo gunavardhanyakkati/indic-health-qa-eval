@@ -1,0 +1,24 @@
+{
+  "model_id": "Qwen/Qwen2.5-7B-Instruct",
+  "model_revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+  "license": "apache-2.0",
+  "quantization": "bnb_4bit_nf4_double_fp16",
+  "decoding": {
+    "do_sample": false,
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "max_new_tokens": 512,
+    "seed": 42
+  },
+  "max_context_tokens": 2800,
+  "load_time_s": 433.53,
+  "peak_vram_gb": 6.791,
+  "gpu_name": "Tesla T4",
+  "packages": {
+    "python": "3.13.18",
+    "torch": "2.14.1+cu130",
+    "transformers": "4.51.3",
+    "bitsandbytes": "0.51.0",
+    "accelerate": "1.16.0"
+  }
+}

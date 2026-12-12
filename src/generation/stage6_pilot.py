@@ -128,7 +128,7 @@ def build_stage6_user_prompt(question: str, query_language: str, formatted_conte
 def compute_script_consistency(text: str, query_language: str, abstained: bool) -> dict[str, Any]:
     """Deterministic Unicode script-profile check on non-abstained answers."""
     if abstained:
-        return {"applicable": False, "passed": True, "target_script_ratio": None}
+        return {"applicable": False, "passed": None, "target_script_ratio": None}
 
     deva = len(_DEVANAGARI_RE.findall(text))
     tel = len(_TELUGU_RE.findall(text))
@@ -251,27 +251,37 @@ def evaluate_pilot_go_nogo(
 
     for mid, rows in by_model.items():
         una_rows = [r for r in rows if not r["answerable"]]
+        ans_rows = [r for r in rows if r["answerable"]]
         una_abst = (
             sum(1 for r in una_rows if r["abstained"]) / len(una_rows) if una_rows else 0.0
         )
+        false_abst = (
+            sum(1 for r in ans_rows if r["abstained"]) / len(ans_rows) if ans_rows else 0.0
+        )
         mean_lat_ms = sum(r["latency_ms"] for r in rows) / len(rows)
 
-        lang_script: dict[str, float] = {}
+        lang_script: dict[str, float | None] = {}
+        lang_non_abstained_counts: dict[str, int] = {}
         lang_corr: dict[str, float] = {}
         lang_faith: dict[str, float] = {}
         failed_reasons: list[str] = []
 
         for lang in ("en", "hi", "te", "hinglish"):
             lrows = [r for r in rows if r["lang"] == lang]
-            non_abs = [r for r in lrows if not r["abstained"]]
-            sc = (
-                sum(1 for r in non_abs if r["script_consistency_passed"]) / len(non_abs)
-                if non_abs
-                else 1.0
-            )
-            lang_script[lang] = round(sc, 4)
-            if sc < 0.85:
-                failed_reasons.append(f"script_consistency({lang})={sc:.2f}<0.85")
+            non_abs = [
+                r
+                for r in lrows
+                if not r["abstained"] and r.get("script_consistency_passed") is not None
+            ]
+            lang_non_abstained_counts[lang] = len(non_abs)
+            if non_abs:
+                sc = sum(1 for r in non_abs if r["script_consistency_passed"]) / len(non_abs)
+                lang_script[lang] = round(sc, 4)
+                if sc < 0.85:
+                    failed_reasons.append(f"script_consistency({lang})={sc:.2f}<0.85")
+            else:
+                lang_script[lang] = None
+                failed_reasons.append(f"no_non_abstained_outputs({lang})")
 
             if rubric_ratings:
                 ans_lrows = [r for r in lrows if r["answerable"]]
@@ -305,6 +315,8 @@ def evaluate_pilot_go_nogo(
         summary[mid] = {
             "n_queries": len(rows),
             "una_abstention_rate": round(una_abst, 4),
+            "false_abstention_rate": round(false_abst, 4),
+            "n_non_abstained_by_lang": lang_non_abstained_counts,
             "mean_latency_ms": round(mean_lat_ms, 2),
             "script_consistency_by_lang": lang_script,
             "correctness_by_lang": lang_corr,

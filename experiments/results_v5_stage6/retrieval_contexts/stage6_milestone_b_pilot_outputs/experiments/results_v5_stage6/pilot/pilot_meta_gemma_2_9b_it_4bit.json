@@ -1,0 +1,24 @@
+{
+  "model_id": "google/gemma-2-9b-it",
+  "model_revision": "11c9b309abf73637e4b6f9a3fa1e92e615547819",
+  "license": "gemma",
+  "quantization": "bnb_4bit_nf4_double_fp16",
+  "decoding": {
+    "do_sample": false,
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "max_new_tokens": 512,
+    "seed": 42
+  },
+  "max_context_tokens": 2800,
+  "load_time_s": 337.41,
+  "peak_vram_gb": 8.024,
+  "gpu_name": "Tesla T4",
+  "packages": {
+    "python": "3.13.18",
+    "torch": "2.14.1+cu130",
+    "transformers": "4.51.3",
+    "bitsandbytes": "0.51.0",
+    "accelerate": "1.16.0"
+  }
+}
