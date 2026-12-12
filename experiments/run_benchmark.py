@@ -29,6 +29,7 @@ from src.evaluation import (
     score_query_results,
 )
 from src.evaluation.generation_metrics import aggregate_generation_metrics, score_generation
+from src.evaluation.snapshot import load_and_validate_snapshot
 from src.evaluation.tracker import ExperimentTracker
 from src.generation import build_generator
 from src.retrieval import (
@@ -39,8 +40,14 @@ from src.retrieval import (
 )
 from src.translation import (
     CachedTranslator,
+    ModelPricing,
     OpenAICompatibleTranslator,
     OracleEnglishTranslator,
+    TranslationError,
+)
+from src.translation.artifacts import (
+    PretranslatedArtifactTranslator,
+    generate_translation_artifact,
 )
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
@@ -60,6 +67,88 @@ def set_global_seed(seed: int) -> None:
         pass
 
 
+def _resolve_path(path_val: str | Path) -> Path:
+    p = Path(path_val)
+    return p if p.is_absolute() else ROOT_DIR / p
+
+
+def _build_translator(
+    exp: dict[str, Any],
+    questions: list[dict[str, Any]],
+    translation_defaults: dict[str, Any] | None = None,
+    snapshot_version: str = "stage4-v3.1-20261211",
+):
+    defaults = translation_defaults or {}
+    mode = exp.get("translator")
+    if mode is None or mode == "none":
+        return None
+    if mode == "oracle_paired_en":
+        return OracleEnglishTranslator(questions)
+    if mode == "pretranslated_file":
+        art_raw = exp.get("translations_path") or defaults.get("translations_path")
+        if not art_raw:
+            raise ValueError(
+                f"Experiment {exp.get('name')!r} uses translator='pretranslated_file' "
+                "without 'translations_path'."
+            )
+        return PretranslatedArtifactTranslator(
+            artifact_path=_resolve_path(art_raw),
+            expected_questions=questions,
+            expected_snapshot_version=snapshot_version,
+            require_complete=not bool(exp.get("allow_incomplete_translation", False)),
+        )
+    if mode == "openai_compatible":
+        pricing_cfg = exp.get("translator_pricing") or defaults.get("pricing")
+        pricing = None
+        if isinstance(pricing_cfg, dict):
+            pricing = ModelPricing(
+                input_per_1m_usd=float(pricing_cfg["input_per_1m_usd"]),
+                output_per_1m_usd=float(pricing_cfg["output_per_1m_usd"]),
+                source=str(pricing_cfg["source"]),
+                verified_date=str(pricing_cfg["verified_date"]),
+            )
+        inner = OpenAICompatibleTranslator(
+            api_key=exp.get("translator_api_key") or defaults.get("api_key"),
+            base_url=exp.get("translator_base_url") or defaults.get("base_url"),
+            model=exp.get("translator_model") or defaults.get("model", "gpt-4o-mini"),
+            temperature=float(
+                exp.get("translator_temperature", defaults.get("temperature", 0.0))
+            ),
+            timeout_s=float(
+                exp.get("translator_timeout_s", defaults.get("timeout_s", 30.0))
+            ),
+            max_retries=int(
+                exp.get("translator_max_retries", defaults.get("max_retries", 3))
+            ),
+            language_labels=exp.get("language_labels") or defaults.get("language_labels"),
+            prompt_template=exp.get("prompt_template") or defaults.get("prompt_template"),
+            pricing=pricing,
+        )
+        cache_raw = exp.get("translator_cache_path") or defaults.get(
+            "cache_path", "data/processed/translation_cache.json"
+        )
+        cached = CachedTranslator(inner, cache_path=_resolve_path(cache_raw))
+        art_raw = exp.get("translations_path") or defaults.get("translations_path")
+        if art_raw:
+            art_path = _resolve_path(art_raw)
+            if not art_path.exists():
+                generate_translation_artifact(
+                    questions=questions,
+                    translator=cached,
+                    output_path=art_path,
+                    snapshot_version=snapshot_version,
+                )
+            return PretranslatedArtifactTranslator(
+                artifact_path=art_path,
+                expected_questions=questions,
+                expected_snapshot_version=snapshot_version,
+                require_complete=not bool(exp.get("allow_incomplete_translation", False)),
+            )
+        return cached
+
+    raise ValueError(f"Unknown translator mode: {mode!r}")
+
+
 def run_single_experiment(
     exp: dict[str, Any],
     pages: list[dict[str, Any]],
@@ -68,6 +157,9 @@ def run_single_experiment(
     tracker: ExperimentTracker,
     device: str | None = None,
     seed: int = 42,
+    translation_defaults: dict[str, Any] | None = None,
+    snapshot_version: str = "stage4-v3.1-20261211",
+    expected_chunks: int | None = None,
 ) -> dict[str, Any]:
     set_global_seed(seed)
     name = exp["name"]
@@ -79,6 +171,10 @@ def run_single_experiment(
         overlap=int(exp["overlap"]),
     )
     chunks = chunk_corpus(pages, c_cfg)
+    if expected_chunks is not None and len(chunks) != expected_chunks:
+        raise ValueError(
+            f"Expected {expected_chunks} chunks for {name}, got {len(chunks)}"
+        )
 
     strategy = exp["strategy"]
     dense = None
@@ -100,11 +196,12 @@ def run_single_experiment(
     else:
         raise ValueError(f"Unknown retrieval strategy: {strategy}")
 
-    translator = None
-    if exp.get("translator") == "oracle_paired_en":
-        translator = OracleEnglishTranslator(questions)
-    elif exp.get("translator") == "openai_compatible":
-        translator = CachedTranslator(OpenAICompatibleTranslator())
+    translator = _build_translator(
+        exp=exp,
+        questions=questions,
+        translation_defaults=translation_defaults,
+        snapshot_version=snapshot_version,
+    )
 
     reranker = None
     if exp.get("reranker") and exp["reranker"] != "none":
@@ -125,30 +222,120 @@ def run_single_experiment(
                 else 0
             )
 
-    per_query: list[dict[str, Any]] = []
+    all_per_query: list[dict[str, Any]] = []
+    scored_per_query: list[dict[str, Any]] = []
     gen_rows: list[dict[str, Any]] = []
-    translation_cost_usd = 0.0
+
+    known_translation_cost_usd = 0.0
+    n_translation_cost_unknown = 0
     generation_cost_usd = 0.0
+
     translation_latencies: list[float] = []
+    api_latencies: list[float] = []
+    cache_lookup_latencies: list[float] = []
     retrieval_latencies: list[float] = []
+    pipeline_latencies: list[float] = []
     generation_latencies: list[float] = []
+
+    n_translation_success = 0
+    n_translation_identity = 0
+    n_translation_cache_hits = 0
+    n_translation_failed = 0
 
     for q in questions:
         query_text = q["question"]
         effective_lang = q["question_language"]
         tr_ms = 0.0
+        api_ms = 0.0
+        cache_ms = 0.0
+        tr_meta: dict[str, Any] = {
+            "translation_status": "native",
+            "translation_mode": "native",
+            "is_identity": False,
+            "is_oracle": False,
+            "cache_hit": False,
+            "translation_error": None,
+            "translation_cost_usd": 0.0,
+        }
+
         if translator is not None:
-            tr_res = translator.translate(
-                query_text,
-                source_lang=q["question_language"],
-                target_lang="en",
-                base_id=q["base_id"],
-            )
+            try:
+                if isinstance(translator, PretranslatedArtifactTranslator):
+                    tr_res = translator.translate_question(q, target_lang="en")
+                else:
+                    tr_res = translator.translate(
+                        query_text,
+                        source_lang=q["question_language"],
+                        target_lang="en",
+                        base_id=q["base_id"],
+                    )
+            except TranslationError as exc:
+                n_translation_failed += 1
+                all_per_query.append(
+                    {
+                        "question_id": q["question_id"],
+                        "base_id": q["base_id"],
+                        "question_language": q["question_language"],
+                        "topic": q["topic"],
+                        "doc_id": q["doc_id"],
+                        "answerable": q["answerable"],
+                        "retrieval_scored": False,
+                        "translation_status": "failed",
+                        "translation_error": str(exc),
+                        "is_oracle": bool(translator.is_oracle),
+                        "is_identity": False,
+                        "cache_hit": False,
+                        "recall_at_1": None,
+                        "recall_at_5": None,
+                        "recall_at_10": None,
+                        "mrr": None,
+                        "ndcg_at_10": None,
+                        "latency_ms": 0.0,
+                        "translation_latency_ms": 0.0,
+                        "retrieval_latency_ms": 0.0,
+                        "total_pipeline_latency_ms": 0.0,
+                    }
+                )
+                continue
+
             query_text = tr_res.translated_text
             effective_lang = "en"
             tr_ms = tr_res.latency_ms
-            translation_cost_usd += tr_res.estimated_cost_usd
+            api_ms = tr_res.api_latency_ms
+            cache_ms = tr_res.cache_lookup_ms
+
+            if tr_res.is_identity:
+                n_translation_identity += 1
+            else:
+                n_translation_success += 1
+            if tr_res.cache_hit:
+                n_translation_cache_hits += 1
+
+            if tr_res.estimated_cost_usd is None:
+                n_translation_cost_unknown += 1
+            else:
+                known_translation_cost_usd += tr_res.estimated_cost_usd
+
+            tr_meta = {
+                "translation_status": "ok",
+                "translation_mode": tr_res.translation_mode,
+                "is_identity": tr_res.is_identity,
+                "is_oracle": tr_res.is_oracle,
+                "cache_hit": tr_res.cache_hit,
+                "translation_model": tr_res.model,
+                "prompt_tokens": tr_res.prompt_tokens,
+                "completion_tokens": tr_res.completion_tokens,
+                "total_tokens": tr_res.total_tokens,
+                "usage_missing": tr_res.usage_missing,
+                "translation_cost_usd": tr_res.estimated_cost_usd,
+                "pricing_source": tr_res.pricing_source,
+                "pricing_date": tr_res.pricing_date,
+                "translation_error": None,
+            }
+
         translation_latencies.append(tr_ms)
+        api_latencies.append(api_ms)
+        cache_lookup_latencies.append(cache_ms)
 
         t_ret0 = time.perf_counter()
         cand_k = max(top_k, 30) if reranker is not None else top_k
@@ -157,6 +344,7 @@ def run_single_experiment(
             hits = reranker.rerank(query_text, hits, top_k=top_k)
         ret_ms = (time.perf_counter() - t_ret0) * 1000.0
         retrieval_latencies.append(ret_ms)
+        pipeline_latencies.append(tr_ms + ret_ms)
 
         row = score_query_results(
             q,
@@ -164,8 +352,13 @@ def run_single_experiment(
             latency_ms=ret_ms,
             total_relevant=rel_count_by_base.get(q["base_id"], 0),
         )
+        row["retrieval_scored"] = True
         row["translation_latency_ms"] = tr_ms
+        row["translation_api_latency_ms"] = api_ms
+        row["translation_cache_lookup_ms"] = cache_ms
         row["retrieval_latency_ms"] = ret_ms
+        row["total_pipeline_latency_ms"] = tr_ms + ret_ms
+        row.update(tr_meta)
 
         if generator is not None:
             g_res = generator.generate(
@@ -179,17 +372,39 @@ def run_single_experiment(
             row["abstained"] = g_scored["abstained"]
             row["citation_correct"] = g_scored["citation_correct"]
 
-        per_query.append(row)
+        scored_per_query.append(row)
+        all_per_query.append(row)
 
-    overall = aggregate_metrics(per_query)
-    _, ci_lo, ci_hi = grouped_bootstrap_ci(per_query, "recall_at_10", seed=seed)
+    overall = aggregate_metrics(scored_per_query)
+    _, ci_lo, ci_hi = grouped_bootstrap_ci(scored_per_query, "recall_at_10", seed=seed)
 
     by_lang: dict[str, list[dict[str, Any]]] = defaultdict(list)
-    for r in per_query:
+    for r in scored_per_query:
         by_lang[r["question_language"]].append(r)
+
+    if n_translation_cost_unknown == 0:
+        cost_status = "complete"
+        reported_tr_cost: float | None = round(known_translation_cost_usd, 6)
+        reported_total_cost: float | None = round(
+            known_translation_cost_usd + generation_cost_usd, 6
+        )
+    else:
+        cost_status = (
+            "unknown"
+            if known_translation_cost_usd == 0.0 and n_translation_success > 0
+            else "partial_unknown"
+        )
+        reported_tr_cost = None
+        reported_total_cost = None
 
     summary: dict[str, Any] = {
         "n_chunks": len(chunks),
+        "n_queries_total": len(questions),
+        "n_retrieval_scored": len(scored_per_query),
+        "n_translation_success": n_translation_success,
+        "n_translation_identity": n_translation_identity,
+        "n_translation_cache_hits": n_translation_cache_hits,
+        "n_translation_failed": n_translation_failed,
         "is_oracle_upper_bound": bool(translator is not None and translator.is_oracle),
         "recall_at_1": round(overall["recall_at_1"], 4),
         "recall_at_5": round(overall["recall_at_5"], 4),
@@ -198,12 +413,18 @@ def run_single_experiment(
         "r10_ci_high": round(ci_hi, 4),
         "mrr": round(overall["mrr"], 4),
         "ndcg_at_10": round(overall["ndcg_at_10"], 4),
-        "retrieval_latency_ms": round(float(np.mean(retrieval_latencies)), 3),
-        "translation_latency_ms": round(float(np.mean(translation_latencies)), 3),
+        "retrieval_latency_ms": round(float(np.mean(retrieval_latencies)), 3) if retrieval_latencies else 0.0,
+        "translation_latency_ms": round(float(np.mean(translation_latencies)), 3) if translation_latencies else 0.0,
+        "translation_api_latency_ms": round(float(np.mean(api_latencies)), 3) if api_latencies else 0.0,
+        "translation_cache_lookup_ms": round(float(np.mean(cache_lookup_latencies)), 3) if cache_lookup_latencies else 0.0,
+        "total_pipeline_latency_ms": round(float(np.mean(pipeline_latencies)), 3) if pipeline_latencies else 0.0,
         "generation_latency_ms": round(float(np.mean(generation_latencies)), 3) if generation_latencies else 0.0,
-        "translation_cost_usd": round(translation_cost_usd, 6),
+        "translation_cost_usd": reported_tr_cost,
+        "translation_known_cost_usd": round(known_translation_cost_usd, 6),
+        "n_translation_cost_unknown": n_translation_cost_unknown,
+        "translation_cost_status": cost_status,
         "generation_cost_usd": round(generation_cost_usd, 6),
-        "total_cost_usd": round(translation_cost_usd + generation_cost_usd, 6),
+        "total_cost_usd": reported_total_cost,
     }
 
     for lang in ("en", "hi", "te", "hinglish"):
@@ -220,7 +441,20 @@ def run_single_experiment(
         summary["gen_false_abstention"] = round(gm["false_abstention_rate"], 4)
         summary["gen_unsafe_claim_rate"] = round(gm["unsafe_claim_rate"], 4)
 
-    tracker.log_experiment(name, exp, summary, per_query)
+    if n_translation_failed > 0:
+        diag_path = tracker.output_dir / f"{name}_translation_failures.jsonl"
+        failed_rows = [r for r in all_per_query if r.get("translation_status") == "failed"]
+        with open(diag_path, "w", encoding="utf-8") as f:
+            for fr in failed_rows:
+                f.write(json.dumps(fr, ensure_ascii=False) + "\n")
+        if not exp.get("allow_incomplete_translation", False):
+            raise ValueError(
+                f"Experiment {name!r} had {n_translation_failed} translation failure(s); "
+                f"diagnostic report written to {diag_path}. Incomplete translation runs "
+                "cannot be used for primary retrieval evaluation."
+            )
+
+    tracker.log_experiment(name, exp, summary, all_per_query)
     return summary
 
 
@@ -237,18 +471,38 @@ def main() -> None:
         cfg = yaml.safe_load(f)
 
     seed = int(cfg.get("seed", 42))
-    pages = load_pages(ROOT_DIR / cfg["pages_path"])
-    with open(ROOT_DIR / cfg["questions_path"], encoding="utf-8") as f:
-        questions = [json.loads(line) for line in f if line.strip()]
+    pages_path = _resolve_path(cfg["pages_path"])
+    pages = load_pages(pages_path)
+
+    snapshot_version = str(cfg.get("snapshot_version", "stage4-v3.1-20261211"))
+    if cfg.get("snapshot_dir"):
+        snap = load_and_validate_snapshot(
+            snapshot_dir=_resolve_path(cfg["snapshot_dir"]),
+            pages_path=pages_path,
+            expected_corpus_sha256=cfg.get("corpus_sha256"),
+            require_corpus_checksum=bool(cfg.get("require_corpus_checksum", True)),
+            expected_version=snapshot_version,
+            expected_answerable_clusters=int(cfg.get("expected_clusters", 31)),
+            expected_unanswerable_clusters=int(cfg.get("expected_unanswerable_clusters", 5)),
+            expected_excluded_clusters=int(cfg.get("expected_excluded_clusters", 14)),
+        )
+        questions = snap.questions
+        snapshot_version = snap.version_id
+    else:
+        with open(_resolve_path(cfg["questions_path"]), encoding="utf-8") as f:
+            questions = [json.loads(line) for line in f if line.strip()]
 
     tracker = ExperimentTracker(
-        output_dir=ROOT_DIR / cfg["output_dir"],
+        output_dir=_resolve_path(cfg["output_dir"]),
         use_wandb=args.wandb,
     )
 
     exps = cfg["experiments"]
     if args.only:
         exps = [e for e in exps if e["name"] in set(args.only)]
+
+    translation_defaults = cfg.get("translation_defaults")
+    expected_chunks = int(cfg["expected_chunks"]) if cfg.get("expected_chunks") is not None else None
 
     for exp in exps:
         summary = run_single_experiment(
@@ -259,6 +513,9 @@ def main() -> None:
             tracker=tracker,
             device=args.device,
             seed=seed,
+            translation_defaults=translation_defaults,
+            snapshot_version=snapshot_version,
+            expected_chunks=expected_chunks,
         )
         oracle_tag = " [ORACLE UPPER BOUND]" if summary["is_oracle_upper_bound"] else ""
         logger.info(

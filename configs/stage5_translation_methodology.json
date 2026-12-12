@@ -1,0 +1,59 @@
+{
+  "methodology_version": "stage5-mt-v1.0",
+  "snapshot_version": "stage4-v3.1-20261211",
+  "model_id": "ai4bharat/indictrans2-indic-en-dist-200M",
+  "model_revision": "d66a2122ad6d28184f3dc3797b652bd80ae3f65f",
+  "verified_packages": {
+    "torch": "2.14.1",
+    "transformers": "4.51.3",
+    "IndicTransToolkit": "1.1.1",
+    "ai4bharat-transliteration": "1.1.3",
+    "sentencepiece": "0.2.3",
+    "sacremoses": "0.2.0"
+  },
+  "routes": {
+    "en": {
+      "mode": "identity",
+      "src_tag": "eng_Latn",
+      "tgt_tag": "eng_Latn",
+      "indicxlit": false
+    },
+    "hi": {
+      "mode": "real_mt",
+      "src_tag": "hin_Deva",
+      "tgt_tag": "eng_Latn",
+      "indicxlit": false
+    },
+    "te": {
+      "mode": "real_mt",
+      "src_tag": "tel_Telu",
+      "tgt_tag": "eng_Latn",
+      "indicxlit": false
+    },
+    "hinglish": {
+      "mode": "real_mt",
+      "src_tag": "hin_Deva",
+      "tgt_tag": "eng_Latn",
+      "indicxlit": true,
+      "indicxlit_settings": {
+        "lang": "hi",
+        "beam_width": 10,
+        "rescore": true,
+        "token_preservation": "src/translation/hinglish_xlit.py"
+      }
+    }
+  },
+  "generation_params": {
+    "use_cache": true,
+    "min_length": 0,
+    "max_length": 256,
+    "num_beams": 5,
+    "num_return_sequences": 1,
+    "seed": 42
+  },
+  "pilot_findings": {
+    "hinglish": {"assessed": 10, "pass": 8, "minor": 1, "fail": 1, "notes": ["DRTB-007-hinglish failed to preserve CBC monitoring frequency"]},
+    "hi": {"assessed": 10, "pass": 9, "minor": 1, "fail": 0, "notes": ["DRTB-007-hi MINOR due to loss of explicit frequency wording"]},
+    "te": {"assessed": 10, "pass": 8, "minor": 0, "fail": 2, "notes": ["IMM-011-te serious->severe", "WHOA-003-te changed meaning of 'vitamins other than iron'"]}
+  }
+}

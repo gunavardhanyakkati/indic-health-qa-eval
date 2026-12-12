@@ -1,0 +1,87 @@
+# Stage 5 benchmark configuration: Native vs. Real MT vs. Oracle English on frozen v3.1 snapshot
+seed: 42
+top_k: 10
+
+snapshot_version: stage4-v3.1-20261211
+snapshot_dir: data/eval/snapshots/stage4-v3.1-20261211
+pages_path: data/processed/quality_checked_pages.jsonl
+corpus_sha256: "067a0813cbdc5195b869fac555a184238b7cee82c137f144ea94625b90517036"
+expected_clusters: 31
+expected_unanswerable_clusters: 5
+expected_excluded_clusters: 14
+expected_chunks: 529
+output_dir: experiments/results_v4_stage5
+
+translation_defaults:
+  model: gpt-4o-mini
+  temperature: 0.0
+  timeout_s: 30.0
+  max_retries: 3
+  cache_path: data/processed/stage5_translation_cache.json
+  translations_path: experiments/results_v4_stage5/translations_gpt4o_mini.jsonl
+  language_labels:
+    en: English
+    hi: Hindi
+    te: Telugu
+    hinglish: Hinglish (Romanized Hindi-English code-mixed)
+
+experiments:
+  - name: s5_bm25_native
+    strategy: bm25
+    chunking_strategy: fixed_token
+    chunk_size: 512
+    overlap: 64
+    embedder: none
+    translator: none
+    reranker: none
+    generator: none
+
+  - name: s5_bge_m3_native
+    strategy: dense
+    chunking_strategy: fixed_token
+    chunk_size: 512
+    overlap: 64
+    embedder: BAAI/bge-m3
+    translator: none
+    reranker: none
+    generator: none
+
+  - name: s5_bm25_real_mt
+    strategy: bm25
+    chunking_strategy: fixed_token
+    chunk_size: 512
+    overlap: 64
+    embedder: none
+    translator: pretranslated_file
+    reranker: none
+    generator: none
+
+  - name: s5_bge_m3_real_mt
+    strategy: dense
+    chunking_strategy: fixed_token
+    chunk_size: 512
+    overlap: 64
+    embedder: BAAI/bge-m3
+    translator: pretranslated_file
+    reranker: none
+    generator: none
+
+  - name: s5_bm25_oracle_en
+    strategy: bm25
+    chunking_strategy: fixed_token
+    chunk_size: 512
+    overlap: 64
+    embedder: none
+    translator: oracle_paired_en
+    reranker: none
+    generator: none
+
+  - name: s5_bge_m3_oracle_en
+    strategy: dense
+    chunking_strategy: fixed_token
+    chunk_size: 512
+    overlap: 64
+    embedder: BAAI/bge-m3
+    translator: oracle_paired_en
+    reranker: none
+    generator: none
