@@ -1,0 +1,58 @@
+{
+  "artifact_sha256": "b5f491cf6e83d5148a7beeffb005f7c16c55de6d1856351a46c33ce12e109ca2",
+  "total_reviewed": 93,
+  "counts_by_language": {
+    "hi": {
+      "PASS": 25,
+      "MINOR": 4,
+      "FAIL": 2
+    },
+    "te": {
+      "PASS": 21,
+      "MINOR": 6,
+      "FAIL": 4
+    },
+    "hinglish": {
+      "PASS": 21,
+      "MINOR": 4,
+      "FAIL": 6
+    }
+  },
+  "overall_counts": {
+    "PASS": 67,
+    "MINOR": 14,
+    "FAIL": 12
+  },
+  "reassessed_pilot_changes": [
+    {
+      "question_id": "IMM-003-hinglish",
+      "pilot": "PASS",
+      "final": "MINOR",
+      "rationale": "Dropped 'Ice' from 'Ice Lined Refrigerator' and awkward 'How much should it maintain'."
+    },
+    {
+      "question_id": "IMM-011-hi",
+      "pilot": "PASS",
+      "final": "FAIL",
+      "rationale": "Mistranslated 'serious AEFI' as 'severe AEFI' and shifted 'criteria' to 'which AEFI'."
+    },
+    {
+      "question_id": "IMM-014-te",
+      "pilot": "PASS",
+      "final": "MINOR",
+      "rationale": "Slightly awkward 'dose of zinc for ORS' instead of 'alongside ORS'; details intact."
+    },
+    {
+      "question_id": "DRTB-007-te",
+      "pilot": "PASS",
+      "final": "MINOR",
+      "rationale": "Minor spelling distortion 'linazolid' for linezolid and 'When' for frequency."
+    },
+    {
+      "question_id": "WHOT-004-hinglish",
+      "pilot": "MINOR",
+      "final": "PASS",
+      "rationale": "Preserves two first-line TB drugs, MDR-TB, and negation."
+    }
+  ]
+}

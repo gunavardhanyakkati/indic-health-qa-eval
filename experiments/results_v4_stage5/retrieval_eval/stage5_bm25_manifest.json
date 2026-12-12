@@ -1,0 +1,65 @@
+{
+  "evaluated_utc": "2026-12-12T14:38:10.526706+00:00",
+  "snapshot_version": "stage4-v3.1-20261211",
+  "checksums_sha256": {
+    "questions.jsonl": "9bca7d760b877b7f920d57acf667d1588197fe74faa3f90f4aa613fd4b3a7528",
+    "benchmark_eligibility_manifest.jsonl": "739c6d527f5702a885b5040e9aae780603cc0aacb0e7fce70f179fb3fad73ffc",
+    "quality_checked_pages.jsonl": "067a0813cbdc5195b869fac555a184238b7cee82c137f144ea94625b90517036",
+    "translations_indictrans2_v1.jsonl": "b5f491cf6e83d5148a7beeffb005f7c16c55de6d1856351a46c33ce12e109ca2",
+    "translation_quality_review_final_93.jsonl": "fe0d4a5214bec0fa89531ad6ebd0a5830019b3614998a2f652c474445f8120e7",
+    "stage5_bm25_per_query.csv": "741cef3410f9275879f55d80cd54b21cad8ade59ebcf210dd7f82c200e71ce2e"
+  },
+  "retrieval_config": {
+    "retriever": "BM25Retriever",
+    "chunking_strategy": "fixed_token",
+    "chunk_size": 512,
+    "overlap": 64,
+    "n_chunks": 529,
+    "top_k": 10
+  },
+  "stage4_parity": {
+    "reference_csv": "C:\\project\\indic-health-qa-eval\\experiments\\results_v3\\validation\\final_metric_audit\\bm25_per_query_results.csv",
+    "max_abs_delta": 0.0,
+    "tolerance": 1e-12,
+    "passed": true
+  },
+  "population_base_ids": [
+    "DRTB-001",
+    "DRTB-002",
+    "DRTB-003",
+    "DRTB-004",
+    "DRTB-005",
+    "DRTB-006",
+    "DRTB-007",
+    "DRTB-010",
+    "IMM-001",
+    "IMM-002",
+    "IMM-003",
+    "IMM-004",
+    "IMM-005",
+    "IMM-006",
+    "IMM-007",
+    "IMM-008",
+    "IMM-009",
+    "IMM-010",
+    "IMM-011",
+    "IMM-012",
+    "IMM-014",
+    "IMM-015",
+    "WHOA-001",
+    "WHOA-002",
+    "WHOA-003",
+    "WHOA-004",
+    "WHOA-005",
+    "WHOT-001",
+    "WHOT-003",
+    "WHOT-004",
+    "WHOT-005"
+  ],
+  "n_rows_exported": 372,
+  "environment": {
+    "python": "3.11.0",
+    "numpy": "2.4.6",
+    "rank_bm25": "0.2.2"
+  }
+}

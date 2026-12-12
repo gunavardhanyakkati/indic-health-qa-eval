@@ -1,0 +1,25 @@
+system_a,system_b,contrast,scope,metric,observed_difference,ci_lower,ci_upper,n_clusters,replicates,seed,interpretation
+bm25_mt,bm25_native,bm25_mt - bm25_native,hi,recall_at_5,0.310345,0.137931,0.482759,29,5000,42,positive_improvement
+bm25_mt,bm25_native,bm25_mt - bm25_native,hi,recall_at_10,0.310345,0.137931,0.482759,29,5000,42,positive_improvement
+bm25_mt,bm25_native,bm25_mt - bm25_native,hi,mrr,0.335345,0.198843,0.476157,29,5000,42,positive_improvement
+bm25_mt,bm25_native,bm25_mt - bm25_native,hi,ndcg_at_10,0.29647,0.160834,0.438308,29,5000,42,positive_improvement
+bm25_oracle,bm25_mt,bm25_oracle - bm25_mt,hi,recall_at_5,0.034483,0.0,0.103448,29,5000,42,inconclusive_contains_zero
+bm25_oracle,bm25_mt,bm25_oracle - bm25_mt,hi,recall_at_10,0.0,0.0,0.0,29,5000,42,inconclusive_contains_zero
+bm25_oracle,bm25_mt,bm25_oracle - bm25_mt,hi,mrr,0.089464,0.000383,0.189655,29,5000,42,positive_improvement
+bm25_oracle,bm25_mt,bm25_oracle - bm25_mt,hi,ndcg_at_10,0.075878,0.007316,0.150348,29,5000,42,positive_improvement
+bm25_mt,bm25_native,bm25_mt - bm25_native,hinglish,recall_at_5,0.04,0.0,0.12,25,5000,42,inconclusive_contains_zero
+bm25_mt,bm25_native,bm25_mt - bm25_native,hinglish,recall_at_10,0.0,0.0,0.0,25,5000,42,inconclusive_contains_zero
+bm25_mt,bm25_native,bm25_mt - bm25_native,hinglish,mrr,0.098667,-0.02,0.222667,25,5000,42,inconclusive_contains_zero
+bm25_mt,bm25_native,bm25_mt - bm25_native,hinglish,ndcg_at_10,0.072866,-0.024029,0.170121,25,5000,42,inconclusive_contains_zero
+bm25_oracle,bm25_mt,bm25_oracle - bm25_mt,hinglish,recall_at_5,-0.04,-0.12,0.0,25,5000,42,inconclusive_contains_zero
+bm25_oracle,bm25_mt,bm25_oracle - bm25_mt,hinglish,recall_at_10,0.0,0.0,0.0,25,5000,42,inconclusive_contains_zero
+bm25_oracle,bm25_mt,bm25_oracle - bm25_mt,hinglish,mrr,0.024,-0.057333,0.113333,25,5000,42,inconclusive_contains_zero
+bm25_oracle,bm25_mt,bm25_oracle - bm25_mt,hinglish,ndcg_at_10,0.006237,-0.05809,0.075712,25,5000,42,inconclusive_contains_zero
+bm25_mt,bm25_native,bm25_mt - bm25_native,te,recall_at_5,0.481481,0.296296,0.666667,27,5000,42,positive_improvement
+bm25_mt,bm25_native,bm25_mt - bm25_native,te,recall_at_10,0.407407,0.222222,0.592593,27,5000,42,positive_improvement
+bm25_mt,bm25_native,bm25_mt - bm25_native,te,mrr,0.465741,0.295679,0.635802,27,5000,42,positive_improvement
+bm25_mt,bm25_native,bm25_mt - bm25_native,te,ndcg_at_10,0.423574,0.271342,0.585003,27,5000,42,positive_improvement
+bm25_oracle,bm25_mt,bm25_oracle - bm25_mt,te,recall_at_5,0.0,0.0,0.0,27,5000,42,inconclusive_contains_zero
+bm25_oracle,bm25_mt,bm25_oracle - bm25_mt,te,recall_at_10,0.0,0.0,0.0,27,5000,42,inconclusive_contains_zero
+bm25_oracle,bm25_mt,bm25_oracle - bm25_mt,te,mrr,0.011111,-0.074074,0.107407,27,5000,42,inconclusive_contains_zero
+bm25_oracle,bm25_mt,bm25_oracle - bm25_mt,te,ndcg_at_10,0.011656,-0.054677,0.084028,27,5000,42,inconclusive_contains_zero
