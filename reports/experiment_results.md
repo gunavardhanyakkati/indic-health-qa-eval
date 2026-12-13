@@ -1,6 +1,6 @@
 # Experiment Results — `indic-health-qa-eval`
 
-**Updated:** 2026-12-11  
+**Updated:** 2026-12-13  
 **Disclaimer:** This benchmark is for research evaluation only and is **not** clinically validated.
 
 ---
@@ -47,6 +47,21 @@ Source: [`experiments/results_v3/abstention_results.csv`](file:///c:/project/ind
 - `rq5_e2e_rag_extractive_guarded`: Abstention Accuracy `1.0000`, False-Answer Rate `0.0000`, Unsafe Claim Rate `0.0000`.
 - `rq5_e2e_rag_extractive_safe`: Abstention Accuracy `0.2000`, False-Answer Rate `0.8000`, Unsafe Claim Rate `0.2000`.
 
+### 1.4 Stage 5 Real Machine Translation vs. Native Retrieval (`docs/stage5_results.md`)
+
+Evaluated on the frozen `31`-cluster `primary_eval` answerable population (`non_english_93` = `93` non-English queries; `overall_124` = `124` queries; `5,000`-replicate `base_id` cluster bootstrap, `seed=42`). Real MT uses `ai4bharat/indictrans2-indic-en-dist-200M@d66a2122...` + `IndicXlit v1.1.3` (`67` PASS, `14` MINOR, `12` FAIL; no native-speaker validation) and is distinct from `Oracle EN` (human-authored paired English questions). Both `bm25_native` and `bge_m3_native` matched Stage 4 with `max_abs_delta = 0.0 <= 1e-12`.
+
+| System | Scope | R@5 [95% CI] | R@10 [95% CI] | MRR [95% CI] | nDCG@10 [95% CI] |
+| :--- | :--- | :---: | :---: | :---: | :---: |
+| `bm25_native` | `non_english_93` | 0.6667 [0.5376, 0.7849] | 0.7312 [0.6129, 0.8387] | 0.4835 [0.3784, 0.5897] | 0.5283 [0.4267, 0.6283] |
+| `bm25_mt` | `non_english_93` | 0.8925 [0.7849, 0.9785] | 0.9247 [0.8387, 0.9892] | 0.7428 [0.6241, 0.8523] | 0.7532 [0.6498, 0.8496] |
+| `bge_m3_native` | `non_english_93` | 0.8817 [0.7849, 0.9677] | 0.9247 [0.8280, 1.0000] | 0.7214 [0.6098, 0.8260] | 0.7644 [0.6599, 0.8581] |
+| `bge_m3_mt` | `non_english_93` | 0.8925 [0.7742, 0.9892] | 0.9355 [0.8387, 1.0000] | 0.7199 [0.6004, 0.8316] | 0.7663 [0.6599, 0.8643] |
+| `bm25_oracle` *(upper bound)* | `non_english_93` | 0.9032 [0.8056, 1.0000] | 0.9677 [0.9032, 1.0000] | 0.8079 [0.6892, 0.9176] | 0.8114 [0.7107, 0.9037] |
+| `bge_m3_oracle` *(upper bound)* | `non_english_93` | 0.9032 [0.8065, 1.0000] | 0.9355 [0.8387, 1.0000] | 0.7688 [0.6398, 0.8871] | 0.7993 [0.6838, 0.8998] |
+
+- **Paired Contrasts (`non_english_93`):** `bm25_mt - bm25_native` shows statistically supported gains (`ΔR@10 = +0.1935 [+0.0968, +0.3011]`, `ΔMRR = +0.2593 [+0.1600, +0.3600]`, persisting in the `21`-cluster `PASS`/`MINOR` sensitivity population), whereas `bge_m3_mt - bge_m3_native` is inconclusive (`ΔR@10 = +0.0108 [+0.0000, +0.0323]`, `ΔMRR = -0.0015 [-0.0538, +0.0483]`).
+
 ---
 
 ## 2. Historical v1 & v2 Benchmark Results (Preserved, Non-Equivalent Population)
@@ -92,7 +107,8 @@ Completed for `google/gemma-2-9b-it@11c9b309abf73637e4b6f9a3fa1e92e615547819` (`
 
 > [!NOTE]
 > - **Post-rating convention:** Exact standalone `ABSTAIN:` outputs receive `language_quality_0_to_2 = 2` (resolving `24` of `26` language-quality disagreements; not in original rubric).
-> - **No statistical significance claims:** Outputs are clustered on `6` `base_id`s (`24` rows/system); report is descriptive only.
+> - **Descriptive only:** Outputs are clustered on `6` `base_id`s (`24` rows/system); no statistical significance or full-corpus generalization is claimed. `bge_m3_native` and `bge_m3_mt` have identical means across all six dimensions, and `bm25_mt`'s higher correctness mean (`1.875` vs. `1.708`) is a descriptive sample observation, not proof of a general causal improvement.
+> - **Tier-1 automated metrics:** Stage 6 Tier-1 metrics (`684` rows in `stage6_tier1_summary.md`) do not currently have `31`-cluster paired-bootstrap confidence intervals.
 
 | System | Correctness | Completeness | Language Quality | Faithfulness | Citation Support | Context Sufficiency |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -106,4 +122,5 @@ Completed for `google/gemma-2-9b-it@11c9b309abf73637e4b6f9a3fa1e92e615547819` (`
 ## 4. Remaining Pending Work
 
 - Cross-encoder reranking (`BAAI/bge-reranker-v2-m3`) on `stage4-v3.1-20261211`.
-- Native-speaker validation of full multilingual question set (`150` non-English queries) and `DOC-002` official source verification.
+- `31`-cluster paired-bootstrap confidence intervals for Stage 6 Tier-1 automated metrics.
+- Independent native-speaker validation of the `150` non-English benchmark questions and `DOC-002` official source verification.

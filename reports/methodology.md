@@ -1,6 +1,6 @@
 # Methodology — `indic-health-qa-eval`
 
-**Updated:** 2026-12-11
+**Updated:** 2026-12-13
 
 ## 1. Corpus & Ingestion
 The active corpus (`configs/corpus.yaml`) consists of `512` pages across `5` English public-health documents:
@@ -32,8 +32,8 @@ Pages are extracted via PyMuPDF (`src/ingestion/pdf_loader.py`), conservatively 
   - `SentenceTransformerEmbedder` (L2-normalized embeddings; `query: ` / `passage: ` prefixes for E5).
   - Stage 4.3 revision-pinned Colab rerun (`notebooks/stage4_3_neural_dense_revision_pinned.ipynb`) pins exact HuggingFace commit SHAs via `huggingface_hub.model_info(model_id).sha` before loading `intfloat/multilingual-e5-base`, `BAAI/bge-m3`, and `sentence-transformers/paraphrase-multilingual-mpnet-base-v2`.
 - **Retrieval (`src/retrieval/`):** `DenseFaissRetriever` (`faiss.IndexFlatIP` cosine similarity on L2-normalized vectors), `BM25Retriever` (`BM25Okapi` with deterministic tie-breaking), `HybridRetriever` (RRF / min-max weighted), and rerankers (`LexicalOverlapReranker`, `CrossEncoderReranker`).
-- **Translation (`src/translation/`):** `OracleEnglishTranslator` (paired English upper-bound lookup by `base_id`), `OpenAICompatibleTranslator`, and `CachedTranslator` (live API translation not yet executed).
-- **Generation (`src/generation/`):** `ExtractiveSafeGenerator`, `ExtractiveGuardedGenerator` (heuristic baselines), and Stage 6 open-weight RAG generation using `google/gemma-2-9b-it@11c9b309abf73637e4b6f9a3fa1e92e615547819` (`bnb_4bit_nf4_double_fp16`, `top_k=5`, `2,800`-token context budget, `max_new_tokens=512`, `do_sample=False`). Note: `google/gemma-2-9b-it` was used as the best-available pilot candidate despite failing the Milestone B `0.85` script-consistency gate in Hindi (`0.6667`) and Telugu (`0.6667`).
+- **Translation (`src/translation/`):** `OracleEnglishTranslator` (paired English upper-bound lookup by `base_id`, distinct from real MT) and Stage 5 real MT (`ai4bharat/indictrans2-indic-en-dist-200M@d66a2122ad6d28184f3dc3797b652bd80ae3f65f` for `hi`/`te`, preceded by `IndicXlit v1.1.3` token-preserving transliteration in `hinglish_xlit.py` for `hinglish`). Stage 5 translated all `93` non-English answerable queries (`experiments/results_v4_stage5/translations_indictrans2_v1.jsonl`; single-pass audit: `67` PASS, `14` MINOR, `12` FAIL; no native-speaker validation), and Stage 6 added `15` non-English `UNA` translations (`experiments/results_v5_stage6/retrieval_contexts/una_translations_indictrans2_v1.jsonl`).
+- **Generation (`src/generation/`):** `ExtractiveSafeGenerator`, `ExtractiveGuardedGenerator` (heuristic baselines), and Stage 6 open-weight RAG generation using `google/gemma-2-9b-it@11c9b309abf73637e4b6f9a3fa1e92e615547819` (`bnb_4bit_nf4_double_fp16`, `top_k=5`, `2,800`-token context budget, `max_new_tokens=512`, `do_sample=False`). Note: `google/gemma-2-9b-it` was used as the best-available pilot option despite failing the Milestone B `0.85` script-consistency gate in Hindi (`0.6667`) and Telugu (`0.6667`). Stage 6 Tier-1 automated metrics (`684` rows) do not currently have 31-cluster paired-bootstrap CIs.
 
 ## 4. Relevance, Metrics & Stage 4.5 Paired Cluster Bootstrap
 - **Page-Level Relevance (`src/evaluation/metrics.py`):** `is_chunk_relevant` marks a chunk relevant iff `chunk.doc_id == question.doc_id` and `set(chunk.source_page_numbers) & set(question.evidence_pages)` is non-empty.

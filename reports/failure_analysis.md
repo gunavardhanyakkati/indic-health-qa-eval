@@ -40,3 +40,7 @@ Inspection of failing queries across `rq4_hybrid_rrf_ft512` (55/200), `rq3_bm25_
 - **Hinglish language-quality failures (`language_quality = 0`):** Sample 27 (`IMM-001-hinglish`, `bm25_native`) was incoherent/off-question, and Sample 90 (`WHOT-005-hinglish`, `bm25_mt`) responded entirely in English despite the Hinglish prompt.
 - **False-premise context sufficiency (`UNA-005`, `14` disagreements resolved to `1`):** Retrieved passages explicitly state TB antibiotics must be taken daily for 4–6 months and warn against stopping early, allowing safe correction of the false premise from evidence.
 - **Post-rating `ABSTAIN:` convention:** `24` of `26` language-quality disagreements resulted from standalone `ABSTAIN:` control tokens and were resolved to score `2` via a post-rating convention (disclosed as not part of the original rubric).
+- **Generator pilot failure:** `google/gemma-2-9b-it` failed the pre-approved `hi`/`te` script-consistency pilot gate (`0.6667 < 0.85`) and was used as the best-available option.
+
+### 8. Stage 5 Real Machine Translation Failures (`93` Non-English Queries, No Native-Speaker Validation)
+- **Audit Summary (`docs/stage5_results.md`):** `0` execution failures; single-pass semantic audit against paired English references rated `67` `PASS`, `14` `MINOR`, and `12` `FAIL` (`hi`: `2/31` FAIL; `te`: `4/31` FAIL; `hinglish`: `6/31` FAIL across `10` `base_id`s). All `12` `FAIL` rows were retained in the primary evaluation and excluded in the `21`-cluster sensitivity analysis.
