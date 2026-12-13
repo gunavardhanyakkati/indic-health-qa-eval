@@ -133,15 +133,27 @@ def test_process_pilot_ratings_blocks_incomplete_and_processes_complete(tmp_path
     from scripts.process_stage6_pilot_human_scoring import validate_and_process_pilot_ratings
 
     hs_dir = PILOT_DIR / "human_scoring"
-    # Current sheets have 0/32 filled -> must raise ValueError
-    with pytest.raises(ValueError, match="Incomplete human ratings"):
-        validate_and_process_pilot_ratings(hs_dir=hs_dir, out_decision_path=tmp_path / "out.json")
+    corr_raw = [json.loads(l) for l in (hs_dir / "pilot_correctness_sheet.jsonl").read_text(encoding="utf-8").splitlines() if l]
+    faith_raw = [json.loads(l) for l in (hs_dir / "pilot_faithfulness_sheet.jsonl").read_text(encoding="utf-8").splitlines() if l]
 
-    # Copy sheets to tmp_path and fill valid mock ratings -> must merge & apply go/no-go
+    # Isolated incomplete fixture -> must raise ValueError without touching live sheets
+    tmp_inc = tmp_path / "hs_incomplete"
+    tmp_inc.mkdir()
+    corr_inc = [{**r, "correctness_0_to_2": None, "rater_id": ""} for r in corr_raw]
+    faith_inc = [{**r, "faithfulness_0_to_2": None, "rater_id": ""} for r in faith_raw]
+    (tmp_inc / "pilot_correctness_sheet.jsonl").write_text("\n".join(json.dumps(r) for r in corr_inc), encoding="utf-8")
+    (tmp_inc / "pilot_faithfulness_sheet.jsonl").write_text("\n".join(json.dumps(r) for r in faith_inc), encoding="utf-8")
+    (tmp_inc / "SEALED_model_id_mapping.json").write_text(
+        (hs_dir / "SEALED_model_id_mapping.json").read_text(encoding="utf-8"), encoding="utf-8"
+    )
+    with pytest.raises(ValueError, match="Incomplete human ratings"):
+        validate_and_process_pilot_ratings(hs_dir=tmp_inc, out_decision_path=tmp_path / "out.json")
+
+    # Isolated complete mock fixture -> must merge & apply go/no-go
     tmp_hs = tmp_path / "hs"
     tmp_hs.mkdir()
-    corr = [json.loads(l) for l in (hs_dir / "pilot_correctness_sheet.jsonl").read_text(encoding="utf-8").splitlines() if l]
-    faith = [json.loads(l) for l in (hs_dir / "pilot_faithfulness_sheet.jsonl").read_text(encoding="utf-8").splitlines() if l]
+    corr = [dict(r) for r in corr_raw]
+    faith = [dict(r) for r in faith_raw]
     for r in corr:
         r["correctness_0_to_2"] = 2
         r["completeness_0_to_2"] = 2

@@ -1,0 +1,49 @@
+{
+  "completed_utc": "2026-12-13T10:11:55.936659+00:00",
+  "snapshot_version": "stage4-v3.1-20261211",
+  "generator": {
+    "model_id": "google/gemma-2-9b-it",
+    "model_revision": "11c9b309abf73637e4b6f9a3fa1e92e615547819",
+    "license": "gemma",
+    "quantization": "bnb_4bit_nf4_double_fp16",
+    "decoding": {
+      "do_sample": false,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_new_tokens": 512,
+      "seed": 42
+    },
+    "max_context_tokens": 2800,
+    "prompt_sha256": "07b8cda8b5d0496dc592373fa48b8d724323a905d4d07ad1364b7cabfabf1c1f",
+    "selection_status": "BEST_AVAILABLE_PILOT_DID_NOT_PASS_GATE",
+    "pilot_go_nogo_passed": false,
+    "pilot_failed_criteria": [
+      "script_consistency(hi)=0.67<0.85",
+      "script_consistency(te)=0.67<0.85"
+    ],
+    "limitation_note": "google/gemma-2-9b-it is used as the best-available open-weight generator from Milestone B despite failing the 0.85 script-consistency gate in Hindi (0.6667) and Telugu (0.6667)."
+  },
+  "counts": {
+    "unique_generation_calls": 587,
+    "condition_rows": 684,
+    "deduplicated_cache_hits": 97,
+    "failures": 0
+  },
+  "environment": {
+    "python": "3.13.18",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.24.1",
+    "bitsandbytes": "0.51.0",
+    "accelerate": "1.16.0",
+    "gpu_name": "Tesla T4",
+    "peak_vram_gb": 8.328
+  },
+  "checksums_sha256": {
+    "bm25_top10_contexts.jsonl": "5d4d39dd29c9b289c91ca97e38007356cad9735535e049dc12c65b2f056acf1a",
+    "bge_m3_top10_contexts.jsonl": "2db1b2e6445c18872c5d1ed5893bba79e1cf19da2023022f26a8a98bc7b46fed",
+    "stage6_condition_matrix.jsonl": "715fdfe66ed9d40fb122e3e3f50c2c972453f9be5b34bd099e398038d8e9d7ad",
+    "stage6_unique_call_inputs.jsonl": "418578b326184cf26a5086e8ca1f09331c7db998f64676c898b8979b4213c0f6",
+    "stage6_unique_generations.jsonl": "219c90af4b4fec421f6de7f6df2f591df484df5d6934196e886d2d79dc468635",
+    "stage6_condition_generations.jsonl": "5c9dba5224735cf6143480d978fc46ddaeb859f9d051b00e635e9345940dc3ad"
+  }
+}

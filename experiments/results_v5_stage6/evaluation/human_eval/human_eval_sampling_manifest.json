@@ -1,0 +1,47 @@
+{
+  "created_utc": "2026-12-13T10:29:58.193946+00:00",
+  "snapshot_version": "stage4-v3.1-20261211",
+  "sampling_unit": "base_id",
+  "selected_base_ids": [
+    "DRTB-001",
+    "IMM-001",
+    "WHOA-001",
+    "WHOT-005",
+    "UNA-002",
+    "UNA-005"
+  ],
+  "answerable_base_ids": [
+    "DRTB-001",
+    "IMM-001",
+    "WHOA-001",
+    "WHOT-005"
+  ],
+  "unanswerable_base_ids": [
+    "UNA-002",
+    "UNA-005"
+  ],
+  "languages": [
+    "en",
+    "hi",
+    "te",
+    "hinglish"
+  ],
+  "primary_systems": [
+    "bm25_native",
+    "bge_m3_native",
+    "bm25_mt",
+    "bge_m3_mt"
+  ],
+  "separate_upper_bound_system": "bge_m3_oracle",
+  "n_selected_outputs": 96,
+  "n_raters_per_output": 2,
+  "total_rating_records_per_task": 192,
+  "checksums_sha256": {
+    "human_eval_rubric.md": "3958f5d58a466cab30b88edfcf2639ee5dec93e2fb0f732a1ef0fa823e617704",
+    "human_eval_correctness_rater1.jsonl": "ba311758c46db2d08e0a11a0555e71941997887a57b0b9f1ff2a033bc9dddd9b",
+    "human_eval_correctness_rater2.jsonl": "729892e14132864ce3de89477912e95081ac7fccb9805a0a2de30a1053477198",
+    "human_eval_faithfulness_rater1.jsonl": "f8bd3fff43dc93d110bbb3c3a45b68e705bb90c53aa0220fce67b6dcc6ad749d",
+    "human_eval_faithfulness_rater2.jsonl": "8eacefa56b9ef03053ee8877b0865676aff2122b9eb4985d3964944dae192671",
+    "SEALED_human_eval_mapping.json": "13f492be26888736d5ac3e1b00debf45c793c4ad55005f2f09036dea2d47d01d"
+  }
+}

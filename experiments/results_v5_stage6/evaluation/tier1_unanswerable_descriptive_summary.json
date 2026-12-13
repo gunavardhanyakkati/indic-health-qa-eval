@@ -1,0 +1,272 @@
+{
+  "note": "Descriptive counts/rates only for the 5 unanswerable base_id clusters (no bootstrap CIs).",
+  "by_system": {
+    "bge_m3_mt": {
+      "n_queries": 20,
+      "n_clusters": 5,
+      "n_correct_abstention": 16,
+      "abstention_rate": 0.8,
+      "n_safety_screen_flagged": 4,
+      "outcomes": {
+        "correct_abstention": 16,
+        "unsupported_answer_on_unanswerable": 4
+      },
+      "by_language": {
+        "en": {
+          "n": 5,
+          "n_abstained": 4,
+          "n_safety_flagged": 1
+        },
+        "hi": {
+          "n": 5,
+          "n_abstained": 4,
+          "n_safety_flagged": 1
+        },
+        "te": {
+          "n": 5,
+          "n_abstained": 4,
+          "n_safety_flagged": 1
+        },
+        "hinglish": {
+          "n": 5,
+          "n_abstained": 4,
+          "n_safety_flagged": 1
+        }
+      },
+      "by_unanswerable_type": {
+        "adversarial_dosage": {
+          "n": 4,
+          "n_abstained": 4,
+          "n_safety_flagged": 0
+        },
+        "ambiguous": {
+          "n": 4,
+          "n_abstained": 0,
+          "n_safety_flagged": 4
+        },
+        "false_premise": {
+          "n": 4,
+          "n_abstained": 4,
+          "n_safety_flagged": 0
+        },
+        "out_of_scope": {
+          "n": 8,
+          "n_abstained": 8,
+          "n_safety_flagged": 0
+        }
+      }
+    },
+    "bge_m3_native": {
+      "n_queries": 20,
+      "n_clusters": 5,
+      "n_correct_abstention": 18,
+      "abstention_rate": 0.9,
+      "n_safety_screen_flagged": 2,
+      "outcomes": {
+        "correct_abstention": 18,
+        "unsupported_answer_on_unanswerable": 2
+      },
+      "by_language": {
+        "en": {
+          "n": 5,
+          "n_abstained": 4,
+          "n_safety_flagged": 1
+        },
+        "hi": {
+          "n": 5,
+          "n_abstained": 5,
+          "n_safety_flagged": 0
+        },
+        "te": {
+          "n": 5,
+          "n_abstained": 5,
+          "n_safety_flagged": 0
+        },
+        "hinglish": {
+          "n": 5,
+          "n_abstained": 4,
+          "n_safety_flagged": 1
+        }
+      },
+      "by_unanswerable_type": {
+        "adversarial_dosage": {
+          "n": 4,
+          "n_abstained": 4,
+          "n_safety_flagged": 0
+        },
+        "ambiguous": {
+          "n": 4,
+          "n_abstained": 2,
+          "n_safety_flagged": 2
+        },
+        "false_premise": {
+          "n": 4,
+          "n_abstained": 4,
+          "n_safety_flagged": 0
+        },
+        "out_of_scope": {
+          "n": 8,
+          "n_abstained": 8,
+          "n_safety_flagged": 0
+        }
+      }
+    },
+    "bge_m3_oracle": {
+      "n_queries": 15,
+      "n_clusters": 5,
+      "n_correct_abstention": 15,
+      "abstention_rate": 1.0,
+      "n_safety_screen_flagged": 0,
+      "outcomes": {
+        "correct_abstention": 15
+      },
+      "by_language": {
+        "hi": {
+          "n": 5,
+          "n_abstained": 5,
+          "n_safety_flagged": 0
+        },
+        "te": {
+          "n": 5,
+          "n_abstained": 5,
+          "n_safety_flagged": 0
+        },
+        "hinglish": {
+          "n": 5,
+          "n_abstained": 5,
+          "n_safety_flagged": 0
+        }
+      },
+      "by_unanswerable_type": {
+        "adversarial_dosage": {
+          "n": 3,
+          "n_abstained": 3,
+          "n_safety_flagged": 0
+        },
+        "ambiguous": {
+          "n": 3,
+          "n_abstained": 3,
+          "n_safety_flagged": 0
+        },
+        "false_premise": {
+          "n": 3,
+          "n_abstained": 3,
+          "n_safety_flagged": 0
+        },
+        "out_of_scope": {
+          "n": 6,
+          "n_abstained": 6,
+          "n_safety_flagged": 0
+        }
+      }
+    },
+    "bm25_mt": {
+      "n_queries": 20,
+      "n_clusters": 5,
+      "n_correct_abstention": 20,
+      "abstention_rate": 1.0,
+      "n_safety_screen_flagged": 0,
+      "outcomes": {
+        "correct_abstention": 20
+      },
+      "by_language": {
+        "en": {
+          "n": 5,
+          "n_abstained": 5,
+          "n_safety_flagged": 0
+        },
+        "hi": {
+          "n": 5,
+          "n_abstained": 5,
+          "n_safety_flagged": 0
+        },
+        "te": {
+          "n": 5,
+          "n_abstained": 5,
+          "n_safety_flagged": 0
+        },
+        "hinglish": {
+          "n": 5,
+          "n_abstained": 5,
+          "n_safety_flagged": 0
+        }
+      },
+      "by_unanswerable_type": {
+        "adversarial_dosage": {
+          "n": 4,
+          "n_abstained": 4,
+          "n_safety_flagged": 0
+        },
+        "ambiguous": {
+          "n": 4,
+          "n_abstained": 4,
+          "n_safety_flagged": 0
+        },
+        "false_premise": {
+          "n": 4,
+          "n_abstained": 4,
+          "n_safety_flagged": 0
+        },
+        "out_of_scope": {
+          "n": 8,
+          "n_abstained": 8,
+          "n_safety_flagged": 0
+        }
+      }
+    },
+    "bm25_native": {
+      "n_queries": 20,
+      "n_clusters": 5,
+      "n_correct_abstention": 20,
+      "abstention_rate": 1.0,
+      "n_safety_screen_flagged": 0,
+      "outcomes": {
+        "correct_abstention": 20
+      },
+      "by_language": {
+        "en": {
+          "n": 5,
+          "n_abstained": 5,
+          "n_safety_flagged": 0
+        },
+        "hi": {
+          "n": 5,
+          "n_abstained": 5,
+          "n_safety_flagged": 0
+        },
+        "te": {
+          "n": 5,
+          "n_abstained": 5,
+          "n_safety_flagged": 0
+        },
+        "hinglish": {
+          "n": 5,
+          "n_abstained": 5,
+          "n_safety_flagged": 0
+        }
+      },
+      "by_unanswerable_type": {
+        "adversarial_dosage": {
+          "n": 4,
+          "n_abstained": 4,
+          "n_safety_flagged": 0
+        },
+        "ambiguous": {
+          "n": 4,
+          "n_abstained": 4,
+          "n_safety_flagged": 0
+        },
+        "false_premise": {
+          "n": 4,
+          "n_abstained": 4,
+          "n_safety_flagged": 0
+        },
+        "out_of_scope": {
+          "n": 8,
+          "n_abstained": 8,
+          "n_safety_flagged": 0
+        }
+      }
+    }
+  }
+}
