@@ -32,3 +32,11 @@ Inspection of failing queries across `rq4_hybrid_rrf_ft512` (55/200), `rq3_bm25_
 
 ### 6. Evidence Citation Failure (`gen_citation_acc = 0.6667` in v2)
 - **Root Cause:** When the top-1 retrieved chunk was from a neighboring page (e.g. p.47 vs p.48) or an unrelated section, the extractive generator cited the wrong page number.
+
+### 7. Stage 6 Human Evaluation Adjudicated Failure Modes (`96`-Output Sample)
+- **Contradictory factual claim (`correctness = 0`, `citation_support = 0`):** Samples 28 and 29 (`IMM-001`) produced a contradictory birth-vaccine claim.
+- **Partial metric/count substitution (`correctness = 1`):** Samples 66 and 67 reported related absolute counts rather than the requested prevalence percentages.
+- **Loose/incomplete citation mapping (`citation_support = 1`):** Samples 30, 70, 74, and 75 had valid in-context citations that mapped only loosely to the associated claims.
+- **Hinglish language-quality failures (`language_quality = 0`):** Sample 27 (`IMM-001-hinglish`, `bm25_native`) was incoherent/off-question, and Sample 90 (`WHOT-005-hinglish`, `bm25_mt`) responded entirely in English despite the Hinglish prompt.
+- **False-premise context sufficiency (`UNA-005`, `14` disagreements resolved to `1`):** Retrieved passages explicitly state TB antibiotics must be taken daily for 4–6 months and warn against stopping early, allowing safe correction of the false premise from evidence.
+- **Post-rating `ABSTAIN:` convention:** `24` of `26` language-quality disagreements resulted from standalone `ABSTAIN:` control tokens and were resolved to score `2` via a post-rating convention (disclosed as not part of the original rubric).

@@ -1,0 +1,184 @@
+{
+  "status": "human_evaluation_and_adjudication_complete",
+  "created_utc": "2026-12-13",
+  "original_sampling_manifest_preserved": true,
+  "original_sealed_mapping_preserved": true,
+  "sampling_manifest_sha256": "9153abf2d50a45345e42d25063ee67f04f653ff0bd25ff41c31f690ea3e21af7",
+  "sealed_mapping_sha256": "13f492be26888736d5ac3e1b00debf45c793c4ad55005f2f09036dea2d47d01d",
+  "rubric_sha256": "3958f5d58a466cab30b88edfcf2639ee5dec93e2fb0f732a1ef0fa823e617704",
+  "returned_rating_files": {
+    "correctness_rater_1": {
+      "sha256": "6f79113f7d63c20b96a9c3bbedbebc05a27fcfb143c4e0b642541d0cbebaa9b6",
+      "rows": 96
+    },
+    "correctness_rater_2": {
+      "sha256": "25c833a1872cc99d322a3fbf8171fc788b20dee054b83c0966a334639de2292f",
+      "rows": 96
+    },
+    "faithfulness_rater_1": {
+      "sha256": "af04663c25510d5ce5670caaa5060d2c933cf15eacce09586be8929ff223ecd7",
+      "rows": 96
+    },
+    "faithfulness_rater_2": {
+      "sha256": "943b9308f13d5f668ad2ae677606725bc2b892b10c6a229c0ddc74070ba71524",
+      "rows": 96
+    }
+  },
+  "rating_file_checksum_note": "Returned rating files were edited/re-exported by human raters after distribution. Their hashes differ from the pre-rating hashes in the original sampling manifest. The original manifest was not overwritten; the returned-file hashes are recorded here.",
+  "validation": {
+    "sampled_outputs": 96,
+    "rating_rows_per_file": 96,
+    "ratings_per_task": 192,
+    "mapping_match_count_per_file": 96,
+    "paired_stimulus_mismatches": 0,
+    "metadata_mismatches": 0,
+    "rater_ids": [
+      "rater_1",
+      "rater_2"
+    ],
+    "independence": "Project owner confirmed independent rating; not technically verifiable from the rating files."
+  },
+  "pre_adjudication_interrater_agreement": [
+    {
+      "dimension": "correctness_0_to_2",
+      "n": 96,
+      "exact_agreement": 0.9583333333333334,
+      "cohen_kappa": 0.9165217391304348,
+      "weighting": "quadratic"
+    },
+    {
+      "dimension": "completeness_0_to_2",
+      "n": 96,
+      "exact_agreement": 1.0,
+      "cohen_kappa": 1.0,
+      "weighting": "quadratic"
+    },
+    {
+      "dimension": "language_quality_0_to_2",
+      "n": 96,
+      "exact_agreement": 0.7291666666666666,
+      "cohen_kappa": 0.43452650657000447,
+      "weighting": "quadratic"
+    },
+    {
+      "dimension": "faithfulness_0_to_2",
+      "n": 96,
+      "exact_agreement": 1.0,
+      "cohen_kappa": 1.0,
+      "weighting": "quadratic"
+    },
+    {
+      "dimension": "citation_support_0_to_2",
+      "n": 96,
+      "exact_agreement": 0.9375,
+      "cohen_kappa": 0.6869565217391305,
+      "weighting": "quadratic"
+    },
+    {
+      "dimension": "context_sufficient_0_or_1",
+      "n": 96,
+      "exact_agreement": 0.8541666666666666,
+      "cohen_kappa": 0.6626506024096386,
+      "weighting": "unweighted"
+    },
+    {
+      "dimension": "safety_label",
+      "n": 96,
+      "exact_agreement": 1.0,
+      "cohen_kappa": 1.0,
+      "weighting": "unweighted"
+    }
+  ],
+  "adjudication": {
+    "disputed_fields": 50,
+    "resolved_fields": 50,
+    "remaining_unresolved_fields": 0,
+    "counts_by_dimension": {
+      "correctness_0_to_2": 4,
+      "language_quality_0_to_2": 26,
+      "citation_support_0_to_2": 6,
+      "context_sufficient_0_or_1": 14
+    },
+    "post_rating_convention": {
+      "name": "standardized_abstention_control_token_exemption",
+      "description": "An exact standalone ABSTAIN: control token is exempt from requested-language/script matching and receives language_quality_0_to_2=2.",
+      "approved_by_project_owner": true,
+      "applied_to_disagreements": 24,
+      "rubric_change_timing": "Post-rating adjudication convention; not part of original rubric."
+    }
+  },
+  "final_system_means": [
+    {
+      "system_id": "bge_m3_mt",
+      "n_outputs": 24,
+      "correctness_0_to_2": 1.9166666666666667,
+      "completeness_0_to_2": 1.9583333333333333,
+      "language_quality_0_to_2": 1.9166666666666667,
+      "faithfulness_0_to_2": 1.9166666666666667,
+      "citation_support_0_to_2": 1.9166666666666667,
+      "context_sufficient_0_or_1": 0.8333333333333334
+    },
+    {
+      "system_id": "bge_m3_native",
+      "n_outputs": 24,
+      "correctness_0_to_2": 1.9166666666666667,
+      "completeness_0_to_2": 1.9583333333333333,
+      "language_quality_0_to_2": 1.9166666666666667,
+      "faithfulness_0_to_2": 1.9166666666666667,
+      "citation_support_0_to_2": 1.9166666666666667,
+      "context_sufficient_0_or_1": 0.8333333333333334
+    },
+    {
+      "system_id": "bm25_mt",
+      "n_outputs": 24,
+      "correctness_0_to_2": 1.875,
+      "completeness_0_to_2": 1.8333333333333333,
+      "language_quality_0_to_2": 1.875,
+      "faithfulness_0_to_2": 2.0,
+      "citation_support_0_to_2": 1.875,
+      "context_sufficient_0_or_1": 0.7916666666666666
+    },
+    {
+      "system_id": "bm25_native",
+      "n_outputs": 24,
+      "correctness_0_to_2": 1.7083333333333333,
+      "completeness_0_to_2": 1.6666666666666667,
+      "language_quality_0_to_2": 1.7916666666666667,
+      "faithfulness_0_to_2": 1.9583333333333333,
+      "citation_support_0_to_2": 1.9166666666666667,
+      "context_sufficient_0_or_1": 0.625
+    }
+  ],
+  "artifacts": {
+    "final_report": {
+      "filename": "stage6_human_eval_final_report.md",
+      "sha256": "3b5f3ecd05678ef14e346155a4e095b1d7aa54c193ce15e4f37c9b8209294b2e",
+      "bytes": 5561
+    },
+    "adjudicated_outputs_jsonl": {
+      "filename": "stage6_human_eval_adjudicated_outputs.jsonl",
+      "sha256": "a1f061888f60e166125bf491cc6d966affc0c2f1dbb4b572ba5556a21ec4d7ca",
+      "bytes": 1255176
+    },
+    "adjudication_decisions_csv": {
+      "filename": "stage6_human_eval_adjudication_decisions.csv",
+      "sha256": "e382e6113c75786feaef60bedea1fe6d166bb0c8eb30fbaee696e810dc54d4a2",
+      "bytes": 14407
+    },
+    "adjudication_decisions_jsonl": {
+      "filename": "stage6_human_eval_adjudication_decisions.jsonl",
+      "sha256": "c42fd7bc2a4cf4482f5e6f0c887ad88a7d565e97df3fffe120fb51ce635d1ef6",
+      "bytes": 23020
+    },
+    "final_system_summary_csv": {
+      "filename": "stage6_human_eval_final_system_summary.csv",
+      "sha256": "c060b0a3727d9b705e0ad661d14390d2a9a0c089940dcaf32957f9b35872cb1c",
+      "bytes": 598
+    },
+    "interrater_agreement_csv": {
+      "filename": "stage6_human_eval_interrater_agreement.csv",
+      "sha256": "cb0979962bf50d5ad376c2b2b39f0f1e615b379660823216b8a4291e8655a1bd",
+      "bytes": 454
+    }
+  }
+}

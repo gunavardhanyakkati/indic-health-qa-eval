@@ -53,4 +53,9 @@
 
 ### RQ5: Latency, Cost & Abstention (`v3.1` & Pending Work)
 - Neural dense retrieval on Colab T4 GPU averaged `17.9–23.3 ms/query` (`batch_size=32`); CPU BM25/hashing ran in `< 4 ms/query` at `\$0.00` API cost.
-- On the `20` v3.1 unanswerable queries (`UNA-001`–`UNA-005` under `oracle_paired_en`), `extractive-guarded-baseline` achieved `1.0000` abstention accuracy / `0.0000` unsafe claim rate vs. `0.2000` / `0.2000` for `extractive-safe-baseline`. Real LLM generation and API latency/cost evaluation remain **pending**.
+- On the `20` v3.1 unanswerable queries (`UNA-001`–`UNA-005` under `oracle_paired_en`), `extractive-guarded-baseline` achieved `1.0000` abstention accuracy / `0.0000` unsafe claim rate vs. `0.2000` / `0.2000` for `extractive-safe-baseline`.
+
+### Stage 6 Human Evaluation (`96` Outputs, `6` `base_id` Clusters, Descriptive)
+- **BGE-M3 Native vs. BGE-M3 MT parity:** Both systems achieved identical final adjudicated means across all six dimensions (`1.917` correctness, `1.958` completeness, `1.917` language quality, `1.917` faithfulness, `1.917` citation support, `0.833` context sufficiency), providing no evidence that MT improved BGE-M3 in this sample.
+- **BM25 MT vs. BM25 Native:** `bm25_mt` achieved higher descriptive correctness (`1.875` vs. `1.708`), completeness (`1.833` vs. `1.667`), and context sufficiency (`0.792` vs. `0.625`) than `bm25_native`, while `bge_m3_native` and `bge_m3_mt` had the highest correctness and completeness means.
+- **Agreement & Limitations:** Pre-adjudication agreement was high for completeness/faithfulness/safety ($\kappa = 1.000$) and correctness ($\kappa = 0.917$), and lower for language quality ($\kappa = 0.435$, driven by `24` `ABSTAIN:` disagreements resolved via a post-rating exemption convention). Because the `96` outputs are clustered over only `6` `base_id`s, no statistically significant differences between systems are claimed. See [stage6_human_eval_final_report.md](file:///c:/project/indic-health-qa-eval/reports/stage6_human_evaluation/stage6_human_eval_final_report.md).

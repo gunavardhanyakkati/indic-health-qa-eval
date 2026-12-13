@@ -93,9 +93,12 @@ For Google Colab neural dense evaluation, use `notebooks/stage4_3_neural_dense_r
 
 ---
 
-## 6. Clearly Labelled Pending Work
+## 6. Stage 6 RAG Generation & Human Evaluation (`reports/stage6_human_evaluation/`)
 
-- **Real Machine Translation Experiment:** `OpenAICompatibleTranslator` + `CachedTranslator` have not yet been executed against a live translation API (`TRANSLATION_API_KEY` unset); only `oracle_paired_en` upper-bound baselines have been run.
-- **Latency & Cost Evaluation:** End-to-end API translation and LLM generation latency/cost trade-offs (RQ5) remain pending live API runs.
-- **Final Generation Evaluation:** Grounded LLM RAG generation and neural cross-encoder reranking (`BAAI/bge-reranker-v2-m3`) on the frozen `stage4-v3.1-20261211` subset remain pending.
-- **Multilingual Human Validation:** Independent native-speaker verification of `hi`, `te`, and `hinglish` queries/translations and `DOC-002` official source verification remain pending.
+- **Completed:** Stage 6 controlled RAG generation (`google/gemma-2-9b-it@11c9b309abf73637e4b6f9a3fa1e92e615547819`, `4-bit NF4`; best-available pilot generator, which did not pass the Hindi/Telugu `0.85` script-consistency pilot gate), Tier-1 automated evaluation (`684` condition rows), and double-rater adjudicated human evaluation (`96` outputs clustered over `6` `base_id`s across `4` primary systems and `4` languages).
+- **Key Caveats:** Pre-adjudication agreement ($\kappa = 0.435–1.000$) is reported separately from adjudicated means (`bge_m3_native`/`bge_m3_mt` `1.917` correctness vs. `bm25_mt` `1.875` and `bm25_native` `1.708`); `24` standalone `ABSTAIN:` language-quality disagreements were resolved via a post-rating exemption convention; no statistical significance claims are made on the `6`-cluster human sample.
+
+## 7. Remaining Pending Work
+
+- **Cross-Encoder Reranking:** Neural cross-encoder reranking (`BAAI/bge-reranker-v2-m3`) on `stage4-v3.1-20261211`.
+- **Full Multilingual Question Validation:** Independent native-speaker verification of all `150` `hi`, `te`, and `hinglish` queries/translations and `DOC-002` official source verification.

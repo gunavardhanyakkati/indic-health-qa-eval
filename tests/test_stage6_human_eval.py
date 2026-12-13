@@ -68,9 +68,11 @@ def test_double_rater_validation_enforces_completeness_and_distinct_human_raters
     f2 = _load_jsonl(HE_DIR / "human_eval_faithfulness_rater2.jsonl")
     mapping = json.loads((HE_DIR / "SEALED_human_eval_mapping.json").read_text(encoding="utf-8"))["mapping"]
 
-    # 1. Incomplete sheets must fail
+    # 1. Incomplete sheets must fail (explicitly blank one field on a copy)
+    c1_inc = [dict(r) for r in c1]
+    c1_inc[0]["correctness_0_to_2"] = None
     with pytest.raises(ValueError, match="validation failed"):
-        validate_double_rater_sheets(c1, c2, f1, f2, mapping)
+        validate_double_rater_sheets(c1_inc, c2, f1, f2, mapping)
 
     # Fill valid ratings for two distinct human raters
     for r in c1:

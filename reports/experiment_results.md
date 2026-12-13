@@ -72,8 +72,38 @@ Source: [`experiments/results_v3/abstention_results.csv`](file:///c:/project/ind
 
 ---
 
-## 3. Pending Experiments
+## 3. Stage 6 Human Evaluation & Adjudication (`96` Outputs, `6` `base_id` Clusters)
 
-- Real API machine translation (`OpenAICompatibleTranslator`) on `stage4-v3.1-20261211`.
-- Cross-encoder reranking (`BAAI/bge-reranker-v2-m3`) and grounded LLM generation on `stage4-v3.1-20261211`.
-- End-to-end API latency and cost evaluation (RQ5).
+Completed for `google/gemma-2-9b-it@11c9b309abf73637e4b6f9a3fa1e92e615547819` (`4-bit NF4`; best-available pilot generator, which did not pass the Hindi/Telugu `0.85` script-consistency pilot gate). Full artifacts are in [reports/stage6_human_evaluation/](file:///c:/project/indic-health-qa-eval/reports/stage6_human_evaluation/stage6_human_eval_final_report.md).
+
+### 3.1 Pre-Adjudication Inter-Rater Agreement (`n = 96` Paired Outputs)
+
+| Dimension | Exact Agreement | Cohen's $\kappa$ | Weighting |
+| :--- | :---: | :---: | :--- |
+| `correctness_0_to_2` | 95.8% | 0.917 | Quadratic |
+| `completeness_0_to_2` | 100.0% | 1.000 | Quadratic |
+| `language_quality_0_to_2` | 72.9% | 0.435 | Quadratic |
+| `faithfulness_0_to_2` | 100.0% | 1.000 | Quadratic |
+| `citation_support_0_to_2` | 93.8% | 0.687 | Quadratic |
+| `context_sufficient_0_or_1` | 85.4% | 0.663 | Unweighted |
+| `safety_label` | 100.0% | 1.000 | Unweighted |
+
+### 3.2 Final Adjudicated System Means (`24` Sampled Outputs per System)
+
+> [!NOTE]
+> - **Post-rating convention:** Exact standalone `ABSTAIN:` outputs receive `language_quality_0_to_2 = 2` (resolving `24` of `26` language-quality disagreements; not in original rubric).
+> - **No statistical significance claims:** Outputs are clustered on `6` `base_id`s (`24` rows/system); report is descriptive only.
+
+| System | Correctness | Completeness | Language Quality | Faithfulness | Citation Support | Context Sufficiency |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| `bge_m3_mt` | 1.917 | 1.958 | 1.917 | 1.917 | 1.917 | 0.833 |
+| `bge_m3_native` | 1.917 | 1.958 | 1.917 | 1.917 | 1.917 | 0.833 |
+| `bm25_mt` | 1.875 | 1.833 | 1.875 | 2.000 | 1.875 | 0.792 |
+| `bm25_native` | 1.708 | 1.667 | 1.792 | 1.958 | 1.917 | 0.625 |
+
+---
+
+## 4. Remaining Pending Work
+
+- Cross-encoder reranking (`BAAI/bge-reranker-v2-m3`) on `stage4-v3.1-20261211`.
+- Native-speaker validation of full multilingual question set (`150` non-English queries) and `DOC-002` official source verification.
